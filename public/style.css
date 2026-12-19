@@ -37,6 +37,8 @@ header, nav, .reading, .tools, .filters, .exits, .key, .search, footer, .meta, .
 }
 header, .reading, .tools, footer, .meta { justify-content: space-between }
 header { align-items: baseline; margin-bottom: 40px }
+header:has(.essay) { margin-bottom: 22px }
+.essay { display: block; width: fit-content; padding-top: 5px; color: var(--green); font: 13px/1.5 var(--mono) }
 h1, h2 { font: 400 clamp(36px, 5.6vw, 58px)/1.06 var(--serif); letter-spacing: -.054em }
 nav, footer, .meta, .head, .sources, .exits, li time, li > span { font: 13px/1.45 var(--mono); color: var(--muted) }
 nav { gap: 16px; white-space: nowrap }

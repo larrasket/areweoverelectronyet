@@ -3,6 +3,7 @@ import { apps, statuses, checked } from "./apps.mjs";
 import { debuts, retired, prelaunch } from "./mentions.mjs";
 
 const repo = "https://github.com/larrasket/areweoverelectronyet";
+const essay = "https://lr0.org/blog/p/electron/";
 const title = "Are we over Electron yet?";
 // Mixed apps count once in other exits.
 function category(app) {
@@ -200,7 +201,10 @@ function page(view) {
 <body>
   <a class="sr-only skip" href="#main">Skip to content</a>
   <header>
-    <h1>${heading}</h1>
+    <div>
+      <h1>${heading}</h1>
+      ${view === "apps" ? `<a class="essay" href="${essay}">Why I’m keeping count ↗</a>` : ""}
+    </div>
     <nav aria-label="Main">
       ${view === "apps" ? "" : '<a href="index.html">← Apps</a>'}
       ${view === "timeline" ? "" : '<a href="timeline.html">Timeline</a>'}
@@ -244,6 +248,8 @@ function page(view) {
       <p>Popularity is an estimate. We rank familiar products by name recognition. For smaller projects we use GitHub stars, then downloads of the latest release to break ties. We place apps without public repositories alongside similar products.</p>
       <p>Dates refer to releases or reports. Download sizes use decimal MB. Performance figures come from the developers. Versions in build files can differ from installed versions.</p>
     </details>
+    <h3>From my blog</h3>
+    <p><a href="${essay}">The Electron excuse shouldn't stay around in the LLMs era ↗</a></p>
   </aside>
 </body>
 </html>`;
