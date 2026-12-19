@@ -672,7 +672,7 @@ export default [
     platforms: "macOS, Windows",
     status: "moving",
     stack: "Native Mac / Electron",
-    note: "Native on macOS 15 and later.",
+    scope: "Native on macOS 15+",
     history: [
       ["2026-10-07", "Atlassian rebuilt Loom for macOS 15 and later with Apple’s native frameworks. The team says the app is about 80% smaller. The announcement only covers Mac.",
         ["Mac release","https://www.atlassian.com/blog/loom/all-new-loom-for-mac"],

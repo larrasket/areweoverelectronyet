@@ -30,17 +30,18 @@ test("Mentions and unreleased apps have sources, deep links and no progress bloc
   for (const app of [...debuts, ...retired, ...prelaunch]) {
     const {id, name, links} = app;
     const page = prelaunch.includes(app) ? plans : mentions;
-    const file = prelaunch.includes(app) ? "plans" : "mentions";
     assert(!ids.has(id), id);
     ids.add(id);
     assert(page.includes(`<article id="${id}">`), name);
-    assert(home.includes(`href="${file}.html#${id}"`), name);
+    if (prelaunch.includes(app)) assert(home.includes(`<article id="${id}">`), name);
+    else assert(home.includes(`href="mentions.html#${id}"`), name);
     assert(!home.includes(`href="#${id}"`), name);
     assert(links.length, name);
     for (const [label, url] of links) {
       assert(label.trim(), name);
       assert.equal(new URL(url).protocol, "https:", name);
       assert(page.includes(url), url);
+      if (prelaunch.includes(app)) assert(home.includes(url), url);
     }
   }
   assert(!mentions.includes("<progress"));
@@ -126,6 +127,27 @@ test("Plans reuse dated, sourced history entries in popularity order", () => {
     }
   }
   assert(!plans.includes("<progress"));
+});
+
+test("Closed rows identify native plans separately from current status and partial rollouts", () => {
+  const ids = apps.filter(a => a.plan).map(a => a.id);
+  assert(home.includes(`data-filter="plans" aria-pressed="false">Native plans <span>${ids.length}</span>`));
+  const summaries = new Map([...home.matchAll(/<details class="app" id="([^"]+)"([^>]*)>\s*<summary[^>]*>([\s\S]*?)<\/summary>/g)]
+    .map(([, id, attrs, summary]) => [id, {attrs, summary}]));
+  assert.deepEqual([...summaries].filter(([, row]) => row.attrs.includes(" data-plan")).map(([id]) => id), ids);
+  for (const app of apps) {
+    const {summary} = summaries.get(app.id);
+    assert.match(summary, /class="key /, app.id);
+    const update = summary.match(/class="update">([^<]+)/)?.[1];
+    if (app.plan) assert.match(update, /native/i, app.id);
+    else assert.equal(update, app.scope, app.id);
+  }
+  assert.match(summaries.get("signet").summary, /Native UI proposed/);
+  assert.match(summaries.get("wappler").summary, /Native rewrite underway/);
+  assert.match(summaries.get("discord").summary, /Native app in early access/);
+  assert.match(summaries.get("blueprint").summary, /on hold/);
+  assert.match(summaries.get("jsoninja").summary, /Native app in public beta/);
+  assert.match(summaries.get("loom").summary, /Native on macOS 15\+/);
 });
 
 test("The count excludes previews and counts each app once", () => {

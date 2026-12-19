@@ -34,6 +34,12 @@ function setupDirectory() {
   let kind = kinds.find(b => b.dataset.kind === params.get("ui"))?.dataset.kind || "all";
   const related = directory.querySelector(".related");
   const matches = [...related.querySelectorAll("[data-match]")];
+  const prelaunch = directory.querySelector(".prelaunch");
+  const previews = [...prelaunch.querySelectorAll("article")].map(article => ({
+    article,
+    search: ["native plans", article.querySelector(".name").textContent, article.querySelector(".spec").textContent]
+      .join(" ").toLowerCase()
+  }));
   input.value = params.get("q") || "";
   directory.querySelector(".tools").hidden = sort.hidden = false;
 
@@ -44,7 +50,9 @@ function setupDirectory() {
     for (const button of kinds) button.setAttribute("aria-pressed", button.dataset.kind === kind);
     let count = 0;
     for (const row of rows) {
-      row.hidden = (selected !== "all" && row.dataset.status !== selected)
+      const matchesFilter = selected === "plans" ? row.hasAttribute("data-plan")
+        : selected === "all" || row.dataset.status === selected;
+      row.hidden = !matchesFilter
         || (kind !== "all" && row.dataset.replacement !== kind)
         || !row.dataset.search.toLowerCase().includes(query);
       if (!row.hidden) count++;
@@ -57,12 +65,21 @@ function setupDirectory() {
       link.hidden = !query || !link.dataset.match.toLowerCase().includes(query);
       if (!link.hidden) mentions++;
     }
+    let unreleased = 0;
+    for (const {article, search} of previews) {
+      article.hidden = (selected !== "all" && selected !== "plans") || !search.includes(query);
+      if (!article.hidden) unreleased++;
+    }
+    prelaunch.hidden = !unreleased;
+    directory.querySelector(".head").hidden = !count && !!unreleased;
     const showDebuts = selected === "native" && !query;
     related.hidden = !showDebuts && !mentions;
     related.querySelector("#started-link").hidden = !showDebuts;
     related.querySelector("#also").hidden = !mentions;
-    directory.querySelector(".empty").hidden = count + mentions !== 0;
-    document.querySelector("#result").textContent = `${count} ${count === 1 ? "app" : "apps"} found` + (mentions ? `, plus ${mentions} elsewhere on the site` : "");
+    directory.querySelector(".empty").hidden = count + mentions + unreleased !== 0;
+    document.querySelector("#result").textContent = `${count} ${count === 1 ? "app" : "apps"} found`
+      + (unreleased ? `, plus ${unreleased} unreleased` : "")
+      + (mentions ? `, plus ${mentions} elsewhere on the site` : "");
     if (updateURL) {
       const url = new URL(location.href);
       url.hash = "";

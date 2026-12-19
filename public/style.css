@@ -59,12 +59,14 @@ strong, .name { font-weight: 600 }
   .block:hover { background: var(--ink) }
 }
 .tools { margin: 14px 0 32px; gap: 10px }
-.filters, .exits { gap: 23px }
+.filters { gap: 18px }
+.exits { gap: 23px }
 .filters button, .exits button {
   gap: 6px; font-size: 14px; color: #545954;
   white-space: nowrap; min-height: 32px;
 }
 .filters button span { font: 12px var(--mono); color: var(--muted) }
+.filters [data-filter="plans"] { border-left: 1px solid var(--rule); padding-left: 16px; color: var(--green) }
 button[aria-pressed="true"] { text-decoration: underline; color: var(--ink); text-underline-offset: 5px }
 .key { gap: 10px }
 .key::before { content: ""; flex: none; width: 10px; height: 12px }
@@ -90,7 +92,7 @@ kbd { font: 13px var(--mono) }
 .related { display: flex; flex-wrap: wrap; gap: 6px 15px; margin: -15px 0 17px; font: 12px/1.6 var(--mono); color: var(--muted) }
 .related a { color: var(--green) }
 .name small { display: inline-block; font: 12px/1.4 var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 4px }
-.events + .mentions { margin-top: 44px }
+.prelaunch { margin-top: 44px }
 .mentions h2 { font-size: 30px }
 .mentions section + section { margin-top: 54px }
 .mentions section > p { margin: 8px 0 20px; font-size: 15px; color: var(--muted) }
@@ -108,6 +110,11 @@ summary::-webkit-details-marker { display: none }
 summary:hover .name, details[open] .name, .app.highlight .name { color: var(--green); text-decoration: underline; text-underline-offset: 4px }
 .name { font-size: 16px; letter-spacing: -.024em; padding-right: 12px; overflow-wrap: anywhere }
 summary .stack { font: 14px var(--mono); color: var(--muted); padding-right: 12px }
+summary .update {
+  display: block; margin-top: 3px; color: var(--muted);
+  font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+[data-plan] .update { color: var(--green) }
 summary .key { font-size: 14px }
 summary .native { color: var(--green) }
 .toggle { width: 13px; height: 13px; justify-self: end; display: grid; place-items: center }
@@ -167,12 +174,14 @@ h2 { font-size: 35px; letter-spacing: -.04em }
 @media (min-width: 746px) and (max-width: 930px) {
   h1 { font-size: 5.2vw }
   nav { gap: 12px; font-size: 12px }
+  .filters { gap: 13px }
+  .filters button { font-size: 13px; gap: 4px }
+  .filters [data-filter="plans"] { padding-left: 12px }
+  .search { width: 104px }
 }
 @media (max-width: 860px) {
   nav { gap: 15px }
-  .filters { gap: 14px }
-  .filters button { font-size: 13px }
-  .search { width: 110px }
+  .filters button span { display: none }
   .bar { gap: 0 }
   .block.native + .left, .block.left + .moving, .block.moving + .still { margin-left: 2px }
   .block::after { inset: 0 }
@@ -186,7 +195,7 @@ h2 { font-size: 35px; letter-spacing: -.04em }
   .tools { display: grid; grid-template-columns: minmax(0, 1fr); margin: 11px 0 18px; gap: 14px }
   .filters { width: 100%; justify-content: space-between; gap: 4px }
   .filters button { font-size: 13px; gap: 4px }
-  .filters button span { display: none }
+  .filters [data-filter="plans"] { padding-left: 8px }
   .filters .key::before { width: 8px; height: 10px }
   .search { width: 100%; padding: 5px 0 }
   input { font-size: 16px }
@@ -197,7 +206,7 @@ h2 { font-size: 35px; letter-spacing: -.04em }
   .related { margin: -3px 0 12px }
   .mentions article { grid-template-columns: 35% 1fr }
   .grid { grid-template-columns: 36% 32% 1fr 15px }
-  summary .stack { font-size: 12px }
+  summary .stack, summary .update { font-size: 12px }
   li, .events li { grid-template-columns: 125px 1fr }
 }
 @media (max-width: 540px) {
@@ -231,13 +240,13 @@ h2 { font-size: 35px; letter-spacing: -.04em }
   .block.native + .left, .block.left + .moving, .block.moving + .still { margin-left: 0 }
   .reading { font-size: clamp(12px, 3.4vw, 15px) }
   .percentage { font-size: 18px }
-  .filters { display: grid; grid-template-columns: auto auto auto; gap: 3px 10px }
+  .filters { display: grid; grid-template-columns: auto auto auto; gap: 3px 6px }
   .filters button { justify-self: start; font-size: 12px }
-  .filters button:first-child { grid-row: 1 / 3; padding-right: 7px }
-  .filters button:nth-child(even) { grid-column: 2 }
+  .filters [data-filter="plans"] { grid-area: 2 / 1; border: 0; padding: 0 }
+  .filters .key:nth-child(even) { grid-column: 2 }
   .filters button span { display: inline; font-size: 11px }
   .filters button { min-height: 32px }
-  .filters button:nth-child(odd):not(:first-child) { grid-column: 3 }
+  .filters .key:nth-child(odd) { grid-column: 3 }
   li, .events li { display: block }
   li time, li > span { display: block; margin-bottom: 6px; font-size: 12px }
   .exits { gap: 11px }

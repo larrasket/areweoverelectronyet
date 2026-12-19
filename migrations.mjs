@@ -532,6 +532,7 @@ export default [
     platforms: "macOS, Windows, Linux",
     status: "moving",
     stack: "Electron → Tauri",
+    scope: "Webview alpha",
     note: "The Tauri builds are still in alpha.",
     history: [
       ["2026-12-07", "This self-hosted RSS reader switched to Tauri 2 in the 0.3.1 alpha series. The project offers test builds for Mac, Windows and Linux.",
@@ -803,6 +804,7 @@ export default [
     platforms: "macOS, Windows, Linux",
     status: "moving",
     stack: "Electron → Rune",
+    scope: "Native on Mac and Linux",
     note: "Mac and Linux switched. The last Windows build used Electron.",
     history: [
       ["2026-11-13", "Mdow 1.18 shipped its GPU renderer on Mac and Linux. It retired the Swift app and the Linux GTK preview. Windows last got a download in 1.16.3, still on Electron.",

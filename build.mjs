@@ -52,15 +52,27 @@ function phase(app, date) {
   return app.plan?.date === date ? `<span class="phase">${escape(app.plan.stage)}</span>` : "";
 }
 
+const planLabels = {
+  "Proposed": "Native UI proposed",
+  "Prototype": "Native prototype",
+  "In development": "Native rewrite underway",
+  "Public beta": "Native app in public beta",
+  "Early access": "Native app in early access",
+  "Nightly build": "Native nightly build",
+  "Experimental build": "Experimental native build",
+  "On hold": "Native proposal on hold"
+};
+
 function row(app) {
   const {id, name, platforms, stack, note, history} = app;
   const group = category(app);
   const label = group === "left" ? ({webview: "Webview", "native webview": "Mixed", other: "Other exit"}[app.replacement] ?? "Other exit") : statuses[group];
-  const search = [name, app.company, platforms, stack, note, label, app.plan && "native plans " + app.plan.stage, ...(app.aliases ?? [])].join(" ");
-  return `<details class="app" id="${id}" data-status="${group}" data-replacement="${app.replacement ?? ""}" data-name="${escape(name)}" data-search="${escape(search)}">
+  const update = app.plan ? planLabels[app.plan.stage] : app.scope;
+  const search = [name, app.company, platforms, stack, note, label, update, app.plan && "native plans " + app.plan.stage, ...(app.aliases ?? [])].join(" ");
+  return `<details class="app" id="${id}" data-status="${group}" data-replacement="${app.replacement ?? ""}" data-name="${escape(name)}" data-search="${escape(search)}"${app.plan ? " data-plan" : ""}>
     <summary class="grid">
       <span class="name">${escape(name)}${byline(app)}</span>
-      <span class="stack">${escape(stack)}</span>
+      <span class="stack">${escape(stack)}${update ? ` <span class="update">${escape(update)}</span>` : ""}</span>
       <span class="key ${group}">${label}</span>
       <span class="toggle" aria-hidden="true"></span>
     </summary>
@@ -81,6 +93,7 @@ function tracker() {
         <button data-filter="all" aria-pressed="true">All <span>${apps.length}</span></button>
         ${groups.map(({status, entries}) =>
           `<button class="key ${status}" data-filter="${status}" aria-pressed="false">${statuses[status]} <span>${entries.length}</span></button>`).join("")}
+        <button data-filter="plans" aria-pressed="false">Native plans <span>${apps.filter(app => app.plan).length}</span></button>
       </div>
       <label class="search">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -97,7 +110,7 @@ function tracker() {
     <div class="related" hidden>
       <a href="mentions.html#started" id="started-link">Native from day one ↗</a>
       <span id="also">Also on the site</span>
-      ${[...debuts, ...retired, ...prelaunch].map(a => `<a hidden data-match="${escape([a.name, a.company, a.platforms, a.stack].join(" "))}" href="${prelaunch.includes(a) ? "plans" : "mentions"}.html#${a.id}">${escape(a.name)} ↗</a>`).join("\n      ")}
+      ${[...debuts, ...retired].map(a => `<a hidden data-match="${escape([a.name, a.company, a.platforms, a.stack].join(" "))}" href="mentions.html#${a.id}">${escape(a.name)} ↗</a>`).join("\n      ")}
     </div>
     <div role="status" class="sr-only" id="result"></div>
     <div class="head grid">
@@ -111,6 +124,7 @@ function tracker() {
       <span class="stack">Desktop UI</span><span>Status</span>
     </div>
     <div id="rows">${apps.map(row).join("\n")}</div>
+    ${beforeLaunch()}
     <div class="empty" hidden>No matching apps. <button id="reset">Clear filters</button></div>
   </section>`;
 }
@@ -140,15 +154,18 @@ function entry(app) {
     </article>`;
 }
 
-function plans() {
-  return `${timeline(true)}
-    <div class="mentions">
+function beforeLaunch() {
+  return `<div class="mentions prelaunch">
       <section>
         <h2>Before launch</h2>
         <p>Unreleased apps sit outside the progress bar.</p>
         ${prelaunch.map(entry).join("\n")}
       </section>
     </div>`;
+}
+
+function plans() {
+  return timeline(true) + beforeLaunch();
 }
 
 function mentions() {
@@ -220,7 +237,7 @@ function page(view) {
       <dt class="key moving">Migrating</dt><dd>The team is building a replacement, running a beta or rolling it out on some screens or platforms.</dd>
       <dt class="key still">Still Electron</dt><dd>Electron is still the default. We keep proposals and one-off experiments here.</dd>
     </dl>
-    <p>See <a href="plans.html">Native plans ↗</a> for proposals and test builds from the developers. A user request alone doesn’t qualify. Apps in <a href="mentions.html">Honorable mentions ↗</a> sit outside the count.</p>
+    <p>The Native plans filter shows <a href="plans.html">developer updates ↗</a> across all statuses. A user request alone doesn’t qualify. Apps in <a href="mentions.html">Honorable mentions ↗</a> sit outside the count.</p>
     <details class="method">
       <summary>Popularity, dates and measurements</summary>
       <p>Popularity is an estimate. We rank familiar products by name recognition. For smaller projects we use GitHub stars, then downloads of the latest release to break ties. We place apps without public repositories alongside similar products.</p>

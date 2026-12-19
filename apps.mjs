@@ -96,7 +96,7 @@ const featured = [
   },
   {
     id: "troy", name: "Troy", platforms: both, status: "still", stack: "Electron",
-    note: "Rust browser shell planned for version 2.",
+    scope: "Rust shell planned", note: "Rust browser shell planned for version 2.",
     history: [
       ["2026-12-03", "Troy’s developers plan to replace the Electron shell with Rust in version 2. The browser will still use Chromium to display pages. The team hasn’t said how it will draw every part of the interface.",
         ["Roadmap", "https://github.com/velofy/troy/blob/0f2b9c46d53c21c83fc23ad1adb170b869d12a01/README.md"],
@@ -106,7 +106,7 @@ const featured = [
   },
   {
     id: "timodesk", name: "TimoDesk", platforms: desktop, status: "moving", stack: "SwiftUI / WPF / Electron",
-    note: "The Linux tracker still uses Electron.",
+    scope: "Native on Mac and Windows", note: "The Linux tracker still uses Electron.",
     history: [
       ["2026-07-16", "TimoDesk used to ship one Electron time tracker for all three desktops. Version 2 moved the Mac app to SwiftUI and the Windows app to WPF. Linux kept Electron.",
         ["Release history", "https://timodesk.com/release"],
@@ -123,7 +123,7 @@ const featured = [
   },
   {
     id: "douyin", name: "Douyin", company: "ByteDance", aliases: ["抖音"], platforms: "Windows", status: "moving",
-    stack: "Electron → Lynxtron", note: "The first screen loads with Lynxtron.",
+    stack: "Electron → Lynxtron", scope: "Startup screen only", note: "The first screen loads with Lynxtron.",
     history: [
       ["2026-12-17", "Douyin now uses Lynxtron at startup on Windows. At the 90th percentile, the wait for the first feed after a cold start fell from 19 seconds to 10.8. The team hasn’t confirmed a switch for the rest of the app.",
         ["Lynx team", "https://lynxjs.org/next/blog/lynxtron"]]
@@ -275,7 +275,7 @@ const featured = [
   },
   {
     id: "delta", name: "Delta Chat", platforms: desktop, status: "moving",
-    stack: "Electron → Tauri", note: "The Tauri build is experimental.",
+    stack: "Electron → Tauri", scope: "Experimental webview", note: "The Tauri build is experimental.",
     history: [
       ["2025-05-22", "The project showed the desktop interface running in Firefox as part of its Tauri port. The repository still lists Electron as the default desktop app.",
         ["Developer post", "https://delta.chat/en/2025-05-22-browser-edition"], ["Current builds", "https://github.com/deltachat/deltachat-desktop"]]
