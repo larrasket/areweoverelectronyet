@@ -18,6 +18,16 @@ export const statuses = {
 
 const featured = [
   {
+    id: "screenstudio", name: "Screen Studio", platforms: "macOS", status: "moving",
+    stack: "Electron → Swift", plan: {stage: "Public beta", date: "2026-12-09"},
+    history: [
+      ["2026-12-09", "Adam Pietrasiak announced a Swift rewrite of Screen Studio. He says the app shrank from 984 MB to 274 MB. The native beta requires Apple silicon and macOS 27 or later. The regular download still offers version 4.",
+        ["Founder on X", "https://x.com/pie6k/status/2130614104985624901"],
+        ["Swift beta", "https://screen.studio/native"],
+        ["Regular download", "https://screen.studio/download"]]
+    ]
+  },
+  {
     id: "wappler", name: "Wappler", platforms: desktop, status: "moving", stack: "Electron → GPUI",
     plan: {stage: "In development", date: "2026-11-13"},
     history: [
@@ -178,9 +188,13 @@ const featured = [
   {
     id: "notion", name: "Notion", platforms: both, status: "still",
     stack: "Electron", note: "The SwiftUI rewrite was on mobile.",
+    scope: "Native recording, Electron UI",
     history: [
       ["2026-10-28", "Notion rebuilt Home, then Search, in SwiftUI on iPhone and iPad. Its mobile lead said the app launched at least twice as fast. The Mac and Windows apps still use Electron.",
         ["Apple interview", "https://developer.apple.com/news/?id=tejokjnx"], electron],
+      ["2026-03-25", "Notion engineer Jake Teton-Landis said the desktop team wrote native code to record microphone audio for Meeting Notes. It also uses native SQLite bindings. Electron still draws the interface.",
+        ["Notion engineer on HN", "https://news.ycombinator.com/item?id=47516530"],
+        ["How the cache works", "https://news.ycombinator.com/item?id=40989990"]],
       ["2024-05-01", "On Android, Home began loading from a saved copy of the account and workspace while the session started. Notion measured about a 30% improvement in the first render.",
         ["Notion Engineering", "https://www.notion.com/blog/notion-on-android-is-now-more-than-twice-as-fast-to-launch"]],
       ["2021-04-21", "On desktop, Notion replaced IndexedDB with SQLite. Notion reported 50% faster initial page loads for most users. It didn’t measure app launch time in that test.",
@@ -201,6 +215,9 @@ const featured = [
     id: "slack", name: "Slack", platforms: desktop, status: "still",
     stack: "Electron", note: "Workspaces share a renderer now.",
     history: [
+      ["2024-08-09", "Anaïs Betts, who moved Slack for Mac off the system webview, said bugs in older versions of Safari had helped drive the switch to Electron.",
+        ["Betts on HN", "https://news.ycombinator.com/item?id=41204802"],
+        ["Original Mac port", "https://news.ycombinator.com/item?id=18763449"]],
       ["2019-07-22", "Slack used to run a whole copy of its web client for each workspace. Its rewrite let workspaces share a process. Slack reported 33% faster launches and up to 50% less memory use.",
         ["Slack Engineering", "https://slack.engineering/rebuilding-slack-on-the-desktop/"],
         ["Slack’s measurements", "https://slack.com/blog/productivity/introducing-a-more-efficient-slack-desktop-experience"], electron]
@@ -219,11 +236,14 @@ const featured = [
   {
     id: "1password", name: "1Password", platforms: "macOS", status: "still",
     stack: "Electron + Rust", note: "Rust underneath, Electron on top.",
+    scope: "SwiftUI version shelved",
     history: [
       ["2022-05-03", "1Password 8 shipped on Mac with a shared Rust core and an Electron interface.",
         ["Mac launch", "https://1password.com/blog/1password-8-for-mac"], ["Mac release notes", "https://releases.1password.com/mac/stable/"]],
       ["2021-08-12", "The team had a SwiftUI version in the works. It shelved that one so the same desktop client could cover older macOS releases.",
-        ["1Password Engineering", "https://1password.com/blog/1password-8-the-story-so-far"]]
+        ["1Password Engineering", "https://1password.com/blog/1password-8-the-story-so-far"]],
+      ["2021-05-19", "Co-founder Dave Teare said Sciter and Tauri looked interesting for a future review. At the time he was happy with Electron and Rust.",
+        ["Dave Teare on HN", "https://news.ycombinator.com/item?id=27215275"]]
     ]
   },
   {
@@ -240,10 +260,15 @@ const featured = [
   {
     id: "vscode", aliases: ["VS Code", "vscode", "Microsoft"], name: "Visual Studio Code", platforms: desktop, status: "still",
     stack: "Electron", note: "The desktop editor uses Chromium.",
+    scope: "Testing a Rust editor renderer",
     history: [
       ["", "Microsoft documents how VS Code uses Chromium’s network stack. You can also read the code that opens the editor’s Electron windows.",
         ["VS Code docs", "https://code.visualstudio.com/docs/setup/network"],
-        ["Window code", "https://github.com/microsoft/vscode/blob/main/src/vs/code/electron-main/app.ts"]]
+        ["Window code", "https://github.com/microsoft/vscode/blob/main/src/vs/code/electron-main/app.ts"]],
+      ["2026-12-16", "Microsoft is testing a Rust and WebAssembly renderer that draws parts of the editor with WebGPU. It runs inside VS Code. Maintainer deepak1556 ruled out a separate Rust rewrite.",
+        ["Renderer update", "https://github.com/microsoft/vscode/issues/353654#issuecomment-7757714534"]],
+      ["2022-12-21", "The desktop team was following Flutter, Tauri and WebView2. It hadn’t started evaluating a move off Electron.",
+        ["Runtime discussion", "https://github.com/microsoft/vscode/issues/118308#issuecomment-1362215823"]]
     ]
   },
   {
@@ -293,7 +318,12 @@ const featured = [
   {
     id: "github", name: "GitHub Desktop", platforms: both, status: "still",
     stack: "Electron", note: "Two desktop clients became one.",
+    scope: "Native rewrite off the roadmap",
     history: [
+      ["2026-12-09", "GitHub Desktop maintainer Markus Olsson said the team had revisited Tauri after its beta and had no plans to switch.",
+        ["Maintainer reply", "https://github.com/desktop/desktop/issues/23319#issuecomment-7546982476"]],
+      ["2026-08-31", "Sergio Padrino said GitHub had already replaced its separate Mac and Windows apps with one Electron codebase. A return to native clients was off the roadmap.",
+        ["Native client request", "https://github.com/desktop/desktop/issues/22781#issuecomment-5480459143"]],
       ["2017-09", "GitHub shipped version 1.0 of its shared Electron client. Within six months it had more users than the classic Windows and Mac apps put together.",
         ["GitHub retrospective", "https://github.blog/news-insights/everyones-moving-to-github-desktop/"],
         ["Current source", "https://github.com/desktop/desktop/blob/development/app/package.json"]]
@@ -312,9 +342,15 @@ const featured = [
     id: "obsidian", name: "Obsidian", platforms: desktop, status: "still",
     stack: "Electron", note: "The installer supplies the browser.",
     history: [
+      ["2026-12-02", "Obsidian’s new native interface arrived on phones. The November desktop installer still shipped Electron. CEO Steph Ango credits local files and offline access for much of the app’s speed.",
+        ["Phone release", "https://obsidian.md/changelog/2026-12-02-mobile-v1.16.0/"],
+        ["Desktop installer", "https://obsidian.md/changelog/2026-11-12-desktop-v1.15.1/"],
+        ["Ango on X", "https://x.com/kepano/status/2122360935335735685"]],
       ["2026-10-22", "Obsidian Desktop 1.14.5 updated Electron to 43.8.3. Obsidian ships the runtime through its installer, separately from the usual in-app updates.",
         ["Version 1.14.5", "https://obsidian.md/changelog/2026-10-22-desktop-v1.14.5/"],
-        ["Installer notes", "https://obsidian.md/changelog/2026-10-05-desktop-v1.14.4/"]]
+        ["Installer notes", "https://obsidian.md/changelog/2026-10-05-desktop-v1.14.4/"]],
+      ["2022-07-27", "While working on Obsidian’s new theme, Steph Ango said the team would keep Electron. It had added native menus, fonts and scrollbars in version 0.15.",
+        ["Ango on HN", "https://news.ycombinator.com/item?id=32253636"]]
     ]
   },
   {
@@ -330,6 +366,7 @@ const featured = [
   {
     id: "signal", name: "Signal", platforms: desktop, status: "still",
     stack: "Electron", note: "You used to need Chrome installed.",
+    scope: "Catalyst considered in 2021",
     history: [
       ["2021-01-11", "Signal developer Evan Hahn said the team was evaluating Mac Catalyst. At the time, Signal had no plans to drop Electron.",
         ["Developer comment", "https://github.com/signalapp/Signal-Desktop/issues/4743#issuecomment-758213439"]],
@@ -351,8 +388,12 @@ const featured = [
     id: "rstudioide", name: "RStudio", platforms: desktop, status: "still",
     stack: "Electron", note: "Posit switched for screen reader support.",
     history: [
+      ["2026-10-26", "Asked about Tauri again, RStudio’s Kevin Ushey asked for timings that would show whether Electron or the IDE’s JavaScript was slowing things down.",
+        ["Developer reply", "https://github.com/rstudio/rstudio/issues/19277#issuecomment-6421185340"]],
       ["2023-03-07", "Posit wrote about its six-month port of RStudio Desktop to Electron for version 2022.12.0. One reason for the move was better support for screen readers.",
-        ["Posit", "https://posit.co/blog/rstudio-2022-12-0-update-whats-new"]]
+        ["Posit", "https://posit.co/blog/rstudio-2022-12-0-update-whats-new"]],
+      ["2023-02-02", "Posit closed a request to move RStudio to Tauri. Kevin Ushey clarified that the team had no plans for the switch.",
+        ["Earlier request", "https://github.com/rstudio/rstudio/issues/12230#issuecomment-1414299016"]]
     ]
   },
   {
@@ -366,9 +407,14 @@ const featured = [
   {
     id: "claude", aliases: ["Anthropic"], name: "Claude Desktop", platforms: both, status: "still",
     stack: "Electron", note: "Desktop client only. The CLI is separate.",
+    plan: {stage: "Mac experiment", date: "2026-08-17"},
     history: [
       ["", "The Electron maintainers list Anthropic’s Claude among the apps built on their framework. That’s the app you download for Mac or Windows.",
         electron, ["Desktop downloads", "https://claude.com/download"]],
+      ["2026-08-17", "Anthropic’s Boris Cherny tried rewriting Claude Desktop for Mac in Swift. He had an agent compare screenshots of both apps. Asked about a native Mac release in August, he said the team couldn’t commit to one.",
+        ["Cherny’s GitHub reply", "https://github.com/anthropics/claude-code/issues/72413#issuecomment-5310809042"],
+        ["July interview", "https://www.ycrootaccess.com/p/boris-cherny-building-claude-code"],
+        ["Video interview", "https://www.youtube.com/watch?v=qyPCVqFUyDo&t=1230s"]],
       ["2026-02-21", "Anthropic’s Boris Cherny said Electron lets the team share code with the web app. He left the door open to a change without announcing a native rewrite.",
         ["Boris Cherny on Hacker News", "https://news.ycombinator.com/item?id=47106368"]]
     ]

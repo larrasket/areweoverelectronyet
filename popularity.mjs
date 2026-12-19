@@ -8,7 +8,7 @@ export default [
   "postman", "cursor", "bitwarden", "proton", "asana", "clickup", "opencode",
   "drawio", "arduino", "linear", "wordpress", "streamlabs", "loom", "rstudioide",
   "compass", "mullvad", "joplin", "etcher", "gitkraken", "ledger", "itch",
-  "insomnia", "plexamp", "longbridge", "splice", "mattermost", "logseq", "element",
+  "insomnia", "plexamp", "longbridge", "splice", "screenstudio", "mattermost", "logseq", "element",
   "affine", "adguard", "azurestorage", "fastmail", "jupyterlab", "flipper", "jitsi",
   "lemonade", "lobehub", "ccswitch", "jan", "rocketchat", "delta", "tuta",
   "podman", "zulip", "wpstudio", "rancher", "redisinsight", "heroic", "kirocrew",

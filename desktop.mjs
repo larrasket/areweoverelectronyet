@@ -8,7 +8,10 @@ export default [
     note: "Local notes live in SQLite.",
     history: [
       ["", "Joplin’s desktop build puts Electron, its updater and SQLite in the same app.",
-        ["Desktop source","https://github.com/laurent22/joplin/blob/dev/packages/app-desktop/package.json"]]
+        ["Desktop source","https://github.com/laurent22/joplin/blob/dev/packages/app-desktop/package.json"]],
+      ["2020-10-19", "Joplin’s creator Laurent Cozic said the team couldn’t spare months to replace Electron. He’d used Qt and QML in Joplin’s first prototype.",
+        ["Cozic on the rewrite", "https://discourse.joplinapp.org/t/desktop-moving-from-electron-to-native-to-future-proof-all-platforms/7613/60"],
+        ["Early Qt version", "https://discourse.joplinapp.org/t/desktop-moving-from-electron-to-native-to-future-proof-all-platforms/7613/38"]]
     ]
   },
   {
@@ -54,9 +57,12 @@ export default [
     status: "still",
     stack: "Electron",
     note: "Even the offline diagram editor.",
+    scope: "Tested WebKit, kept Electron",
     history: [
       ["", "The diagrams.net desktop app opens the editor from src/main/electron.js and ships its own updater.",
-        ["Desktop source","https://github.com/jgraph/drawio-desktop/blob/dev/package.json"]]
+        ["Desktop source","https://github.com/jgraph/drawio-desktop/blob/dev/package.json"]],
+      ["2026-11-07", "David Benson tested the same diagram editor in Electron and Apple’s WKWebView. The webview would cut the download size, but a 5,000-shape diagram took 1,006 MB of memory in WebKit versus 634 MB in Electron. He decided against the port.",
+        ["Developer’s measurements", "https://github.com/jgraph/drawio-desktop/issues/2044#issuecomment-6714082553"]]
     ]
   },
   {
@@ -92,7 +98,9 @@ export default [
     note: "A browser for flashing SD cards.",
     history: [
       ["", "Etcher uses React for its interface and Electron Forge to package the disk image writer.",
-        ["Desktop source","https://github.com/balena-io/etcher/blob/master/package.json"]]
+        ["Desktop source","https://github.com/balena-io/etcher/blob/master/package.json"]],
+      ["2021-09-01", "Etcher maintainer thundron said the team had considered other frameworks. The number of Electron APIs in use put a switch a long way off.",
+        ["Maintainer reply", "https://github.com/balena-io/etcher/issues/3568#issuecomment-910199560"]]
     ]
   },
   {
@@ -114,9 +122,17 @@ export default [
     status: "still",
     stack: "Electron",
     note: "The web app ships inside the download.",
+    scope: "Separate Tauri prototype",
     history: [
       ["", "Element packs its web client into webapp.asar and launches it from an Electron entry point.",
-        ["Desktop source","https://github.com/element-hq/element-desktop/blob/develop/package.json"]]
+        ["Desktop source","https://github.com/element-hq/element-desktop/blob/develop/package.json"]],
+      ["2026-02-12", "Element maintainer t3chguy clarified that the Tauri prototype was a separate Matrix client built on the Rust SDK. The existing desktop app still uses Electron.",
+        ["Maintainer clarification", "https://github.com/element-hq/element-web/issues/32278#issuecomment-3889846263"],
+        ["Rust SDK update", "https://news.ycombinator.com/item?id=46903661"]],
+      ["2024-11-03", "Element co-founder Matthew Hodgson built an unreleased desktop prototype called Aurora with Tauri and the Matrix Rust SDK. Tauri uses a webview for the interface.",
+        ["Hodgson on HN", "https://news.ycombinator.com/item?id=42035916"]],
+      ["2022-11-05", "Hodgson included native desktop apps when he outlined the original scope of Element X.",
+        ["Original discussion", "https://news.ycombinator.com/item?id=33484998"]]
     ]
   },
   {
@@ -128,7 +144,10 @@ export default [
     note: "One client across three platforms.",
     history: [
       ["", "Rocket.Chat uses Electron Builder for the Mac App Store and its direct Mac download.",
-        ["Desktop source","https://github.com/RocketChat/Rocket.Chat.Electron/blob/dev/package.json"]]
+        ["Desktop source","https://github.com/RocketChat/Rocket.Chat.Electron/blob/dev/package.json"]],
+      ["2024-07-25", "Rocket.Chat built a Tauri prototype as a Google Summer of Code project. Maintainer Jean Brito said it lacked features the Electron app relied on and saw little difference in resource use.",
+        ["Maintainer reply", "https://github.com/RocketChat/Rocket.Chat.Electron/issues/1647#issuecomment-2250117094"],
+        ["Prototype", "https://github.com/RocketChat/Tauri.Desktop.App"]]
     ]
   },
   {
@@ -138,9 +157,13 @@ export default [
     status: "still",
     stack: "Electron",
     note: "The chat window runs on Chromium.",
+    scope: "Tauri prototype proposed",
     history: [
       ["", "Zulip’s desktop project installs Electron before building the app with electron-vite.",
-        ["Desktop source","https://github.com/zulip/zulip-desktop/blob/main/package.json"]]
+        ["Desktop source","https://github.com/zulip/zulip-desktop/blob/main/package.json"]],
+      ["2022-09-21", "Zulip maintainer Anders Kaseorg said a move to Tauri was planned. Zulip’s project brief asks for a prototype to test whether the switch is viable. The desktop app still ships Electron.",
+        ["Maintainer reply", "https://github.com/zulip/zulip-desktop/issues/1240#issuecomment-1254138620"],
+        ["Prototype brief", "https://github.com/zulip/zulip/blob/main/docs/outreach/gsoc.md"]]
     ]
   },
   {
@@ -200,7 +223,9 @@ export default [
     note: "The desktop client has its own package.",
     history: [
       ["", "Bruno keeps the desktop launcher in bruno-electron, with separate build commands for macOS, Windows and Linux.",
-        ["Desktop source","https://github.com/usebruno/bruno/blob/main/packages/bruno-electron/package.json"]]
+        ["Desktop source","https://github.com/usebruno/bruno/blob/main/packages/bruno-electron/package.json"]],
+      ["2023-03-29", "Bruno founder Anoop M D dropped plans for a Tauri build, citing the work needed to replace Electron’s messaging between processes.",
+        ["Founder’s reply", "https://github.com/usebruno/bruno/issues/20#issuecomment-1488185033"]]
     ]
   },
   {
@@ -260,7 +285,9 @@ export default [
     note: "Kubernetes with a Vue front end.",
     history: [
       ["", "Rancher Desktop ships an Electron interface alongside its Kubernetes client.",
-        ["Desktop source","https://github.com/rancher-sandbox/rancher-desktop/blob/main/package.json"]]
+        ["Desktop source","https://github.com/rancher-sandbox/rancher-desktop/blob/main/package.json"]],
+      ["2026-03-02", "Rancher Desktop closed its Tauri research task. Jan Dubois said the team never ran the evaluation and had committed to Electron.",
+        ["Decision on GitHub", "https://github.com/rancher-sandbox/rancher-desktop/issues/492#issuecomment-3986863427"]]
     ]
   },
   {
@@ -272,7 +299,9 @@ export default [
     note: "The container dashboard uses Chromium.",
     history: [
       ["", "Podman Desktop builds the main process and extensions separately before packaging them with Electron Builder.",
-        ["Desktop source","https://github.com/podman-desktop/podman-desktop/blob/main/package.json"]]
+        ["Desktop source","https://github.com/podman-desktop/podman-desktop/blob/main/package.json"]],
+      ["2023-07-24", "Podman Desktop maintainer benoitf said the JavaScript plugin system made Tauri a poor fit. He left the door open to revisiting it.",
+        ["Maintainer reply", "https://github.com/podman-desktop/podman-desktop/issues/3318#issuecomment-1648526434"]]
     ]
   },
   {
@@ -370,7 +399,9 @@ export default [
     note: "The AI tools have a separate build.",
     history: [
       ["", "Cherry Studio builds its agent runtimes before compiling the Electron interface.",
-        ["Desktop source","https://github.com/CherryHQ/cherry-studio/blob/main/package.json"]]
+        ["Desktop source","https://github.com/CherryHQ/cherry-studio/blob/main/package.json"]],
+      ["2024-09-11", "Cherry Studio developer kangfenmao said a Tauri port would mean replacing Node.js features and libraries the app relied on. He chose to keep Electron.",
+        ["Developer reply in Chinese", "https://github.com/CherryHQ/cherry-studio/issues/64#issuecomment-2342964741"]]
     ]
   },
   {
@@ -380,9 +411,14 @@ export default [
     status: "still",
     stack: "Electron",
     note: "Web and desktop builds share a project.",
+    scope: "Tried Tauri, returned to Electron",
     history: [
       ["", "Chatbox builds separate Electron components for the main process, preload scripts and chat window.",
-        ["Desktop source","https://github.com/chatboxai/chatbox/blob/main/package.json"]]
+        ["Desktop source","https://github.com/chatboxai/chatbox/blob/main/package.json"]],
+      ["2023-07-17", "Chatbox’s Bin Huang explained the return to Electron. Users had reported blank windows after updates, crashes on Windows and slow performance on Ubuntu.",
+        ["Maintainer’s account", "https://github.com/chatboxai/chatbox/issues/840#issuecomment-1637297731"]],
+      ["2023-03-19", "Chatbox merged a switch from Electron to Tauri.",
+        ["Merged change", "https://github.com/chatboxai/chatbox/pull/71"]]
     ]
   },
   {
@@ -572,9 +608,12 @@ export default [
     status: "still",
     stack: "Electron",
     note: "The VPN window is a React app.",
+    scope: "Explored Electron alternatives",
     history: [
       ["", "Mullvad builds its desktop controls with React, Vite and Electron.",
-        ["Desktop source","https://github.com/mullvad/mullvadvpn-app/blob/main/desktop/packages/mullvad-vpn/package.json"]]
+        ["Desktop source","https://github.com/mullvad/mullvadvpn-app/blob/main/desktop/packages/mullvad-vpn/package.json"]],
+      ["2025-10-16", "Mullvad’s David Göransson said the team was looking into replacements for Electron. He named Tauri as one candidate and listed accessibility, privacy and long-term support among the tradeoffs. He didn’t name a native toolkit.",
+        ["Developer reply", "https://github.com/mullvad/mullvadvpn-app/issues/4063#issuecomment-3409407807"]]
     ]
   },
   {
@@ -596,9 +635,12 @@ export default [
     status: "still",
     stack: "Electron",
     note: "The chat window has its own shell.",
+    scope: "Native Mac context menus",
     history: [
       ["", "LobeHub opens its desktop app through shell/main.js and packages it with Electron Builder.",
-        ["Desktop source","https://github.com/lobehub/lobehub/blob/canary/apps/desktop/package.json"]]
+        ["Desktop source","https://github.com/lobehub/lobehub/blob/canary/apps/desktop/package.json"]],
+      ["2026-07-28", "LobeHub merged native macOS context menus for chats, files and tasks. The app opens them through Electron.",
+        ["Merged change", "https://github.com/lobehub/lobehub/pull/17648"]]
     ]
   },
   {
@@ -692,6 +734,9 @@ export default [
       ["", "Updating Codex installs the new ChatGPT desktop app. The Mac build still carries the Codex bundle ID and ships Electron.",
         ["OpenAI","https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"],
         ["Mac package report","https://github.com/seanthegeek/doubleagent/issues/121"]],
+      ["2026-11-04", "Jimmy Lai posted a screenshot of a prompt asking for the Codex UI in Rust. Andrew Ambrosino joked that he’d tried it with every new model. Neither announced a native desktop client.",
+        ["Lai’s screenshot on X", "https://x.com/feedthejim/status/2118104390024511513"],
+        ["Ambrosino’s reply", "https://x.com/ajambrosino/status/2118115815581241374"]],
       ["2026-02-02", "OpenAI launched Codex on Mac first. Romain Huet from the Codex team said they picked Electron to support Windows and Linux too.",
         ["Codex team on HN","https://news.ycombinator.com/item?id=46859673"],
         ["Launch","https://openai.com/index/introducing-the-codex-app/"]]
@@ -743,7 +788,9 @@ export default [
     note: "Your Chrome extensions stay in Chrome.",
     history: [
       ["2026-06-16", "ClickUp’s desktop guide explains why the extensions you use on the web don’t carry over to its Electron app.",
-        ["ClickUp desktop guide","https://clickup.com/blog/how-to-use-clickup-desktop-app/"]]
+        ["ClickUp desktop guide","https://clickup.com/blog/how-to-use-clickup-desktop-app/"]],
+      ["2023-07-21", "ClickUp took a Swift rewrite for Mac off the table. Ivan Kanevski left open the possibility of adding more native components over time.",
+        ["ClickUp roadmap reply", "https://feedback.clickup.com/feature-requests/p/native-macos-app-and-design"]]
     ]
   },
   {
@@ -754,6 +801,8 @@ export default [
     stack: "Electron",
     note: "React on the web and on the Mac.",
     history: [
+      ["2026-09-12", "Karri Saarinen’s post about building Linear natively from day one referred to the mobile app. The desktop app still uses Electron.",
+        ["Saarinen on X", "https://x.com/karrisaarinen/status/2098626352752836817"]],
       ["2019-04-26", "Linear launched its Mac client by wrapping the React app in Electron. That gave it a Dock badge and desktop notifications.",
         ["Linear launch","https://linear.app/changelog/2019-04-25-linear-desktop-app"],
         ["macOS app tracker","https://avarayr.github.io/shamelectron/"]]
@@ -766,10 +815,13 @@ export default [
     status: "still",
     stack: "Electron",
     note: "The Linux updater was a custom job.",
+    scope: "Tested system webviews in 2022",
     history: [
       ["", "Postman built its own Linux updater for version 6.1 to give Linux users the same update flow as Mac and Windows users.",
         ["Postman Engineering","https://blog.postman.com/spotlight-on-engineering-samvelraja-sakthivel/"],
-        ["Electron apps","https://www.electronjs.org/"]]
+        ["Electron apps","https://www.electronjs.org/"]],
+      ["2022-09-16", "Postman engineer Juan Cruz Viotti said his team was comparing system webviews with Chromium inside Postman. Switching to Tauri would have meant porting a large JavaScript process to Rust.",
+        ["Desktop team on GitHub", "https://github.com/postmanlabs/postman-app-support/issues/11274#issuecomment-1249380510"]]
     ]
   },
   {
@@ -820,7 +872,11 @@ export default [
     history: [
       ["", "Electron lists Dropbox as a desktop user. The Mac app also appears in the tracker for Electron’s graphics bug on macOS Tahoe.",
         ["Electron apps","https://www.electronjs.org/"],
-        ["macOS app tracker","https://avarayr.github.io/shamelectron/"]]
+        ["macOS app tracker","https://avarayr.github.io/shamelectron/"]],
+      ["2026-12-19", "Former Dropbox engineer Alex Kritchevsky recalled an internal debate about separate native clients. His team pushed to move more of the interface to Electron because maintaining the old Qt and Cocoa code was taking too long.",
+        ["Former engineer on HN", "https://news.ycombinator.com/item?id=50961415"]],
+      ["2026-11-05", "Dropbox engineers described how the new desktop app reuses React components and embeds entire pages from dropbox.com in Electron.",
+        ["Dropbox engineering", "https://dropbox.tech/machine-learning/how-aiassisted-development-helped-us-build-the-new-dropbox-experience"]]
     ]
   },
   {

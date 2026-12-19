@@ -54,6 +54,7 @@ function phase(app, date) {
 
 const planLabels = {
   "Proposed": "Native UI proposed",
+  "Mac experiment": "Native Mac experiment",
   "Prototype": "Native prototype",
   "In development": "Native rewrite underway",
   "Public beta": "Native app in public beta",
