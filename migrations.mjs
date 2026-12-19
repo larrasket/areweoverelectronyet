@@ -1242,7 +1242,7 @@ export default [
         ["Version 9.4.1","https://github.com/KrabsWong/yes-sessions/releases/tag/v9.4.1"],
         ["Version 11.0.2","https://github.com/KrabsWong/yes-sessions/releases/tag/v11.0.2"]]
     ]
-  },
+  },
   {
     id: "codenomad",
     replacement: "native",
@@ -1250,9 +1250,9 @@ export default [
     platforms: "macOS, Windows, Linux",
     status: "left",
     stack: "Rust + Rune",
-    note: "Moved from Electron and Tauri to Rust and Rune across desktop, web, Android, and iOS.",
+    note: "The desktop client moved from Electron and Tauri to Rust and Rune.",
     history: [
-      ["2026-12-17", "CodeNomad 2.0 replaced the Electron and Tauri SolidJS desktop shells with a native Rust and Rune client for OpenCode V2 across Windows, macOS, Linux, Web, Android, and iOS. Chromium stays out of startup, while an optional browser view handles live web previews.",
+      ["2026-12-17", "CodeNomad 2.0 replaced its Electron and Tauri desktop shells with a native Rust and Rune interface for OpenCode V2 on Windows, macOS, and Linux.",
         ["CodeNomad 2.0", "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.0"],
         ["CodeNomad 1.0", "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.0.0"]]
     ]
