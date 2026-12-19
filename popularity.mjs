@@ -27,7 +27,7 @@ export default [
   "franz", "positron", "coopanion", "scrcpygui", "pulsar", "echomusic", "claudedevtools",
   "piclist", "opennow", "openchatcut", "legcord", "pagekin", "figmaforlinux",
   "stemroller", "thoriumreader", "exifcleaner", "biu", "sabaki", "ravenreader", "ariangnative",
-  "antares", "nodeterm", "aingdesk", "dopamine", "webcord", "opencowork", "muffon",
+  "codenomad", "antares", "nodeterm", "aingdesk", "dopamine", "webcord", "opencowork", "muffon",
   "todometer", "opencomic", "witsy", "tidgi", "appium", "colorpicker", "yarle",
   "electronmail", "opencove", "stykanimate", "sokuji", "stashbase",
   "easyread", "bdash", "aiderdesk", "treemap", "nexuslauncher", "beaver", "echo",
