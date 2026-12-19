@@ -1,3 +1,4 @@
+# Cloudflare Pages builds and publishes dist/ on pushes to main.
 dist/
 node_modules/
 .DS_Store
