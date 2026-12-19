@@ -9,10 +9,13 @@ const timeline = readFileSync("dist/timeline.html", "utf8");
 
 test("Every app has a unique, stable link and a valid status", () => {
   const ids = new Set();
+  const names = new Set();
   for (const app of apps) {
     assert.match(app.id, /^[a-z0-9-]+$/);
     assert(!ids.has(app.id), app.id);
     ids.add(app.id);
+    assert(!names.has(app.name.toLowerCase()), app.name);
+    names.add(app.name.toLowerCase());
     assert(Object.hasOwn(statuses, app.status), app.id);
     assert.equal(Boolean(app.replacement), app.status === "left", app.id);
     for (const kind of app.replacement?.split(" ") ?? []) {
@@ -21,6 +24,8 @@ test("Every app has a unique, stable link and a valid status", () => {
     assert(home.includes(`class="app" id="${app.id}"`), app.id);
   }
   assert.equal(home.match(/<details /g).length, apps.length);
+  const allIds = [...home.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(allIds).size, allIds.length);
   for (const [, id] of timeline.matchAll(/href="index.html#([^"]+)"/g)) assert(ids.has(id), id);
 });
 
@@ -51,9 +56,15 @@ test("All dated events appear on the timeline, most recent first", () => {
 
 test("The count excludes previews and counts each app once", () => {
   const left = apps.filter(a => a.status === "left").length;
-  assert(home.includes(`<strong>${left} of ${apps.length}</strong>`));
+  const native = apps.filter(a => a.replacement === "native").length;
+  assert(home.includes(`value="${left}" max="${apps.length}">${(100 * left / apps.length).toFixed(1)}%</progress>`));
+  assert(home.includes(`${native} went native.`));
+  const segments = [...home.matchAll(/class="block (\w+)" href="#([^"]+)"/g)];
+  assert.equal(segments.length, apps.length);
+  assert.deepEqual(new Set(segments.map(m => m[2])), new Set(apps.map(a => a.id)));
   for (const key of Object.keys(statuses)) {
-    const total = apps.filter(app => app.status === key).length;
+    const total = apps.filter(app => (app.replacement === "native" ? "native" : app.status) === key).length;
+    assert.equal(segments.filter(m => m[1] === key).length, total);
     assert(home.includes(`${statuses[key]} <span>${total}</span>`));
   }
 });
@@ -63,6 +74,6 @@ test("The static pages only load local assets and every reference resolves", () 
     for (const [, file] of page.matchAll(/(?:src|href)="([^"#]+)"/g)) {
       if (!file.startsWith("https://")) assert(existsSync(`dist/${file}`), file);
     }
-    assert.doesNotMatch(page, /src="https?:|\u2014/);
+    assert.doesNotMatch(page, /src="https?:|\u2014|<img\b/);
   }
 });

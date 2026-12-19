@@ -4,6 +4,9 @@ if (directory) setupDirectory();
 function setupDirectory() {
   const list = document.querySelector("#rows");
   const rows = [...list.querySelectorAll("details")];
+  const bar = document.querySelector(".bar");
+  const blocks = [...bar.querySelectorAll(".block")];
+  const byId = new Map(blocks.map(b => [b.hash.slice(1), b]));
   const filters = [...directory.querySelectorAll("[data-filter]")];
   const exits = directory.querySelector(".exits");
   const kinds = [...exits.querySelectorAll("[data-kind]")];
@@ -24,7 +27,7 @@ function setupDirectory() {
     let count = 0;
     for (const row of rows) {
       row.hidden = (selected !== "all" && row.dataset.status !== selected)
-        || (kind !== "all" && !row.dataset.replacement.split(" ").includes(kind))
+        || (kind !== "all" && row.dataset.replacement !== kind)
         || !row.dataset.search.toLowerCase().includes(query);
       if (!row.hidden) count++;
     }
@@ -69,7 +72,7 @@ function setupDirectory() {
     const sorted = [...rows];
     if (order) sorted.sort((a, b) => order * a.dataset.name.localeCompare(b.dataset.name, "en"));
     list.replaceChildren(...sorted);
-    sort.dataset.order = order;
+    sort.textContent = order === 1 ? "↑" : order === -1 ? "↓" : "↕";
     sort.setAttribute("aria-label", order === 1 ? "Sort Z to A" : order === -1 ? "Restore original order" : "Sort A to Z");
     document.querySelector("#result").textContent = order === 1 ? "Sorted A to Z" : order === -1 ? "Sorted Z to A" : "Original order";
   });
@@ -80,6 +83,39 @@ function setupDirectory() {
     input.select();
   });
 
+  const caption = document.querySelector("#caption");
+  const inspection = document.querySelector("#inspection");
+  function inspect(block) {
+    caption.hidden = !!block;
+    inspection.hidden = !block;
+    inspection.textContent = block?.dataset.caption ?? "";
+    for (const row of list.querySelectorAll(".highlight")) row.classList.remove("highlight");
+    if (block) document.getElementById(block.hash.slice(1)).classList.add("highlight");
+  }
+  bar.addEventListener("pointerover", e => {
+    if (e.pointerType === "mouse") inspect(e.target.closest(".block"));
+  });
+  bar.addEventListener("mouseleave", () => inspect(null));
+  bar.addEventListener("focusin", e => {
+    if (e.target.matches(":focus-visible")) inspect(e.target);
+  });
+  bar.addEventListener("focusout", () => inspect(null));
+  bar.addEventListener("keydown", e => {
+    const index = blocks.indexOf(e.target);
+    const to = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: blocks.length - 1}[e.key];
+    if (!Number.isInteger(to)) return;
+    e.preventDefault();
+    const next = blocks[Math.max(0, Math.min(blocks.length - 1, to))];
+    e.target.tabIndex = -1;
+    next.tabIndex = 0;
+    next.focus();
+  });
+  for (const row of rows) {
+    const block = byId.get(row.id);
+    row.addEventListener("mouseenter", () => block.classList.add("highlight"));
+    row.addEventListener("mouseleave", () => block.classList.remove("highlight"));
+  }
+
   function reveal() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.matches("details.app")) return;
@@ -87,6 +123,9 @@ function setupDirectory() {
       input.value = "";
       selected = "all";
       refresh(false);
+      const url = new URL(location.href);
+      for (const param of ["q", "status", "ui"]) url.searchParams.delete(param);
+      history.replaceState(null, "", url);
     }
     target.open = true;
     target.scrollIntoView({ block: "start" });
@@ -98,6 +137,15 @@ function setupDirectory() {
     const url = new URL(location.href);
     url.hash = item.open ? "" : item.id;
     history.replaceState(null, "", url);
+  });
+  bar.addEventListener("click", e => {
+    const block = e.target.closest(".block");
+    // On touch screens each app's tick is too narrow to hit reliably.
+    if (block && e.pointerType === "touch") {
+      e.preventDefault();
+      filters.find(button => block.classList.contains(button.dataset.filter))?.click();
+    } else if (block && block.hash === location.hash) reveal();
+    inspect(null);
   });
   addEventListener("hashchange", reveal);
   refresh(false);

@@ -1,0 +1,882 @@
+export default [
+  {
+    id: "joplin",
+    name: "Joplin",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Local notes live in SQLite.",
+    history: [
+      ["", "Joplin’s desktop build puts Electron, its updater and SQLite in the same app.",
+        ["Desktop source","https://github.com/laurent22/joplin/blob/dev/packages/app-desktop/package.json"]]
+    ]
+  },
+  {
+    id: "logseq",
+    name: "Logseq",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The outliner starts in electron.js.",
+    history: [
+      ["", "Logseq packages the editor with Electron Builder, including its Linux and Mac ARM builds.",
+        ["Desktop source","https://github.com/logseq/logseq/blob/master/resources/package.json"]]
+    ]
+  },
+  {
+    id: "standardnotes",
+    name: "Standard Notes",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "One vault, several clients.",
+    history: [
+      ["", "Standard Notes starts its desktop app in Electron and uses a separate package to clear its local browser data.",
+        ["Desktop source","https://github.com/standardnotes/app/blob/main/packages/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "affine",
+    name: "AFFiNE",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The whiteboard comes with Chromium.",
+    history: [
+      ["", "AFFiNE uses Electron Forge to make Mac disk images and Linux packages for its desktop editor.",
+        ["Desktop source","https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/apps/electron/package.json"]]
+    ]
+  },
+  {
+    id: "drawio",
+    name: "draw.io",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Even the offline diagram editor.",
+    history: [
+      ["", "The diagrams.net desktop app opens the editor from src/main/electron.js and ships its own updater.",
+        ["Desktop source","https://github.com/jgraph/drawio-desktop/blob/dev/package.json"]]
+    ]
+  },
+  {
+    id: "marktext",
+    name: "MarkText",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "A Markdown editor on Chromium.",
+    history: [
+      ["", "MarkText’s Mac, Windows and Linux builds share the Electron dependency in the editor’s root package.",
+        ["Desktop source","https://github.com/marktext/marktext/blob/develop/package.json"]]
+    ]
+  },
+  {
+    id: "zettlr",
+    name: "Zettlr",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Vue on top of Electron.",
+    history: [
+      ["", "Zettlr uses Electron Forge to package the writing app for both Intel and ARM machines.",
+        ["Desktop source","https://github.com/Zettlr/Zettlr/blob/develop/package.json"]]
+    ]
+  },
+  {
+    id: "etcher",
+    name: "balenaEtcher",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "A browser for flashing SD cards.",
+    history: [
+      ["", "Etcher uses React for its interface and Electron Forge to package the disk image writer.",
+        ["Desktop source","https://github.com/balena-io/etcher/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "mattermost",
+    name: "Mattermost",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop client bundles React.",
+    history: [
+      ["", "Mattermost installs the Electron binary as part of setting up its desktop chat client.",
+        ["Desktop source","https://github.com/mattermost/desktop/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "element",
+    name: "Element",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The web app ships inside the download.",
+    history: [
+      ["", "Element packs its web client into webapp.asar and launches it from an Electron entry point.",
+        ["Desktop source","https://github.com/element-hq/element-desktop/blob/develop/package.json"]]
+    ]
+  },
+  {
+    id: "rocketchat",
+    name: "Rocket.Chat",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "One client across three platforms.",
+    history: [
+      ["", "Rocket.Chat uses Electron Builder for the Mac App Store and its direct Mac download.",
+        ["Desktop source","https://github.com/RocketChat/Rocket.Chat.Electron/blob/dev/package.json"]]
+    ]
+  },
+  {
+    id: "zulip",
+    name: "Zulip",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The chat window runs on Chromium.",
+    history: [
+      ["", "Zulip’s desktop project installs Electron before building the app with electron-vite.",
+        ["Desktop source","https://github.com/zulip/zulip-desktop/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "mailspring",
+    name: "Mailspring",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "A mail client with a SQLite dependency.",
+    history: [
+      ["", "Mailspring launches its app directory in Electron and uses Electron Packager to prepare releases.",
+        ["Desktop source","https://github.com/Foundry376/Mailspring/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "tuta",
+    name: "Tuta Mail",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop app still ships a browser.",
+    history: [
+      ["", "Tuta’s desktop build includes Electron, its updater and a separate library for Windows notifications.",
+        ["Desktop source","https://github.com/tutao/tutanota/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "ferdium",
+    name: "Ferdium",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Several chat apps in one window.",
+    history: [
+      ["", "Ferdium runs services such as Slack and WhatsApp inside a shared Electron app.",
+        ["Desktop source","https://github.com/ferdium/ferdium-app/blob/develop/package.json"]]
+    ]
+  },
+  {
+    id: "franz",
+    name: "Franz",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "One more place to run Slack.",
+    history: [
+      ["", "Franz uses React webviews to put several messaging services in one Electron window.",
+        ["Desktop source","https://github.com/meetfranz/franz/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "bruno",
+    name: "Bruno",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop client has its own package.",
+    history: [
+      ["", "Bruno keeps the desktop launcher in bruno-electron, with separate build commands for macOS, Windows and Linux.",
+        ["Desktop source","https://github.com/usebruno/bruno/blob/main/packages/bruno-electron/package.json"]]
+    ]
+  },
+  {
+    id: "insomnia",
+    name: "Insomnia",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Kong builds the API client with React.",
+    history: [
+      ["", "Insomnia compiles its Electron entry points separately from the React interface.",
+        ["Desktop source","https://github.com/Kong/insomnia/blob/develop/packages/insomnia/package.json"]]
+    ]
+  },
+  {
+    id: "compass",
+    name: "MongoDB Compass",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Even the menus have their own package.",
+    history: [
+      ["", "MongoDB maintains a dedicated Electron menu package for its database browser.",
+        ["Desktop source","https://github.com/mongodb-js/compass/blob/main/packages/compass/package.json"]]
+    ]
+  },
+  {
+    id: "beekeeper",
+    name: "Beekeeper Studio",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The SQL editor runs Vue.",
+    history: [
+      ["", "Beekeeper packages a Vue interface and database drivers for SQLite, Redis and other engines with Electron.",
+        ["Desktop source","https://github.com/beekeeper-studio/beekeeper-studio/blob/master/apps/studio/package.json"]]
+    ]
+  },
+  {
+    id: "redisinsight",
+    name: "Redis Insight",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop build has its own API.",
+    history: [
+      ["", "Redis Insight starts the interface and API separately when developers run the Electron version.",
+        ["Desktop source","https://github.com/redis/RedisInsight/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "rancher",
+    name: "Rancher Desktop",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Kubernetes with a Vue front end.",
+    history: [
+      ["", "Rancher Desktop ships an Electron interface alongside its Kubernetes client.",
+        ["Desktop source","https://github.com/rancher-sandbox/rancher-desktop/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "podman",
+    name: "Podman Desktop",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The container dashboard uses Chromium.",
+    history: [
+      ["", "Podman Desktop builds the main process and extensions separately before packaging them with Electron Builder.",
+        ["Desktop source","https://github.com/podman-desktop/podman-desktop/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "ivpn",
+    name: "IVPN",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The VPN controls run in Vue.",
+    history: [
+      ["", "IVPN keeps the Electron build in the UI folder of its desktop project.",
+        ["Desktop source","https://github.com/ivpn/desktop-app/blob/development/ui/package.json"]]
+    ]
+  },
+  {
+    id: "heroic",
+    name: "Heroic Games Launcher",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Three game stores in one client.",
+    history: [
+      ["", "Heroic puts GOG, Epic and Amazon games behind a React interface running in Electron.",
+        ["Desktop source","https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "streamlabs",
+    name: "Streamlabs Desktop",
+    platforms: "macOS, Windows",
+    status: "still",
+    stack: "Electron",
+    note: "Electron controls OBS.",
+    history: [
+      ["", "Streamlabs connects its Electron interface to OBS through the obs-studio-node package.",
+        ["Desktop source","https://github.com/streamlabs/desktop/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "losslesscut",
+    name: "LosslessCut",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "FFmpeg makes the cuts.",
+    history: [
+      ["", "LosslessCut fetches a copy of FFmpeg for each platform and builds the editor with electron-vite.",
+        ["Desktop source","https://github.com/mifi/lossless-cut/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "tabby",
+    name: "Tabby",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The terminal window runs Chromium.",
+    history: [
+      ["", "Tabby’s production start command opens the terminal’s app directory in Electron.",
+        ["Desktop source","https://github.com/Eugeny/tabby/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "ledger",
+    name: "Ledger Wallet",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Formerly Ledger Live.",
+    aliases: ["Ledger Live"],
+    history: [
+      ["", "Ledger’s desktop build starts Electron with the main bundle it compiles using webpack.",
+        ["Desktop source","https://github.com/LedgerHQ/ledger-live/blob/develop/apps/ledger-live-desktop/package.json"],
+        ["Ledger downloads","https://support.ledger.com/article/4404389606417-zd"]]
+    ]
+  },
+  {
+    id: "freetube",
+    name: "FreeTube",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "A YouTube client written in Vue.",
+    history: [
+      ["", "FreeTube packages its Vue player with Electron and uses a separate library for the context menu.",
+        ["Desktop source","https://github.com/FreeTubeApp/FreeTube/blob/development/package.json"]]
+    ]
+  },
+  {
+    id: "cherrystudio",
+    name: "Cherry Studio",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The AI tools have a separate build.",
+    history: [
+      ["", "Cherry Studio builds its agent runtimes before compiling the Electron interface.",
+        ["Desktop source","https://github.com/CherryHQ/cherry-studio/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "chatbox",
+    name: "Chatbox",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Web and desktop builds share a project.",
+    history: [
+      ["", "Chatbox builds separate Electron components for the main process, preload scripts and chat window.",
+        ["Desktop source","https://github.com/chatboxai/chatbox/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "altair",
+    name: "Altair GraphQL Client",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop edition wraps Altair.",
+    history: [
+      ["", "Altair maintains an Electron wrapper with its own settings and communication packages.",
+        ["Desktop source","https://github.com/altair-graphql/altair/blob/master/packages/altair-electron/package.json"]]
+    ]
+  },
+  {
+    id: "jitsi",
+    name: "Jitsi Meet",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The video client has its own SDK.",
+    history: [
+      ["", "Jitsi’s desktop app uses the team’s Electron SDK and opens calls in a bundled Chromium window.",
+        ["Desktop source","https://github.com/jitsi/jitsi-meet-electron/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "jupyterlab",
+    name: "JupyterLab Desktop",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The notebook gets its own browser.",
+    history: [
+      ["", "The desktop edition starts JupyterLab in Electron and handles updates through update-electron-app.",
+        ["Desktop source","https://github.com/jupyterlab/jupyterlab-desktop/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "antares",
+    name: "Antares SQL",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Another SQL editor built in Vue.",
+    history: [
+      ["", "Antares compiles the main process and its workers separately before packaging the SQL client with Electron.",
+        ["Desktop source","https://github.com/antares-sql/antares/blob/develop/package.json"]]
+    ]
+  },
+  {
+    id: "mqttx",
+    name: "MQTTX",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The MQTT client uses Vue.",
+    history: [
+      ["", "MQTTX builds its desktop client with the Electron plugin for Vue CLI.",
+        ["Desktop source","https://github.com/emqx/MQTTX/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "ytmdesktop",
+    name: "YouTube Music Desktop App",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "An unofficial music player.",
+    history: [
+      ["", "The community client uses Vue and Electron Forge to put YouTube Music in a desktop window.",
+        ["Desktop source","https://github.com/ytmdesktop/ytmdesktop/blob/development/package.json"]]
+    ]
+  },
+  {
+    id: "kando",
+    name: "Kando",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "A whole browser for a pie menu.",
+    history: [
+      ["", "Kando builds its radial launcher with Electron Forge and webpack.",
+        ["Desktop source","https://github.com/kando-menu/kando/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "siyuan",
+    name: "SiYuan",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The notes app has a desktop build.",
+    history: [
+      ["", "SiYuan compiles its Electron code separately and starts the result from electron-dist.",
+        ["Desktop source","https://github.com/siyuan-note/siyuan/blob/master/app/package.json"]]
+    ]
+  },
+  {
+    id: "tropy",
+    name: "Tropy",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Research photos in a React interface.",
+    history: [
+      ["", "Tropy’s Electron app pairs the Sharp image library with a local SQLite database.",
+        ["Desktop source","https://github.com/tropy/tropy/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "appium",
+    name: "Appium Inspector",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The browser version is a separate build.",
+    history: [
+      ["", "Appium builds three editions of the inspector, one for browsers, one for Electron and one as a plugin.",
+        ["Desktop source","https://github.com/appium/appium-inspector/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "koodo",
+    name: "Koodo Reader",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "A browser for your books.",
+    history: [
+      ["", "Koodo Reader runs its React interface in Electron and bundles SQLite for local storage.",
+        ["Desktop source","https://github.com/koodo-reader/koodo-reader/blob/dev/package.json"]]
+    ]
+  },
+  {
+    id: "gitify",
+    name: "Gitify",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Git notifications in the menu bar.",
+    history: [
+      ["", "Gitify uses electron-menubar and ships desktop packages for Mac, Windows and Linux.",
+        ["Desktop source","https://github.com/gitify-app/gitify/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "itch",
+    name: "itch.io",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The store ships its own game launcher.",
+    history: [
+      ["", "The itch desktop app packages its React interface with Electron and talks to the itch.io download tool through butlerd.",
+        ["Desktop source","https://github.com/itchio/itch/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "deskreen",
+    name: "Deskreen",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "One screen shares, another watches.",
+    history: [
+      ["", "Deskreen builds the Electron app that shares your screen separately from the viewer.",
+        ["Desktop source","https://github.com/pavlobu/deskreen/blob/master/package.json"]]
+    ]
+  },
+  {
+    id: "arduino",
+    name: "Arduino IDE",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Version 2 uses Eclipse Theia.",
+    history: [
+      ["", "Arduino’s editor launches through Theia’s generated Electron entry point.",
+        ["Desktop source","https://github.com/arduino/arduino-ide/blob/main/electron-app/package.json"]]
+    ]
+  },
+  {
+    id: "mullvad",
+    name: "Mullvad VPN",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The VPN window is a React app.",
+    history: [
+      ["", "Mullvad builds its desktop controls with React, Vite and Electron.",
+        ["Desktop source","https://github.com/mullvad/mullvadvpn-app/blob/main/desktop/packages/mullvad-vpn/package.json"]]
+    ]
+  },
+  {
+    id: "proton",
+    name: "Proton Mail",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Mail and Calendar share the app.",
+    history: [
+      ["", "Proton ships Mail and Calendar in the same Electron Forge project.",
+        ["Desktop source","https://github.com/ProtonMail/WebClients/blob/main/applications/inbox-desktop/package.json"]]
+    ]
+  },
+  {
+    id: "lobehub",
+    name: "LobeHub",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The chat window has its own shell.",
+    history: [
+      ["", "LobeHub opens its desktop app through shell/main.js and packages it with Electron Builder.",
+        ["Desktop source","https://github.com/lobehub/lobehub/blob/canary/apps/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "wordpress",
+    name: "WordPress.com",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop client lives in Calypso.",
+    history: [
+      ["", "Automattic runs the WordPress.com desktop editor in Electron from its Calypso repository.",
+        ["Desktop source","https://github.com/Automattic/wp-calypso/blob/trunk/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "trilium",
+    name: "Trilium Notes",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The notes app uses SQLite.",
+    history: [
+      ["", "Trilium builds its desktop client with Electron Forge, including a Flatpak edition for Linux.",
+        ["Desktop source","https://github.com/TriliumNext/Trilium/blob/main/apps/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "cursor",
+    name: "Grok Build",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Cursor changed its name.",
+    aliases: ["Cursor"],
+    history: [
+      ["2026-11-30", "Cursor became the Grok Build desktop app. The editor still ships Electron.",
+        ["Rename announcement","https://forum.cursor.com/t/cursor-is-now-grok-build/179623"],
+        ["Desktop version details","https://forum.cursor.com/t/grok-build-project-task-ids-are-immutable/180805"]],
+      ["2026-04-21", "Cursor traced desktop crashes to several places, including the Electron renderers for the editor and agents window.",
+        ["Cursor Engineering","https://cursor.com/blog/app-stability"]]
+    ]
+  },
+  {
+    id: "docker",
+    name: "Docker Desktop",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The dashboard bundles Chromium.",
+    history: [
+      ["", "Docker’s release notes document a Windows dashboard crash triggered by an Electron environment variable.",
+        ["Docker release notes","https://docs.docker.com/desktop/release-notes/"]]
+    ]
+  },
+  {
+    id: "canva",
+    name: "Canva",
+    platforms: "macOS, Windows",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop design app uses Chromium.",
+    history: [
+      ["", "Electron’s maintainers list Canva among the companies that use the framework for their desktop products.",
+        ["Electron docs","https://www.electronjs.org/docs/latest/why-electron"]]
+    ]
+  },
+  {
+    id: "loom",
+    name: "Loom",
+    platforms: "macOS, Windows",
+    status: "still",
+    stack: "Electron",
+    note: "A new recorder is rolling out.",
+    history: [
+      ["2026-10", "Atlassian started replacing Loom’s Electron recorder. The announcement only covers the recorder. The rest of the desktop app remains unconfirmed.",
+        ["Atlassian rollout","https://community.atlassian.com/release-notes/4u3eJxCTisFULtwFt1mdBh"],
+        ["Loom Engineering","https://www.atlassian.com/blog/loom/behind-the-scenes-building-loom-for-desktop"]]
+    ]
+  },
+  {
+    id: "chatgpt",
+    name: "ChatGPT",
+    platforms: "macOS",
+    status: "still",
+    stack: "Electron",
+    note: "The new app arrived as a Codex update.",
+    aliases: ["Codex","Codex Desktop","OpenAI"],
+    history: [
+      ["", "Updating Codex installs the new ChatGPT desktop app. The Mac build still carries the Codex bundle ID and ships Electron.",
+        ["OpenAI","https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"],
+        ["Mac package report","https://github.com/seanthegeek/doubleagent/issues/121"],
+        ["Electron docs","https://www.electronjs.org/docs/latest/why-electron"]]
+    ]
+  },
+  {
+    id: "gitkraken",
+    name: "GitKraken Desktop",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Electron 44 dropped macOS 12.",
+    history: [
+      ["2026-12", "GitKraken updated the Git client to Electron 44.11.4 and dropped support for macOS Monterey.",
+        ["Release notes","https://help.gitkraken.com/gitkraken-desktop/current/"]]
+    ]
+  },
+  {
+    id: "asana",
+    name: "Asana",
+    platforms: "macOS, Windows",
+    status: "still",
+    stack: "Electron",
+    note: "Version 2.7.1 dropped 32-bit Windows.",
+    history: [
+      ["2026-06", "Asana moved its desktop client to Electron 41.1.0 in the same release that dropped 32-bit Windows.",
+        ["June release notes","https://forum.asana.com/t/asana-release-notes-june-2026/1147310"],
+        ["Electron apps","https://www.electronjs.org/"]]
+    ]
+  },
+  {
+    id: "trello",
+    name: "Trello",
+    platforms: "macOS",
+    status: "still",
+    stack: "Electron",
+    note: "Native calendar sign-in. Electron boards.",
+    history: [
+      ["2025-12-11", "Trello for Mac updated Electron in version 2.15.15. An earlier update added a native sign-in screen for Planner calendars.",
+        ["Mac release history","https://apps.apple.com/us/app/trello/id1278508951?mt=12"]]
+    ]
+  },
+  {
+    id: "clickup",
+    name: "ClickUp",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Your Chrome extensions stay in Chrome.",
+    history: [
+      ["2026-06-16", "ClickUp’s desktop guide explains why the extensions you use on the web don’t carry over to its Electron app.",
+        ["ClickUp desktop guide","https://clickup.com/blog/how-to-use-clickup-desktop-app/"]]
+    ]
+  },
+  {
+    id: "linear",
+    name: "Linear",
+    platforms: "macOS",
+    status: "still",
+    stack: "Electron",
+    note: "React on the web and on the Mac.",
+    history: [
+      ["2019-04-26", "Linear launched its Mac client by wrapping the React app in Electron. That gave it a Dock badge and desktop notifications.",
+        ["Linear launch","https://linear.app/changelog/2019-04-25-linear-desktop-app"],
+        ["macOS app tracker","https://avarayr.github.io/shamelectron/"]]
+    ]
+  },
+  {
+    id: "postman",
+    name: "Postman",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The Linux updater was a custom job.",
+    history: [
+      ["", "Postman built its own Linux updater for version 6.1 to give Linux users the same update flow as Mac and Windows users.",
+        ["Postman Engineering","https://blog.postman.com/spotlight-on-engineering-samvelraja-sakthivel/"],
+        ["Electron apps","https://www.electronjs.org/"]]
+    ]
+  },
+  {
+    id: "azurestorage",
+    name: "Azure Storage Explorer",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Microsoft ships Electron alongside AzCopy.",
+    history: [
+      ["2026-08-31", "Storage Explorer 1.46 updated the interface to Electron 43 and the transfer tool to AzCopy 10.32.7.",
+        ["Microsoft release notes","https://github.com/microsoft/AzureStorageExplorer/releases/tag/v1.46.0"]]
+    ]
+  },
+  {
+    id: "polypane",
+    name: "Polypane",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "This one really is a browser.",
+    history: [
+      ["", "Polypane’s release notes track updates to both Electron and the Chromium engine it uses to preview layouts.",
+        ["Changelog","https://polypane.app/docs/changelog/"],
+        ["Electron apps","https://www.electronjs.org/"]]
+    ]
+  },
+  {
+    id: "splice",
+    name: "Splice",
+    platforms: "macOS, Windows",
+    status: "still",
+    stack: "Electron",
+    note: "The sample browser runs in a browser.",
+    history: [
+      ["", "The Electron app lets you audition sounds and drag samples straight into your recording software.",
+        ["Splice desktop","https://splice.com/download"],
+        ["Electron apps","https://www.electronjs.org/"]]
+    ]
+  },
+  {
+    id: "dropbox",
+    name: "Dropbox",
+    platforms: "macOS",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop interface uses Electron.",
+    history: [
+      ["", "Electron lists Dropbox as a desktop user. The Mac app also appears in the tracker for Electron’s graphics bug on macOS Tahoe.",
+        ["Electron apps","https://www.electronjs.org/"],
+        ["macOS app tracker","https://avarayr.github.io/shamelectron/"]]
+    ]
+  },
+  {
+    id: "positron",
+    name: "Positron",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "A second Electron IDE from Posit.",
+    history: [
+      ["", "Positron specifies Electron as its runtime and runs the editor’s end-to-end tests against it.",
+        ["Editor source","https://github.com/posit-dev/positron/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "wpstudio",
+    name: "WordPress Studio",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "Separate from the WordPress.com app.",
+    history: [
+      ["", "Automattic packages its local WordPress development app with Electron Forge for Intel and ARM computers.",
+        ["Studio source","https://github.com/Automattic/studio/blob/trunk/apps/studio/package.json"]]
+    ]
+  },
+  {
+    id: "fastmail",
+    name: "Fastmail",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop inbox runs on Electron 43.",
+    history: [
+      ["", "Fastmail warns that moving to Electron 44 will raise the minimum Mac version from Monterey to Ventura.",
+        ["Fastmail support","https://www.fastmail.com/help/setup/account-setup-basics/the-fastmail-desktop-app/"]]
+    ]
+  },
+  {
+    id: "plexamp",
+    name: "Plexamp",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The music player moved to Electron 41.",
+    history: [
+      ["2026-04-13", "Plexamp 4.13.1 upgraded Electron to 41 and fixed a Linux bug that left the player silent until you switched audio outputs.",
+        ["Plexamp release notes","https://forums.plex.tv/t/plexamp-release-notes/221280/85"]]
+    ]
+  },
+  {
+    id: "kirocrew",
+    name: "Kiro Crew",
+    platforms: "macOS, Windows, Linux",
+    status: "still",
+    stack: "Electron",
+    note: "The desktop agent bundles its runtime.",
+    history: [
+      ["", "Kiro packages the Crew agent in Electron so you can install the app without setting up Python or npm.",
+        ["Kiro Crew","https://kiro.dev/crew/"]]
+    ]
+  }
+];

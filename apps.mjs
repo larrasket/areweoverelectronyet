@@ -1,3 +1,7 @@
+import migrations from "./migrations.mjs";
+import desktopApps from "./desktop.mjs";
+import manifests from "./manifests.mjs";
+
 // A date here marks a release or a public report. Leave it blank for a current source check.
 export const checked = "2026-12-19";
 const desktop = "macOS, Windows, Linux";
@@ -7,10 +11,11 @@ const electron = ["Electron docs", "https://www.electronjs.org/docs/latest/why-e
 export const statuses = {
   still: "Still Electron",
   moving: "Migrating",
-  left: "Left Electron"
+  native: "Went native",
+  left: "Other exits"
 };
 
-export const apps = [
+const featured = [
   {
     id: "discord", name: "Discord", platforms: desktop, status: "moving",
     stack: "Electron → GPUI", note: "Phoenix is in early access.",
@@ -201,7 +206,7 @@ export const apps = [
     ]
   },
   {
-    id: "desktopdocs", replacement: "webview", name: "Desktop Docs", platforms: "macOS", status: "left",
+    id: "desktopdocs", caveat: "The 2025 switch is documented. The current build is unverified.", replacement: "webview", name: "Desktop Docs", platforms: "macOS", status: "left",
     stack: "Rust + Tauri", note: "2025 rewrite. Current build unverified.",
     history: [
       ["2025-05-28", "The developers rewrote their media search app in Rust and Tauri. They reported that the app took up 172 MB on disk, down from nearly 1 GB. The installer itself went from 232 MB to 69.5 MB.",
@@ -250,4 +255,20 @@ export const apps = [
         ["Version 0.6", "https://github.com/janhq/jan/releases/tag/v0.6.0"], ["Current build", "https://github.com/janhq/jan/blob/main/package.json"]]
     ]
   }
+];
+
+const packages = manifests.map(([name, repo, branch, version, platforms]) => ({
+  id: name.toLowerCase().replace(/[^a-z0-9]/g, ""),
+  name, platforms, status: "still", stack: "Electron",
+  aliases: [repo],
+  history: [["", `The desktop build specifies electron@${version}.`,
+    [`${repo}/package.json`, `https://github.com/${repo}/blob/${branch}/package.json`]]]
+}));
+
+// Lead with a mix of rewrites, ongoing ports and apps that kept Electron.
+const lead = ["opencode", "discord", "phiewer", "notion", "teams", "ray", "whatsapp", "slack", "opentype", "1password"];
+const catalog = [...featured, ...migrations, ...desktopApps, ...packages];
+export const apps = [
+  ...lead.map(id => catalog.find(app => app.id === id)),
+  ...catalog.filter(app => !lead.includes(app.id)).sort((a,b) => a.name.localeCompare(b.name, "en"))
 ];
