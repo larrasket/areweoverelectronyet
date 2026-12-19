@@ -30,7 +30,7 @@ export default [
   "antares", "nodeterm", "aingdesk", "dopamine", "webcord", "opencowork", "muffon",
   "todometer", "opencomic", "witsy", "tidgi", "appium", "colorpicker", "yarle",
   "electronmail", "opencove", "stykanimate", "sokuji", "stashbase",
-  "easyread", "bdash", "aiderdesk", "treemap", "nexuslauncher", "beaver", "echo",
+  "easyread", "bdash", "aiderdesk", "codenomad", "treemap", "nexuslauncher", "beaver", "echo",
   "nora", "knownote", "tropy", "droppoint", "wnr", "whalebird", "sieve",
   "gleanrss", "chipmunk", "phiewer", "ccseva", "scrcpy", "httptoolkit", "fluxzy",
   "screenarc", "videohubapp", "altus", "pond", "coworkos", "videorc", "ivpn", "hyprism",
