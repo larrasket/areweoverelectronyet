@@ -39,7 +39,7 @@ header, .reading, .tools, footer, .meta { justify-content: space-between }
 header { align-items: baseline; margin-bottom: 40px }
 h1, h2 { font: 400 clamp(36px, 5.6vw, 58px)/1.06 var(--serif); letter-spacing: -.054em }
 nav, footer, .meta, .head, .sources, .exits, li time, li > span { font: 13px/1.45 var(--mono); color: var(--muted) }
-nav { gap: 21px; white-space: nowrap }
+nav { gap: 16px; white-space: nowrap }
 nav a, nav button { padding: 6px 0 }
 .reading { font-size: 17px; letter-spacing: -.02em; align-items: baseline; gap: 8px; margin-bottom: 11px }
 strong, .name { font-weight: 600 }
@@ -90,6 +90,7 @@ kbd { font: 13px var(--mono) }
 .related { display: flex; flex-wrap: wrap; gap: 6px 15px; margin: -15px 0 17px; font: 12px/1.6 var(--mono); color: var(--muted) }
 .related a { color: var(--green) }
 .name small { display: inline-block; font: 12px/1.4 var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 4px }
+.events + .mentions { margin-top: 44px }
 .mentions h2 { font-size: 30px }
 .mentions section + section { margin-top: 54px }
 .mentions section > p { margin: 8px 0 20px; font-size: 15px; color: var(--muted) }
@@ -99,7 +100,7 @@ kbd { font: 13px var(--mono) }
 .mentions article:target h3 { color: var(--green) }
 .mentions h3 { margin: 0 0 6px }
 .mentions article p { font-size: 15px; line-height: 1.55 }
-.spec span { display: block }
+.spec span, .spec time { display: block }
 .spec { font: 12px/1.65 var(--mono); color: var(--muted); padding-right: 14px }
 .app { border-bottom: 1px solid var(--rule); scroll-margin-top: 20px }
 summary { list-style: none; min-height: 51px; line-height: 1.25; padding: 8px 0 }
@@ -126,14 +127,40 @@ li > div { min-width: 0 }
 .empty { padding: 35px 0; text-align: center }
 footer { margin-top: 30px; font-size: 12px }
 #about {
-  width: min(465px, 92vw); padding: 27px; color: var(--ink); border: 1px solid;
-  background: var(--paper); font-size: 15px; max-height: 90dvh; overflow: auto;
+  box-sizing: border-box; width: min(635px, 94vw); padding: 0 28px 24px; color: var(--ink);
+  border: 1px solid; background: var(--paper); font-size: 15px;
+  max-height: 91dvh; overflow: auto; overscroll-behavior: contain;
 }
 #about::backdrop { background: #10161030 }
-#about button { float: right; font: 24px var(--mono); min-width: 26px }
 h2 { font-size: 35px; letter-spacing: -.04em }
-#about p, #about dt { margin-top: 14px }
-#about dt { font-weight: 600; margin-bottom: 2px }
+.about-heading {
+  position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between;
+  background: var(--paper); padding: 19px 0 8px;
+}
+#about button { font: 24px var(--mono); min-width: 34px; height: 36px; margin-right: -6px }
+#about p { margin: 4px 0 15px }
+#about h3 { font: 26px/1.2 var(--serif); letter-spacing: -.03em; margin: 21px 0 5px }
+#about table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; margin: 16px 0 }
+#about th, #about td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); font-weight: 400 }
+#about thead th { font: 12px/1.4 var(--mono); color: var(--muted); border-color: var(--ink) }
+#about :is(th, td):last-child { text-align: right; padding-right: 0 }
+#about td:last-child { font-weight: 600 }
+#about tbody tr:nth-child(-n+3) td:last-child { color: var(--green) }
+#about p a, #about summary, .phase { color: var(--green) }
+#about th a { text-decoration: underline; text-decoration-color: #b4b8b2; text-underline-offset: 3px }
+#about th a:hover { color: var(--green) }
+#about dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 14px 0 17px; font-size: 14px }
+#about dt { font-weight: 600; align-self: start }
+.method { border-top: 1px solid var(--rule) }
+#about summary { min-height: 0; font: 12px/1.5 var(--mono); padding: 13px 0 0 }
+#about summary::before { content: "+ " }
+#about details[open] summary::before { content: "− " }
+#about .method p { font-size: 14px; margin: 12px 0 0 }
+.phase { display: block; font: 12px/1.4 var(--mono); margin: 0 0 5px }
+.plans-intro { margin: -12px 0 22px; font-size: 15px; max-width: 72ch }
+.plan-entry .phase { margin: 3px 8px 0 0 }
+.plan-entry .name { text-decoration: underline; text-decoration-color: #b4b8b2 }
+.plan-entry .name:hover { color: var(--green) }
 .events { border-block: 1px solid; padding-block: 25px }
 .events li + li { border-top-style: solid; margin-top: 24px; padding-top: 24px }
 .events p { margin-top: 4px }
@@ -174,6 +201,17 @@ h2 { font-size: 35px; letter-spacing: -.04em }
   li, .events li { grid-template-columns: 125px 1fr }
 }
 @media (max-width: 540px) {
+  #about { padding: 0 16px 16px; font-size: 14px }
+  #about h2 { font-size: clamp(23px, 6.8vw, 30px) }
+  .about-heading { padding: 9px 0 6px }
+  #about table { font-size: 13px; line-height: 1.35 }
+  #about th, #about td { padding-right: 7px }
+  #about th:first-child { width: 35% }
+  #about thead th { font-size: 11px }
+  #about dl { display: block }
+  #about dt { margin: 10px 0 3px }
+  .plan-entry time { display: inline-block }
+  .plan-entry .phase { display: inline-block; margin: 0 0 5px 12px }
   .grid { grid-template-columns: minmax(0,1fr) 121px 15px }
   .head .stack { display: none }
   summary { row-gap: 3px; padding-block: 11px }

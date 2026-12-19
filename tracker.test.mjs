@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { apps, checked, statuses } from "./apps.mjs";
 import popularity from "./popularity.mjs";
-import { debuts, retired } from "./mentions.mjs";
+import { debuts, retired, prelaunch } from "./mentions.mjs";
 import "./build.mjs";
 
 const home = readFileSync("dist/index.html", "utf8");
 const timeline = readFileSync("dist/timeline.html", "utf8");
 const mentions = readFileSync("dist/mentions.html", "utf8");
+const plans = readFileSync("dist/plans.html", "utf8");
+const pages = [home, timeline, mentions, plans];
 
 test("Popularity covers the entire catalog, every filter and each progress group", () => {
   assert.equal(new Set(popularity).size, popularity.length);
@@ -23,19 +25,22 @@ test("Popularity covers the entire catalog, every filter and each progress group
   assert.equal(apps.find(a => a.replacement === "native").id, "xbox");
 });
 
-test("Mentions have their own sources, deep links and no progress blocks", () => {
+test("Mentions and unreleased apps have sources, deep links and no progress blocks", () => {
   const ids = new Set(apps.map(a => a.id));
-  for (const {id, name, links} of [...debuts, ...retired]) {
+  for (const app of [...debuts, ...retired, ...prelaunch]) {
+    const {id, name, links} = app;
+    const page = prelaunch.includes(app) ? plans : mentions;
+    const file = prelaunch.includes(app) ? "plans" : "mentions";
     assert(!ids.has(id), id);
     ids.add(id);
-    assert(mentions.includes(`<article id="${id}">`), name);
-    assert(home.includes(`href="mentions.html#${id}"`), name);
+    assert(page.includes(`<article id="${id}">`), name);
+    assert(home.includes(`href="${file}.html#${id}"`), name);
     assert(!home.includes(`href="#${id}"`), name);
     assert(links.length, name);
     for (const [label, url] of links) {
       assert(label.trim(), name);
       assert.equal(new URL(url).protocol, "https:", name);
-      assert(mentions.includes(url), url);
+      assert(page.includes(url), url);
     }
   }
   assert(!mentions.includes("<progress"));
@@ -57,7 +62,7 @@ test("Every app has a unique, stable link and a valid status", () => {
     }
     assert(home.includes(`class="app" id="${app.id}"`), app.id);
   }
-  assert.equal(home.match(/<details /g).length, apps.length);
+  assert.equal(home.match(/<details class="app"/g).length, apps.length);
   const allIds = [...home.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   assert.equal(new Set(allIds).size, allIds.length);
   for (const [, id] of timeline.matchAll(/href="index.html#([^"]+)"/g)) assert(ids.has(id), id);
@@ -88,6 +93,41 @@ test("All dated events appear on the timeline, most recent first", () => {
   assert.deepEqual(rendered, expected.sort().reverse());
 });
 
+test("About explains the rendering criteria on every page", () => {
+  for (const page of pages) {
+    const table = page.split("<tbody>")[1].split("</tbody>")[0];
+    const rows = [...table.matchAll(/<tr>(.*?)<\/tr>/g)];
+    assert.deepEqual(rows.map(([, row]) => {
+      const [framework, , native] = row.split(/<td>/).map(cell => cell.replace(/<[^>]*>/g, ""));
+      return [framework, native];
+    }), [
+      ["SwiftUI / AppKit", "Yes"], ["React Native", "Yes"], ["GPUI / Flutter", "Yes"],
+      ["Tauri", "No"], ["Electron", "No"]
+    ]);
+    assert.match(page, /<aside id="about"[\s\S]*?href="plans.html"/);
+  }
+});
+
+test("Plans reuse dated, sourced history entries in popularity order", () => {
+  const planned = apps.filter(a => a.plan);
+  const rendered = [...plans.matchAll(/href="index.html#([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(rendered, planned.map(a => a.id));
+  assert(planned.length > 0);
+  for (const {id, history, plan, replacement} of planned) {
+    assert.notEqual(replacement, "native", id);
+    const updates = history.filter(([date]) => date === plan.date);
+    assert.equal(updates.length, 1, id);
+    assert(plan.date && plan.stage.trim(), id);
+    const [, , ...links] = updates[0];
+    const item = plans.split(`href="index.html#${id}"`)[1].split("</li>")[0];
+    for (const [, url] of links) assert(item.includes(url.replaceAll("&", "&amp;")), id);
+    for (const page of [home, timeline, plans]) {
+      assert(page.includes(`<span class="phase">${plan.stage}</span>`), id);
+    }
+  }
+  assert(!plans.includes("<progress"));
+});
+
 test("The count excludes previews and counts each app once", () => {
   const left = apps.filter(a => a.status === "left").length;
   const native = apps.filter(a => a.replacement === "native").length;
@@ -110,7 +150,7 @@ test("The count excludes previews and counts each app once", () => {
 });
 
 test("The static pages only load local assets and every reference resolves", () => {
-  for (const page of [home, timeline, mentions]) {
+  for (const page of pages) {
     for (const [, file] of page.matchAll(/(?:src|href)="([^"#]+)"/g)) {
       if (!file.startsWith("https://")) assert(existsSync(`dist/${file}`), file);
     }

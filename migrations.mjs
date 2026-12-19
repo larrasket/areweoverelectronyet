@@ -142,6 +142,7 @@ export default [
   },
   {
     id: "muswag",
+    plan: {stage: "Nightly build", date: "2026-12-18"},
     name: "muswag",
     platforms: "macOS, Windows, Linux",
     status: "moving",
@@ -155,18 +156,20 @@ export default [
   },
   {
     id: "echo",
+    plan: {stage: "Public beta", date: "2026-11-14"},
     name: "ECHO",
     platforms: "Windows",
     status: "moving",
     stack: "Electron → GPUI",
     note: "Steam users can opt into the beta.",
     history: [
-      ["2026-11-13", "ECHO opened a Windows beta of its Rust music player. The team started with local playback and the library. The GPUI build lives on Steam’s zankyo branch while the remaining features move over.",
-        ["Developer updates","https://steamcommunity.com/app/5105090/allnews/"]]
+      ["2026-11-14", "ECHO opened a Windows beta of its Rust music player. The team started with local playback and the library. The GPUI build lives on Steam’s zankyo branch while the remaining features move over.",
+        ["Steam beta announcement","https://steamcommunity.com/gid/103582791475801145/announcements/detail/655997268258717853"]]
     ]
   },
   {
     id: "a1slice",
+    plan: {stage: "Prototype", date: "2026-10-08"},
     name: "A1 Slice",
     platforms: "Linux",
     status: "moving",
@@ -181,6 +184,7 @@ export default [
   },
   {
     id: "pccontroller",
+    plan: {stage: "In development", date: "2026-12-17"},
     name: "PC Controller",
     platforms: "Windows",
     status: "moving",
@@ -342,6 +346,7 @@ export default [
   },
   {
     id: "wsp",
+    plan: {stage: "Experimental build", date: "2026-11-05"},
     name: "wsp",
     platforms: "macOS, Linux",
     status: "still",
@@ -477,6 +482,7 @@ export default [
   },
   {
     id: "jsoninja",
+    plan: {stage: "Public beta", date: "2026-12-19"},
     replacement: "webview",
     name: "JSONinja",
     platforms: "macOS, Windows, Linux",

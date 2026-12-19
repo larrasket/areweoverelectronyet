@@ -18,6 +18,93 @@ export const statuses = {
 
 const featured = [
   {
+    id: "wappler", name: "Wappler", platforms: desktop, status: "moving", stack: "Electron → GPUI",
+    plan: {stage: "In development", date: "2026-11-13"},
+    history: [
+      ["2026-11-13", "Wappler 7 uses Electron. The team is rewriting the editor in Rust and GPUI for version 8. In November, George Petrov said they were making internal builds twice a week for Mac, Windows and Linux.",
+        ["Developer update", "https://community.wappler.io/t/upcoming-wappler-8-five-things-i-cant-wait-to-show-you/68456"],
+        ["Rewrite announcement", "https://community.wappler.io/t/upcoming-wappler-8-goes-fully-native-with-rust/68276"]]
+    ]
+  },
+  {
+    id: "signet", name: "Signet", platforms: desktop, status: "still", stack: "Electron",
+    plan: {stage: "Proposed", date: "2026-11-17"}, note: "Rune proposal",
+    history: [
+      ["2026-11-17", "A Signet collaborator proposed replacing the Electron interface and the web dashboard with a shared Rust UI built in Rune. The team hasn’t committed to a release.",
+        ["Contributor proposal", "https://github.com/Signet-AI/signetai/issues/2248"],
+        ["Desktop dependencies", "https://github.com/Signet-AI/signetai/blob/v1.0.1/surfaces/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "orc", name: "ORC", platforms: desktop, status: "still", stack: "Electron",
+    plan: {stage: "Prototype", date: "2026-12-18"}, note: "Rust and Rune",
+    history: [
+      ["2026-12-18", "ORC’s maintainer picked Rune for a prototype and tested it on Windows. A wider port depends on how well it handles the tray, updates and other desktop features. Version 0.1.86 still ships Electron.",
+        ["Maintainer’s plan and tests", "https://github.com/niradler/orc/issues/886"],
+        ["Version 0.1.86", "https://github.com/niradler/orc/blob/v0.1.86/packages/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "blueprint", name: "Blueprint", platforms: "macOS, Linux", status: "still", stack: "Electron",
+    plan: {stage: "On hold", date: "2026-12-12"}, note: "GPUI trial",
+    history: [
+      ["2026-12-12", "Blueprint’s maintainer built a GPUI copy of the terminal window to compare it with Electron. The maintainer put the decision on hold until after 1.0.",
+        ["Decision", "https://github.com/karsanda/blueprint/issues/101#issuecomment-7646328970"],
+        ["Prototype", "https://github.com/karsanda/blueprint/issues/101"],
+        ["Version 0.4.0", "https://github.com/karsanda/blueprint/blob/v0.4.0/package.json"]]
+    ]
+  },
+  {
+    id: "yara", name: "YARA", company: "FreeTAKTeam", platforms: desktop, status: "moving", stack: "Electron → Rune",
+    plan: {stage: "Public beta", date: "2026-12-08"},
+    history: [
+      ["2026-12-08", "YARA’s second beta uses Rune to draw the chat interface on Linux, Windows and Mac. The team still maintains the Electron version on the main branch.",
+        ["YARA 2 beta", "https://github.com/FreeTAKTeam/YARA/releases/tag/v2.0.0-beta.2"],
+        ["Rune dependency", "https://github.com/FreeTAKTeam/YARA/blob/v2.0.0-beta.2/native/yara-rune/Cargo.toml"],
+        ["YARA 1 source", "https://github.com/FreeTAKTeam/YARA/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "grace", name: "Grace", platforms: "Windows", status: "moving", stack: "Electron → GPUI",
+    plan: {stage: "In development", date: "2026-12-12"},
+    history: [
+      ["2026-12-12", "The author of this Windows test runner documented the move to GPUI in November. Work on clipboard support followed in December. The last downloadable release candidate uses Electron.",
+        ["Clipboard work", "https://github.com/hpagniez/grace/commit/2402c356af57904c25c310c6587d47ffd70d11dd"],
+        ["Migration guide", "https://github.com/hpagniez/grace/commit/0279c991be74f228e9a72d653f7d5931cfa0a08b"],
+        ["Release candidate", "https://github.com/hpagniez/grace/blob/v1.0.0-rc.9/package.json"]]
+    ]
+  },
+  {
+    id: "drift", name: "Drift", platforms: desktop, status: "moving", stack: "Electron → GPUI",
+    plan: {stage: "In development", date: "2026-11-13"},
+    history: [
+      ["2026-11-13", "Drift’s developer replaced the music player’s Electron code with a Rust app using svelte-gpui. The developer can build a Linux package locally. The public release process still targets Electron.",
+        ["Packaging work", "https://github.com/Letsmoe/drift/issues/26"],
+        ["Port", "https://github.com/Letsmoe/drift/issues/24"],
+        ["Last release", "https://github.com/Letsmoe/drift/releases/tag/v0.0.1"]]
+    ]
+  },
+  {
+    id: "pond", name: "Pond", platforms: desktop, status: "still", stack: "Electron",
+    note: "GPUI evaluation",
+    history: [
+      ["2026-12-09", "Pond’s developers compared the Electron grid with a GPUI prototype using 10,000 and 50,000 saved items. They recommended keeping Electron for now.",
+        ["Benchmark decision", "https://github.com/raphaelsalaja/pond/commit/25c85092ea0a8d44e9b1e1203b1966a59acbacc7"],
+        ["Prototype request", "https://github.com/raphaelsalaja/pond/issues/1041"],
+        ["Version 2.12.2", "https://github.com/raphaelsalaja/pond/blob/v2.12.2/apps/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "troy", name: "Troy", platforms: both, status: "still", stack: "Electron",
+    note: "Rust browser shell planned for version 2.",
+    history: [
+      ["2026-12-03", "Troy’s developers plan to replace the Electron shell with Rust in version 2. The browser will still use Chromium to display pages. The team hasn’t said how it will draw every part of the interface.",
+        ["Roadmap", "https://github.com/velofy/troy/blob/0f2b9c46d53c21c83fc23ad1adb170b869d12a01/README.md"],
+        ["Announcement", "https://github.com/velofy/troy/commit/d08a9b01a13282959561899d4183ee322e1c2343"],
+        ["Version 1.1", "https://github.com/velofy/troy/releases/tag/v1.1"]]
+    ]
+  },
+  {
     id: "timodesk", name: "TimoDesk", platforms: desktop, status: "moving", stack: "SwiftUI / WPF / Electron",
     note: "The Linux tracker still uses Electron.",
     history: [
@@ -76,10 +163,14 @@ const featured = [
   {
     id: "discord", name: "Discord", platforms: desktop, status: "moving",
     stack: "Electron → GPUI", note: "Phoenix is in early access.",
+    plan: {stage: "Early access", date: "2026-12-15"},
     history: [
-      ["2026-12-10", "Discord opened Phoenix, its Rust and GPUI rewrite, to Nitro members. You have to opt in. The default client still uses Electron.",
+      ["2026-12-15", "Discord says Phoenix, its Rust and GPUI rewrite, will be a free update for everyone. For now, Nitro members can opt in on Mac, Windows and Linux. Discord hasn’t set a rollout date.",
+        ["Discord support", "https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access"],
         ["Patch notes", "https://discord.com/blog/discord-patch-notes-december-14-2026"],
         ["GPUI team", "https://zed.dev/blog/this-month-in-gpui-2026-11"]],
+      ["2026-12-10", "Discord opened Phoenix to Nitro members. The default client still uses Electron.",
+        ["Patch notes", "https://discord.com/blog/discord-patch-notes-december-14-2026"]],
       ["2026-09-08", "The desktop client moved to Electron 42.",
         ["Discord", "https://discord.com/blog/discord-patch-notes-september-8-2026"]]
     ]
@@ -240,6 +331,8 @@ const featured = [
     id: "signal", name: "Signal", platforms: desktop, status: "still",
     stack: "Electron", note: "You used to need Chrome installed.",
     history: [
+      ["2021-01-11", "Signal developer Evan Hahn said the team was evaluating Mac Catalyst. At the time, Signal had no plans to drop Electron.",
+        ["Developer comment", "https://github.com/signalapp/Signal-Desktop/issues/4743#issuecomment-758213439"]],
       ["2017-10-31", "Signal retired its Chrome app in favor of a standalone desktop download. The desktop project includes Electron in its own dependencies.",
         ["Signal launch", "https://signal.org/blog/standalone-signal-desktop/"],
         ["Dependencies", "https://github.com/signalapp/Signal-Desktop/blob/main/package.json"]]
@@ -275,7 +368,9 @@ const featured = [
     stack: "Electron", note: "Desktop client only. The CLI is separate.",
     history: [
       ["", "The Electron maintainers list Anthropic’s Claude among the apps built on their framework. That’s the app you download for Mac or Windows.",
-        electron, ["Desktop downloads", "https://claude.com/download"]]
+        electron, ["Desktop downloads", "https://claude.com/download"]],
+      ["2026-02-21", "Anthropic’s Boris Cherny said Electron lets the team share code with the web app. He left the door open to a change without announcing a native rewrite.",
+        ["Boris Cherny on Hacker News", "https://news.ycombinator.com/item?id=47106368"]]
     ]
   },
   {

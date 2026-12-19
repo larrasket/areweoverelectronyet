@@ -1,3 +1,20 @@
+const about = document.querySelector("#about");
+if (about.showPopover) {
+  function syncAbout() {
+    if (location.hash === "#about") about.showPopover();
+    else if (about.matches(":popover-open")) about.hidePopover();
+  }
+  about.addEventListener("toggle", ({newState}) => {
+    const url = new URL(location.href);
+    if (newState === "open" && !url.hash) url.hash = "about";
+    else if (newState === "closed" && url.hash === "#about") url.hash = "";
+    else return;
+    history.replaceState(null, "", url);
+  });
+  addEventListener("hashchange", syncAbout);
+  syncAbout();
+}
+
 const directory = document.querySelector("#apps");
 if (directory) setupDirectory();
 
@@ -45,7 +62,7 @@ function setupDirectory() {
     related.querySelector("#started-link").hidden = !showDebuts;
     related.querySelector("#also").hidden = !mentions;
     directory.querySelector(".empty").hidden = count + mentions !== 0;
-    document.querySelector("#result").textContent = `${count} ${count === 1 ? "app" : "apps"} found` + (mentions ? `, plus ${mentions} in mentions` : "");
+    document.querySelector("#result").textContent = `${count} ${count === 1 ? "app" : "apps"} found` + (mentions ? `, plus ${mentions} elsewhere on the site` : "");
     if (updateURL) {
       const url = new URL(location.href);
       url.hash = "";

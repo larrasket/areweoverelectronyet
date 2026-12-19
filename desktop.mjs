@@ -670,12 +670,13 @@ export default [
     name: "Loom",
     aliases: ["Atlassian"],
     platforms: "macOS, Windows",
-    status: "still",
-    stack: "Electron",
-    note: "A new recorder is rolling out.",
+    status: "moving",
+    stack: "Native Mac / Electron",
+    note: "Native on macOS 15 and later.",
     history: [
-      ["2026-10", "Atlassian started replacing Loom’s Electron recorder. The announcement only covers the recorder. The rest of the desktop app remains unconfirmed.",
-        ["Atlassian rollout","https://community.atlassian.com/release-notes/4u3eJxCTisFULtwFt1mdBh"],
+      ["2026-10-07", "Atlassian rebuilt Loom for macOS 15 and later with Apple’s native frameworks. The team says the app is about 80% smaller. The announcement only covers Mac.",
+        ["Mac release","https://www.atlassian.com/blog/loom/all-new-loom-for-mac"],
+        ["Atlassian recap","https://www.atlassian.com/blog/loom/2026-in-review"],
         ["Loom Engineering","https://www.atlassian.com/blog/loom/behind-the-scenes-building-loom-for-desktop"]]
     ]
   },

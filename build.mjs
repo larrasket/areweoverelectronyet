@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, writeFileSync } from "node:fs";
 import { apps, statuses, checked } from "./apps.mjs";
-import { debuts, retired } from "./mentions.mjs";
+import { debuts, retired, prelaunch } from "./mentions.mjs";
 
 const repo = "https://github.com/larrasket/areweoverelectronyet";
 const title = "Are we over Electron yet?";
@@ -48,11 +48,15 @@ function byline(app) {
   return app.company ? ` <small>${escape(app.company)}</small>` : "";
 }
 
+function phase(app, date) {
+  return app.plan?.date === date ? `<span class="phase">${escape(app.plan.stage)}</span>` : "";
+}
+
 function row(app) {
   const {id, name, platforms, stack, note, history} = app;
   const group = category(app);
   const label = group === "left" ? ({webview: "Webview", "native webview": "Mixed", other: "Other exit"}[app.replacement] ?? "Other exit") : statuses[group];
-  const search = [name, app.company, platforms, stack, note, label, ...(app.aliases ?? [])].join(" ");
+  const search = [name, app.company, platforms, stack, note, label, app.plan && "native plans " + app.plan.stage, ...(app.aliases ?? [])].join(" ");
   return `<details class="app" id="${id}" data-status="${group}" data-replacement="${app.replacement ?? ""}" data-name="${escape(name)}" data-search="${escape(search)}">
     <summary class="grid">
       <span class="name">${escape(name)}${byline(app)}</span>
@@ -64,7 +68,7 @@ function row(app) {
       <div class="meta"><span>${escape(platforms)}</span> <a href="#${id}">Permalink</a></div>
       ${app.caveat ? `<p class="caveat">${escape(app.caveat)}</p>` : ""}
       <ol>${history.map(([date, text, ...links]) =>
-        `<li>${time(date)}<div><p>${escape(text)}</p>${sources(links)}</div></li>`).join("")}</ol>
+        `<li>${time(date)}<div>${phase(app, date)}<p>${escape(text)}</p>${sources(links)}</div></li>`).join("")}</ol>
     </div>
   </details>`;
 }
@@ -92,8 +96,8 @@ function tracker() {
     </div>
     <div class="related" hidden>
       <a href="mentions.html#started" id="started-link">Native from day one ↗</a>
-      <span id="also">In mentions</span>
-      ${[...debuts, ...retired].map(a => `<a hidden data-match="${escape([a.name, a.company, a.platforms, a.stack].join(" "))}" href="mentions.html#${a.id}">${escape(a.name)} ↗</a>`).join("\n      ")}
+      <span id="also">Also on the site</span>
+      ${[...debuts, ...retired, ...prelaunch].map(a => `<a hidden data-match="${escape([a.name, a.company, a.platforms, a.stack].join(" "))}" href="${prelaunch.includes(a) ? "plans" : "mentions"}.html#${a.id}">${escape(a.name)} ↗</a>`).join("\n      ")}
     </div>
     <div role="status" class="sr-only" id="result"></div>
     <div class="head grid">
@@ -111,27 +115,43 @@ function tracker() {
   </section>`;
 }
 
-function timeline() {
-  const events = apps.flatMap(app => app.history.filter(([date]) => date)
-    .map(([date, text, ...links]) => ({ app, date, text, links })))
-    .sort((a,b) => b.date.localeCompare(a.date));
-  return `<ol class="events">${events.map(({app, date, text, links}) =>
-      `<li>${time(date)}<div>
+function timeline(plansOnly = false) {
+  const events = apps.flatMap(app => app.history
+    .filter(([date]) => date && (!plansOnly || app.plan?.date === date))
+    .map(([date, text, ...links]) => ({ app, date, text, links })));
+  if (!plansOnly) events.sort((a, b) => b.date.localeCompare(a.date));
+  const intro = plansOnly
+    ? `<p class="plans-intro">These are the latest updates from the developers. Dates refer to posts and test builds. An app counts as native once the new version becomes the default on all supported desktops.</p>`
+    : "";
+  return `${intro}<ol class="events">${events.map(({app, date, text, links}) =>
+      `<li${app.plan?.date === date ? ' class="plan-entry"' : ""}><div>${time(date)}${phase(app, date)}</div><div>
         <a class="name" href="index.html#${app.id}">${escape(app.name)}</a>
         <p>${escape(text)}</p>${sources(links)}
       </div></li>`).join("")}</ol>`;
 }
 
-function mentions() {
-  function entry(app) {
-    return `<article id="${app.id}">
+function entry(app) {
+  return `<article id="${app.id}">
       <div>
         <h3 class="name">${escape(app.name)}${byline(app)}</h3>
-        <div class="spec"><span>${escape(app.platforms)}</span> <span>${escape(app.stack)}</span></div>
+        <div class="spec"><span>${escape(app.platforms)}</span> <span>${escape(app.stack)}</span>${app.date ? time(app.date) : ""}</div>
       </div>
       <div><p>${escape(app.text)}</p>${sources(app.links)}</div>
     </article>`;
-  }
+}
+
+function plans() {
+  return `${timeline(true)}
+    <div class="mentions">
+      <section>
+        <h2>Before launch</h2>
+        <p>Unreleased apps sit outside the progress bar.</p>
+        ${prelaunch.map(entry).join("\n")}
+      </section>
+    </div>`;
+}
+
+function mentions() {
   return `<div class="mentions">
     <section id="started">
       <h2>Native from day one</h2>
@@ -147,7 +167,7 @@ function mentions() {
 }
 
 function page(view) {
-  const heading = {apps: "Are we over Electron <i>yet?</i>", timeline: "Timeline", mentions: "Honorable mentions"}[view];
+  const heading = {apps: "Are we over Electron <i>yet?</i>", timeline: "Timeline", plans: "Native plans", mentions: "Honorable mentions"}[view];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -164,27 +184,48 @@ function page(view) {
   <header>
     <h1>${heading}</h1>
     <nav aria-label="Main">
-      ${view === "apps" ? '<a href="timeline.html">Timeline</a>' : '<a href="index.html">← Apps</a>'}
-      ${view === "mentions" ? '<a href="timeline.html">Timeline</a>' : '<a href="mentions.html">Mentions</a>'}
+      ${view === "apps" ? "" : '<a href="index.html">← Apps</a>'}
+      ${view === "timeline" ? "" : '<a href="timeline.html">Timeline</a>'}
+      ${view === "plans" ? "" : '<a href="plans.html">Plans</a>'}
+      ${view === "mentions" ? "" : '<a href="mentions.html">Mentions</a>'}
       <button class="about" type="button" popovertarget="about">About</button>
       <a href="${repo}">GitHub ↗</a>
     </nav>
   </header>
-  <main id="main">${({ apps: tracker, timeline, mentions })[view]()}</main>
+  <main id="main">${({ apps: tracker, timeline, plans, mentions })[view]()}</main>
   <footer><a href="#">Back to top ↑</a><span>Checked ${time(checked)}</span><a href="${repo}/issues/new">Suggest a correction ↗</a></footer>
   <aside id="about" aria-labelledby="about-title" popover>
-    <button type="button" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
-    <h2 id="about-title">How it’s counted</h2>
-    <p>One block per app. A replacement counts once it becomes the default download. An optional preview doesn’t count.</p>
+    <div class="about-heading">
+      <h2 id="about-title">What counts as native?</h2>
+      <button type="button" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
+    </div>
+    <p>We look at <strong>what draws the main desktop interface</strong>. Platform controls count. So do custom renderers that draw the UI without a web engine.</p>
+    <table>
+      <caption class="sr-only">How we classify desktop UI frameworks</caption>
+      <thead><tr><th scope="col">Technology</th><th scope="col">How it renders</th><th scope="col">Native UI?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://developer.apple.com/documentation/swiftui">SwiftUI</a> / <a href="https://developer.apple.com/documentation/appkit">AppKit</a></th><td>Apple platform controls</td><td>Yes</td></tr>
+        <tr><th scope="row"><a href="https://microsoft.github.io/react-native-windows/docs/new-architecture/">React Native</a></th><td>Native views or platform graphics APIs</td><td>Yes</td></tr>
+        <tr><th scope="row"><a href="https://zed.dev/blog/zed-1-0">GPUI</a> / <a href="https://docs.flutter.dev/resources/architectural-overview">Flutter</a></th><td>Custom rendering, usually on the GPU</td><td>Yes</td></tr>
+        <tr><th scope="row"><a href="https://v2.tauri.app/reference/webview-versions/">Tauri</a></th><td>System webview</td><td>No</td></tr>
+        <tr><th scope="row"><a href="https://www.electronjs.org/docs/latest/why-electron">Electron</a></th><td>Bundled Chromium</td><td>No</td></tr>
+      </tbody>
+    </table>
+    <p>React Native lets JavaScript drive native controls, as in Xbox for Windows. If an app uses React Native to wrap a website, we count it as a webview. A Rust backend doesn’t make Tauri’s web UI native either.</p>
+    <h3>How to read the bar</h3>
+    <p>Each block is one app. The percentage includes both kinds of exits. We count a switch when the replacement ships by default on all supported desktops.</p>
     <dl>
-      <dt class="key native">Went native</dt><dd>The desktop interface now uses platform controls or a custom renderer like GPUI. If a team dropped a platform, the entry says so.</dd>
-      <dt class="key left">Other exits</dt><dd>The app left Electron for a webview or another engine. Mixed means some screens or platforms still use a webview.</dd>
-      <dt class="key moving">Migrating</dt><dd>The replacement is in testing or covers only some screens or platforms.</dd>
-      <dt class="key still">Still Electron</dt><dd>The desktop app uses Electron, even if parts of it run native code.</dd>
+      <dt class="key native">Went native</dt><dd>The main interface meets the test above. An optional browser for opening websites is fine.</dd>
+      <dt class="key left">Other exits</dt><dd>Electron is gone, but the UI still uses web technology. We label an app Mixed if a built-in feature or one desktop version still uses a webview.</dd>
+      <dt class="key moving">Migrating</dt><dd>The team is building a replacement, running a beta or rolling it out on some screens or platforms.</dd>
+      <dt class="key still">Still Electron</dt><dd>Electron is still the default. We keep proposals and one-off experiments here.</dd>
     </dl>
-    <p>The percentage covers both kinds of exits among the apps listed here. Honorable mentions stay out of the count.</p>
-    <p>Popularity is an estimate. We rank familiar products by name recognition. For smaller projects we use GitHub stars, then downloads of the latest release to break ties. We place apps without public repositories alongside similar products.</p>
-    <p>Dates refer to releases or reports. Download sizes use decimal MB. Performance figures come from the developers. Versions in build files can differ from installed versions.</p>
+    <p>See <a href="plans.html">Native plans ↗</a> for proposals and test builds from the developers. A user request alone doesn’t qualify. Apps in <a href="mentions.html">Honorable mentions ↗</a> sit outside the count.</p>
+    <details class="method">
+      <summary>Popularity, dates and measurements</summary>
+      <p>Popularity is an estimate. We rank familiar products by name recognition. For smaller projects we use GitHub stars, then downloads of the latest release to break ties. We place apps without public repositories alongside similar products.</p>
+      <p>Dates refer to releases or reports. Download sizes use decimal MB. Performance figures come from the developers. Versions in build files can differ from installed versions.</p>
+    </details>
   </aside>
 </body>
 </html>`;
@@ -193,4 +234,5 @@ mkdirSync("dist", { recursive: true });
 cpSync("public", "dist", { recursive: true });
 writeFileSync("dist/index.html", page("apps"));
 writeFileSync("dist/timeline.html", page("timeline"));
+writeFileSync("dist/plans.html", page("plans"));
 writeFileSync("dist/mentions.html", page("mentions"));
