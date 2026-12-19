@@ -195,7 +195,8 @@ function page(view) {
   <title>${view === "apps" ? "" : heading + " | "}${title}</title>
   <link rel="canonical" href="https://areweoverelectronyet.com/${view === "apps" ? "" : view}">
   <meta name="description" content="A running list of desktop apps that use Electron, and what replaced it in the ones that left.">
-  <link rel="icon" href="mark.svg">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
 </head>
