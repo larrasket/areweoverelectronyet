@@ -465,7 +465,7 @@ const packages = manifests.map(([name, repo, branch, version, platforms]) => ({
   id: name.toLowerCase().replace(/[^a-z0-9]/g, ""),
   name, platforms, status: "still", stack: "Electron",
   aliases: [repo],
-  history: [["", `The desktop build specifies electron@${version}.`,
+  history: [["", `The desktop build specifies Electron ${version}.`,
     [`${repo}/package.json`, `https://github.com/${repo}/blob/${branch}/package.json`]]]
 }));
 
