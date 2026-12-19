@@ -668,6 +668,7 @@ export default [
   {
     id: "loom",
     name: "Loom",
+    aliases: ["Atlassian"],
     platforms: "macOS, Windows",
     status: "still",
     stack: "Electron",
@@ -680,7 +681,7 @@ export default [
   },
   {
     id: "chatgpt",
-    name: "ChatGPT",
+    name: "ChatGPT / Codex",
     platforms: "macOS",
     status: "still",
     stack: "Electron",
@@ -689,8 +690,10 @@ export default [
     history: [
       ["", "Updating Codex installs the new ChatGPT desktop app. The Mac build still carries the Codex bundle ID and ships Electron.",
         ["OpenAI","https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"],
-        ["Mac package report","https://github.com/seanthegeek/doubleagent/issues/121"],
-        ["Electron docs","https://www.electronjs.org/docs/latest/why-electron"]]
+        ["Mac package report","https://github.com/seanthegeek/doubleagent/issues/121"]],
+      ["2026-02-02", "OpenAI launched Codex on Mac first. Romain Huet from the Codex team said they picked Electron to support Windows and Linux too.",
+        ["Codex team on HN","https://news.ycombinator.com/item?id=46859673"],
+        ["Launch","https://openai.com/index/introducing-the-codex-app/"]]
     ]
   },
   {
@@ -858,11 +861,17 @@ export default [
   {
     id: "plexamp",
     name: "Plexamp",
+    company: "Plex",
     platforms: "macOS, Windows, Linux",
-    status: "still",
-    stack: "Electron",
-    note: "The music player moved to Electron 41.",
+    status: "left",
+    replacement: "webview",
+    stack: "Tauri",
+    note: "Plex moved the music player to the system webview.",
     history: [
+      ["2026-12-16", "Plex released Plexamp 4.75.0 on the stable desktop channel.",
+        ["Stable release","https://forums.plex.tv/t/plexamp-release-notes/221280/198"]],
+      ["2026-09-01", "Plex announced the move from Electron to Tauri in Plexamp 4.50.3. The music player now uses the web engine that comes with the operating system.",
+        ["Plexamp team","https://forums.plex.tv/t/plexamp-v4-50-3-ready-or-not/942338/1"]],
       ["2026-04-13", "Plexamp 4.13.1 upgraded Electron to 41 and fixed a Linux bug that left the player silent until you switched audio outputs.",
         ["Plexamp release notes","https://forums.plex.tv/t/plexamp-release-notes/221280/85"]]
     ]

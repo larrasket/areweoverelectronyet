@@ -15,7 +15,8 @@ function setupDirectory() {
   const params = new URLSearchParams(location.search);
   let selected = filters.find(b => b.dataset.filter === params.get("status"))?.dataset.filter || "all";
   let kind = kinds.find(b => b.dataset.kind === params.get("ui"))?.dataset.kind || "all";
-  let order = 0;
+  const related = directory.querySelector(".related");
+  const matches = [...related.querySelectorAll("[data-match]")];
   input.value = params.get("q") || "";
   directory.querySelector(".tools").hidden = sort.hidden = false;
 
@@ -34,8 +35,17 @@ function setupDirectory() {
     for (const button of filters) {
       button.setAttribute("aria-pressed", button.dataset.filter === selected);
     }
-    directory.querySelector(".empty").hidden = count !== 0;
-    document.querySelector("#result").textContent = `${count} ${count === 1 ? "app" : "apps"} found`;
+    let mentions = 0;
+    for (const link of matches) {
+      link.hidden = !query || !link.dataset.match.toLowerCase().includes(query);
+      if (!link.hidden) mentions++;
+    }
+    const showDebuts = selected === "native" && !query;
+    related.hidden = !showDebuts && !mentions;
+    related.querySelector("#started-link").hidden = !showDebuts;
+    related.querySelector("#also").hidden = !mentions;
+    directory.querySelector(".empty").hidden = count + mentions !== 0;
+    document.querySelector("#result").textContent = `${count} ${count === 1 ? "app" : "apps"} found` + (mentions ? `, plus ${mentions} in mentions` : "");
     if (updateURL) {
       const url = new URL(location.href);
       url.hash = "";
@@ -67,14 +77,12 @@ function setupDirectory() {
     refresh();
     input.focus();
   });
-  sort.addEventListener("click", () => {
-    order = order === 0 ? 1 : order === 1 ? -1 : 0;
+  sort.addEventListener("change", () => {
+    const order = {popular: 0, az: 1, za: -1}[sort.value];
     const sorted = [...rows];
     if (order) sorted.sort((a, b) => order * a.dataset.name.localeCompare(b.dataset.name, "en"));
     list.replaceChildren(...sorted);
-    sort.textContent = order === 1 ? "↑" : order === -1 ? "↓" : "↕";
-    sort.setAttribute("aria-label", order === 1 ? "Sort Z to A" : order === -1 ? "Restore original order" : "Sort A to Z");
-    document.querySelector("#result").textContent = order === 1 ? "Sorted A to Z" : order === -1 ? "Sorted Z to A" : "Original order";
+    document.querySelector("#result").textContent = "Sorted by " + sort.selectedOptions[0].textContent;
   });
   document.addEventListener("keydown", event => {
     if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey ||

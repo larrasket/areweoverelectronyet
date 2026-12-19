@@ -461,13 +461,15 @@ export default [
   {
     id: "lemonade",
     replacement: "webview",
-    name: "Lemonade",
+    name: "AMD Lemonade",
     platforms: "macOS, Windows, Linux",
     status: "left",
     stack: "Tauri",
     note: "Same React interface, smaller installers.",
     history: [
-      ["2026-04-28", "Lemonade shipped its Tauri desktop app in 10.3. The team kept the React interface.",
+      ["2026-04-28", "AMD switched Lemonade from Electron to Tauri in 10.3. Its local AI app kept the React interface.",
+        ["AMD","https://www.amd.com/en/developer/resources/technical-articles/2026/lemonade-for-local-ai.html"],
+        ["Desktop migration","https://github.com/lemonade-sdk/lemonade/issues/1750"],
         ["Version 10.3.0","https://github.com/lemonade-sdk/lemonade/releases/tag/v10.3.0"]],
       ["2026-04-15", "In the team’s test builds, the full Windows installer fell from 112.6 MB to 8.1 MB. The Linux AppImage still had to carry WebKitGTK, so it went from 106.1 MB to 77.2 MB.",
         ["Build comparison","https://github.com/lemonade-sdk/lemonade/pull/1611"]]
@@ -507,7 +509,7 @@ export default [
   {
     id: "aspectmodel",
     replacement: "webview",
-    name: "Aspect Model Editor",
+    name: "Eclipse Aspect Model Editor",
     platforms: "macOS, Windows, Linux",
     status: "left",
     stack: "Tauri",
@@ -624,13 +626,15 @@ export default [
     id: "chipmunk",
     replacement: "native",
     name: "Chipmunk",
+    company: "ESR Labs",
     platforms: "macOS, Windows, Linux",
     status: "left",
     stack: "Rust + egui",
-    aliases: ["log viewer"],
+    aliases: ["log viewer", "ESR Labs", "Accenture"],
     note: "The log viewer already had a Rust backend.",
     history: [
-      ["2026-06-11", "Chipmunk 4 replaced the Electron interface with egui. The developers measured about 500 MB of memory use before the switch and under 100 MB after it.",
+      ["2026-06-11", "Accenture’s ESR Labs replaced Chipmunk’s Electron interface with egui. The team measured memory use at about 500 MB before the switch and under 100 MB after it.",
+        ["ESR Labs","https://github.com/esrlabs"],
         ["Version 4.0.0","https://github.com/esrlabs/chipmunk/releases/tag/4.0.0"],
         ["Developer’s account","https://github.com/emilk/egui/discussions/8206"]]
     ]

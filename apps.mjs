@@ -1,3 +1,4 @@
+import popularity from "./popularity.mjs";
 import migrations from "./migrations.mjs";
 import desktopApps from "./desktop.mjs";
 import manifests from "./manifests.mjs";
@@ -16,6 +17,62 @@ export const statuses = {
 };
 
 const featured = [
+  {
+    id: "timodesk", name: "TimoDesk", platforms: desktop, status: "moving", stack: "SwiftUI / WPF / Electron",
+    note: "The Linux tracker still uses Electron.",
+    history: [
+      ["2026-07-16", "TimoDesk used to ship one Electron time tracker for all three desktops. Version 2 moved the Mac app to SwiftUI and the Windows app to WPF. Linux kept Electron.",
+        ["Release history", "https://timodesk.com/release"],
+        ["Developer’s account", "https://dev.to/timodesk/a-timer-is-not-a-clock-what-we-learned-building-a-time-tracker-for-windows-mac-and-linux-18f9"]]
+    ]
+  },
+  {
+    id: "fluxzy", name: "Fluxzy Desktop", platforms: desktop, status: "left", replacement: "webview",
+    stack: "Tauri", note: "An HTTP debugger built with Angular.",
+    history: [
+      ["2025-12", "Fluxzy Desktop 2 moved from Electron to Tauri. The team kept Angular and .NET. On Windows the installer went from about 190 MB to 55 MB.",
+        ["Five months later", "https://www.fluxzy.io/resources/blogs/electron-to-tauri-migration-fluxzy-desktop"]]
+    ]
+  },
+  {
+    id: "douyin", name: "Douyin", company: "ByteDance", aliases: ["抖音"], platforms: "Windows", status: "moving",
+    stack: "Electron → Lynxtron", note: "The first screen loads with Lynxtron.",
+    history: [
+      ["2026-12-17", "Douyin now uses Lynxtron at startup on Windows. At the 90th percentile, the wait for the first feed after a cold start fell from 19 seconds to 10.8. The team hasn’t confirmed a switch for the rest of the app.",
+        ["Lynx team", "https://lynxjs.org/next/blog/lynxtron"]]
+    ]
+  },
+  {
+    id: "unityhub", name: "Unity Hub", platforms: desktop, status: "left", replacement: "native",
+    stack: "Rust + GPUI", note: "Unity’s project launcher uses the same UI library as Zed.",
+    history: [
+      ["2026-11-13", "Unity Hub 4 replaced the Electron launcher with Rust and GPUI. Unity measured about ten times faster startup. On Windows the download went from 248 MB to 58 MB.",
+        ["Unity release notes", "https://unity.com/unity-hub/release-notes"],
+        ["Launch figures", "https://discussions.unity.com/t/now-available-unity-hub-4-0-0/1741866"],
+        ["Developer on GPUI", "https://discussions.unity.com/t/now-available-unity-hub-4-0-beta/1739331/11"]]
+    ]
+  },
+  {
+    id: "longbridge", name: "Longbridge Pro", platforms: desktop, status: "left", replacement: "native",
+    stack: "Rust + GPUI", note: "Desktop trading app.",
+    history: [
+      ["2026-10-13", "Longbridge released version 1.0 of its trading app for Mac, Windows and Linux. While replacing Electron, the team built a set of reusable controls for GPUI and published them as open source.",
+        ["Longbridge releases", "https://longbridge.com/changelog/longbridge-pro"],
+        ["Zed interview", "https://zed.dev/blog/community-champion-jason-lee"],
+        ["GPUI Kit", "https://github.com/longbridge/gpui-kit"]]
+    ]
+  },
+  {
+    id: "flipper", name: "Flipper", company: "Meta", aliases: ["Facebook"], platforms: desktop,
+    status: "left", replacement: "other", stack: "Browser", note: "Meta’s mobile debugger. Archived in 2026.",
+    history: [
+      ["2026-10-26", "Meta archived Flipper. The last release runs a local server and opens the debugger in your browser.",
+        ["Final release", "https://github.com/meta/flipper/releases/tag/v0.273.1"], ["Archive", "https://github.com/meta/flipper"]],
+      ["2023-11-16", "Flipper 0.239.0 was the last release with an Electron desktop app.",
+        ["Last Electron build", "https://github.com/meta/flipper/releases/tag/v0.239.0"],
+        ["Migration notes", "https://github.com/meta/flipper/blob/main/README.md"]]
+    ]
+  },
   {
     id: "discord", name: "Discord", platforms: desktop, status: "moving",
     stack: "Electron → GPUI", note: "Phoenix is in early access.",
@@ -79,7 +136,7 @@ const featured = [
     ]
   },
   {
-    id: "whatsapp", replacement: "native webview", name: "WhatsApp", platforms: both, status: "left",
+    id: "whatsapp", company: "Meta", replacement: "native webview", name: "WhatsApp", platforms: both, status: "left",
     stack: "Native / WebView2", note: "Mac went native. Windows went back to web.",
     history: [
       ["2025-11-12", "Windows Latest found the Windows build running WhatsApp Web in WebView2. That replaced the native UWP app, which had itself replaced Electron.",
@@ -90,7 +147,7 @@ const featured = [
     ]
   },
   {
-    id: "vscode", aliases: ["VS Code", "vscode"], name: "Visual Studio Code", platforms: desktop, status: "still",
+    id: "vscode", aliases: ["VS Code", "vscode", "Microsoft"], name: "Visual Studio Code", platforms: desktop, status: "still",
     stack: "Electron", note: "The desktop editor uses Chromium.",
     history: [
       ["", "Microsoft documents how VS Code uses Chromium’s network stack. You can also read the code that opens the editor’s Electron windows.",
@@ -99,7 +156,7 @@ const featured = [
     ]
   },
   {
-    id: "ray", replacement: "native", name: "Ray", platforms: desktop, status: "left",
+    id: "ray", company: "Spatie", replacement: "native", name: "Ray", platforms: desktop, status: "left",
     stack: "Rust + GPUI", note: "Ray 4 cut idle memory by about 75%.",
     history: [
       ["2026-11-24", "Ray 3 ran on Electron. Spatie rebuilt the debugger in Rust with GPUI. The team puts idle memory at about a quarter of the old figure and the download at about a fifth.",
@@ -170,7 +227,7 @@ const featured = [
     ]
   },
   {
-    id: "xbox", replacement: "native", name: "Xbox", platforms: "Windows", status: "left",
+    id: "xbox", company: "Microsoft", replacement: "native", name: "Xbox", platforms: "Windows", status: "left",
     stack: "React Native", note: "Insiders can try a Rust build.",
     history: [
       ["2026-12", "Xbox opened its Rust client to Insiders. The speed comparisons on the preview page use the November 2026 app as their baseline. Electron had been gone for six years.",
@@ -214,7 +271,7 @@ const featured = [
     ]
   },
   {
-    id: "claude", name: "Claude Desktop", platforms: both, status: "still",
+    id: "claude", aliases: ["Anthropic"], name: "Claude Desktop", platforms: both, status: "still",
     stack: "Electron", note: "Desktop client only. The CLI is separate.",
     history: [
       ["", "The Electron maintainers list Anthropic’s Claude among the apps built on their framework. That’s the app you download for Mac or Windows.",
@@ -265,10 +322,7 @@ const packages = manifests.map(([name, repo, branch, version, platforms]) => ({
     [`${repo}/package.json`, `https://github.com/${repo}/blob/${branch}/package.json`]]]
 }));
 
-// Lead with a mix of rewrites, ongoing ports and apps that kept Electron.
-const lead = ["opencode", "discord", "phiewer", "notion", "chipmunk", "teams", "ray", "whatsapp", "opennow", "slack", "opentype", "1password"];
-const catalog = [...featured, ...migrations, ...desktopApps, ...packages];
-export const apps = [
-  ...lead.map(id => catalog.find(app => app.id === id)),
-  ...catalog.filter(app => !lead.includes(app.id)).sort((a,b) => a.name.localeCompare(b.name, "en"))
-];
+const ranks = new Map(popularity.map((id, index) => [id, index]));
+const rank = app => ranks.get(app.id) ?? ranks.size;
+export const apps = [...featured, ...migrations, ...desktopApps, ...packages]
+  .sort((a, b) => rank(a) - rank(b));

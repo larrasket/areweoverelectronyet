@@ -2,10 +2,44 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { apps, checked, statuses } from "./apps.mjs";
+import popularity from "./popularity.mjs";
+import { debuts, retired } from "./mentions.mjs";
 import "./build.mjs";
 
 const home = readFileSync("dist/index.html", "utf8");
 const timeline = readFileSync("dist/timeline.html", "utf8");
+const mentions = readFileSync("dist/mentions.html", "utf8");
+
+test("Popularity covers the entire catalog, every filter and each progress group", () => {
+  assert.equal(new Set(popularity).size, popularity.length);
+  assert.deepEqual(apps.map(a => a.id), popularity);
+  const rows = [...home.matchAll(/<details class="app" id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(rows, popularity);
+  for (const group of Object.keys(statuses)) {
+    const expected = apps.filter(a => (a.replacement === "native" ? "native" : a.status) === group);
+    const links = [...home.matchAll(/class="block (\w+)" href="#([^"]+)"/g)];
+    assert.deepEqual(links.filter(m => m[1] === group).map(m => m[2]), expected.map(a => a.id));
+  }
+  assert.equal(apps.find(a => a.replacement === "native").id, "xbox");
+});
+
+test("Mentions have their own sources, deep links and no progress blocks", () => {
+  const ids = new Set(apps.map(a => a.id));
+  for (const {id, name, links} of [...debuts, ...retired]) {
+    assert(!ids.has(id), id);
+    ids.add(id);
+    assert(mentions.includes(`<article id="${id}">`), name);
+    assert(home.includes(`href="mentions.html#${id}"`), name);
+    assert(!home.includes(`href="#${id}"`), name);
+    assert(links.length, name);
+    for (const [label, url] of links) {
+      assert(label.trim(), name);
+      assert.equal(new URL(url).protocol, "https:", name);
+      assert(mentions.includes(url), url);
+    }
+  }
+  assert(!mentions.includes("<progress"));
+});
 
 test("Every app has a unique, stable link and a valid status", () => {
   const ids = new Set();
@@ -76,7 +110,7 @@ test("The count excludes previews and counts each app once", () => {
 });
 
 test("The static pages only load local assets and every reference resolves", () => {
-  for (const page of [home, timeline]) {
+  for (const page of [home, timeline, mentions]) {
     for (const [, file] of page.matchAll(/(?:src|href)="([^"#]+)"/g)) {
       if (!file.startsWith("https://")) assert(existsSync(`dist/${file}`), file);
     }
