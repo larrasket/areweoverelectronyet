@@ -1,0 +1,253 @@
+// A date here marks a release or a public report. Leave it blank for a current source check.
+export const checked = "2026-12-19";
+const desktop = "macOS, Windows, Linux";
+const both = "macOS, Windows";
+const electron = ["Electron docs", "https://www.electronjs.org/docs/latest/why-electron"];
+
+export const statuses = {
+  still: "Still Electron",
+  moving: "Migrating",
+  left: "Left Electron"
+};
+
+export const apps = [
+  {
+    id: "discord", name: "Discord", platforms: desktop, status: "moving",
+    stack: "Electron → GPUI", note: "Phoenix is in early access.",
+    history: [
+      ["2026-12-10", "Discord opened Phoenix, its Rust and GPUI rewrite, to Nitro members. You have to opt in. The default client still uses Electron.",
+        ["Patch notes", "https://discord.com/blog/discord-patch-notes-december-14-2026"],
+        ["GPUI team", "https://zed.dev/blog/this-month-in-gpui-2026-11"]],
+      ["2026-09-08", "The desktop client moved to Electron 42.",
+        ["Discord", "https://discord.com/blog/discord-patch-notes-september-8-2026"]]
+    ]
+  },
+  {
+    id: "notion", name: "Notion", platforms: both, status: "still",
+    stack: "Electron", note: "The SwiftUI rewrite was on mobile.",
+    history: [
+      ["2026-10-28", "Notion rebuilt Home, then Search, in SwiftUI on iPhone and iPad. Its mobile lead said the app launched at least twice as fast. The Mac and Windows apps still use Electron.",
+        ["Apple interview", "https://developer.apple.com/news/?id=tejokjnx"], electron],
+      ["2024-05-01", "On Android, Home began loading from a saved copy of the account and workspace while the session started. Notion measured about a 30% improvement in the first render.",
+        ["Notion Engineering", "https://www.notion.com/blog/notion-on-android-is-now-more-than-twice-as-fast-to-launch"]],
+      ["2021-04-21", "On desktop, Notion replaced IndexedDB with SQLite. Notion reported 50% faster initial page loads for most users. It didn’t measure app launch time in that test.",
+        ["Notion Engineering", "https://www.notion.com/blog/faster-page-load-navigation"]]
+    ]
+  },
+  {
+    id: "teams", replacement: "webview", name: "Microsoft Teams", platforms: "Windows", status: "left",
+    stack: "WebView2", note: "Still Chromium, now shared with Windows.",
+    history: [
+      ["2023-10-05", "The new Teams for Windows went into general release. It uses Edge WebView2, so other apps can share the same browser runtime. The interface is still a web app.",
+        ["Microsoft launch", "https://techcommunity.microsoft.com/blog/microsoftteamsblog/announcing-general-availability-of-the-new-microsoft-teams-app-for-windows-and-m/3934603"]],
+      ["2023-04-25", "Microsoft explained the switch from Electron to WebView2. Both use Chromium, but the Windows runtime updates independently of Teams.",
+        ["Architecture notes", "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-for-security-in-the-new-microsoft-teams/3804261"]]
+    ]
+  },
+  {
+    id: "slack", name: "Slack", platforms: desktop, status: "still",
+    stack: "Electron", note: "Workspaces share a renderer now.",
+    history: [
+      ["2019-07-22", "Slack used to run a whole copy of its web client for each workspace. Its rewrite let workspaces share a process. Slack reported 33% faster launches and up to 50% less memory use.",
+        ["Slack Engineering", "https://slack.engineering/rebuilding-slack-on-the-desktop/"],
+        ["Slack’s measurements", "https://slack.com/blog/productivity/introducing-a-more-efficient-slack-desktop-experience"], electron]
+    ]
+  },
+  {
+    id: "opencode", replacement: "native", name: "OpenCode", platforms: desktop, status: "left",
+    stack: "Rust + Rune", note: "Tauri to Electron to Rune in seven months.",
+    history: [
+      ["2026-12-17", "Desktop 2.6 replaced the Electron and SolidJS client with Rust and Rune. Chromium stays out of startup. There’s still an optional browser inside the app.",
+        ["OpenCode 2.6", "https://opencode.ai/changelog/v2.6.0"]],
+      ["2026-05-05", "The team removed the Tauri client and made Electron the sole desktop implementation.",
+        ["Merged change", "https://github.com/anomalyco/opencode/pull/25822"]]
+    ]
+  },
+  {
+    id: "1password", name: "1Password", platforms: "macOS", status: "still",
+    stack: "Electron + Rust", note: "Rust underneath, Electron on top.",
+    history: [
+      ["2022-05-03", "1Password 8 shipped on Mac with a shared Rust core and an Electron interface.",
+        ["Mac launch", "https://1password.com/blog/1password-8-for-mac"], ["Mac release notes", "https://releases.1password.com/mac/stable/"]],
+      ["2021-08-12", "The team had a SwiftUI version in the works. It shelved that one so the same desktop client could cover older macOS releases.",
+        ["1Password Engineering", "https://1password.com/blog/1password-8-the-story-so-far"]]
+    ]
+  },
+  {
+    id: "whatsapp", replacement: "native webview", name: "WhatsApp", platforms: both, status: "left",
+    stack: "Native / WebView2", note: "Mac went native. Windows went back to web.",
+    history: [
+      ["2025-11-12", "Windows Latest found the Windows build running WhatsApp Web in WebView2. That replaced the native UWP app, which had itself replaced Electron.",
+        ["Windows Latest", "https://www.windowslatest.com/2025/11/12/meta-just-killed-native-whatsapp-on-windows-11-now-it-opens-webview-uses-1gb-ram-all-the-time/"]],
+      ["2023-08-29", "WhatsApp released its new native Mac app. The old Electron client had run through Rosetta on Apple silicon.",
+        ["WhatsApp", "https://blog.whatsapp.com/new-whatsapp-app-for-mac-now-with-group-calling"],
+        ["MacRumors", "https://www.macrumors.com/2023/01/23/whatsapp-beta-apple-silicon-mac/"]]
+    ]
+  },
+  {
+    id: "vscode", aliases: ["VS Code", "vscode"], name: "Visual Studio Code", platforms: desktop, status: "still",
+    stack: "Electron", note: "The desktop editor uses Chromium.",
+    history: [
+      ["", "Microsoft documents how VS Code uses Chromium’s network stack. You can also read the code that opens the editor’s Electron windows.",
+        ["VS Code docs", "https://code.visualstudio.com/docs/setup/network"],
+        ["Window code", "https://github.com/microsoft/vscode/blob/main/src/vs/code/electron-main/app.ts"]]
+    ]
+  },
+  {
+    id: "ray", replacement: "native", name: "Ray", platforms: desktop, status: "left",
+    stack: "Rust + GPUI", note: "Ray 4 cut idle memory by about 75%.",
+    history: [
+      ["2026-11-24", "Ray 3 ran on Electron. Spatie rebuilt the debugger in Rust with GPUI. The team puts idle memory at about a quarter of the old figure and the download at about a fifth.",
+        ["Introducing Ray 4", "https://myray.app/blog/introducing-ray-4"]]
+    ]
+  },
+  {
+    id: "ytdlp", name: "yt-dlp GUI", platforms: both, status: "still",
+    stack: "Electron", note: "Tried Tauri. Came back 16 days later.",
+    history: [
+      ["2026-02-01", "Tomakura switched back to Electron in 1.3.1, citing stability problems. The universal Mac disk image grew to 212.5 MB.",
+        ["Version 1.3.1", "https://github.com/tomakura/yt-dlp-gui/releases/tag/v1.3.1"]],
+      ["2026-01-16", "Version 1.3.0 moved from Electron to Tauri. The universal Mac download fell from 209.9 MB to 17.9 MB.",
+        ["Before", "https://github.com/tomakura/yt-dlp-gui/releases/tag/v1.2.0"], ["After", "https://github.com/tomakura/yt-dlp-gui/releases/tag/v1.3.0"]]
+    ]
+  },
+  {
+    id: "figma", name: "Figma", platforms: both, status: "still",
+    stack: "Electron", note: "Figma helped build Electron’s BrowserView.",
+    history: [
+      ["2017-06-29", "Figma worked with Electron’s maintainers on a way to embed web apps using the operating system’s window hierarchy. Its plugin docs still identify the desktop client as an Electron app.",
+        ["Figma Engineering", "https://www.figma.com/blog/introducing-browserview-for-electron/"],
+        ["Plugin docs", "https://developers.figma.com/docs/plugins/oauth-with-plugins/"]]
+    ]
+  },
+  {
+    id: "delta", name: "Delta Chat", platforms: desktop, status: "moving",
+    stack: "Electron → Tauri", note: "The Tauri build is experimental.",
+    history: [
+      ["2025-05-22", "The project showed the desktop interface running in Firefox as part of its Tauri port. The repository still lists Electron as the default desktop app.",
+        ["Developer post", "https://delta.chat/en/2025-05-22-browser-edition"], ["Current builds", "https://github.com/deltachat/deltachat-desktop"]]
+    ]
+  },
+  {
+    id: "beaver", replacement: "webview", name: "Beaver Notes", platforms: desktop, status: "left",
+    stack: "Tauri", note: "The Mac download shrank by 173 MB.",
+    history: [
+      ["2026-11-27", "Beaver Notes 5 moved from Electron to Tauri. Compare the universal Mac disk images below. Version 4.4 weighed 198.2 MB. Version 5 came in at 24.8 MB.",
+        ["Version 4.4", "https://github.com/Beaver-Notes/Beaver-Notes/releases/tag/4.4.0"],
+        ["Version 5", "https://github.com/Beaver-Notes/Beaver-Notes/releases/tag/v5.0.0"]]
+    ]
+  },
+  {
+    id: "github", name: "GitHub Desktop", platforms: both, status: "still",
+    stack: "Electron", note: "Two desktop clients became one.",
+    history: [
+      ["2017-09", "GitHub shipped version 1.0 of its shared Electron client. Within six months it had more users than the classic Windows and Mac apps put together.",
+        ["GitHub retrospective", "https://github.blog/news-insights/everyones-moving-to-github-desktop/"],
+        ["Current source", "https://github.com/desktop/desktop/blob/development/app/package.json"]]
+    ]
+  },
+  {
+    id: "opentype", replacement: "native", name: "OpenType", platforms: "macOS", status: "left",
+    stack: "AppKit + SwiftUI", note: "A 3.5 MB dictation app for the menu bar.",
+    history: [
+      ["2026-03-24", "OpenType 0.4 replaced Electron with a Swift menu bar app. Its disk image was 3.5 MB. The previous release offered two Mac downloads at 112.2 and 119.6 MB.",
+        ["Version 0.3.5", "https://github.com/G3niusYukki/OpenType/releases/tag/v0.3.5"],
+        ["Version 0.4", "https://github.com/G3niusYukki/OpenType/releases/tag/v0.4.0"]]
+    ]
+  },
+  {
+    id: "obsidian", name: "Obsidian", platforms: desktop, status: "still",
+    stack: "Electron", note: "The installer supplies the browser.",
+    history: [
+      ["2026-10-22", "Obsidian Desktop 1.14.5 updated Electron to 43.8.3. Obsidian ships the runtime through its installer, separately from the usual in-app updates.",
+        ["Version 1.14.5", "https://obsidian.md/changelog/2026-10-22-desktop-v1.14.5/"],
+        ["Installer notes", "https://obsidian.md/changelog/2026-10-05-desktop-v1.14.4/"]]
+    ]
+  },
+  {
+    id: "xbox", replacement: "native", name: "Xbox", platforms: "Windows", status: "left",
+    stack: "React Native", note: "Insiders can try a Rust build.",
+    history: [
+      ["2026-12", "Xbox opened its Rust client to Insiders. The speed comparisons on the preview page use the November 2026 app as their baseline. Electron had been gone for six years.",
+        ["Xbox Labs", "https://labs.xbox.com/xbox-pc-app/"]],
+      ["2020-06-10", "Microsoft switched the Xbox PC beta from Electron to React Native and reported a drop in memory use.",
+        ["Xbox Wire", "https://news.xbox.com/en-us/2020/06/10/coming-soon-xbox-game-pass-console-and-pc-june-2020/"]]
+    ]
+  },
+  {
+    id: "signal", name: "Signal", platforms: desktop, status: "still",
+    stack: "Electron", note: "You used to need Chrome installed.",
+    history: [
+      ["2017-10-31", "Signal retired its Chrome app in favor of a standalone desktop download. The desktop project includes Electron in its own dependencies.",
+        ["Signal launch", "https://signal.org/blog/standalone-signal-desktop/"],
+        ["Dependencies", "https://github.com/signalapp/Signal-Desktop/blob/main/package.json"]]
+    ]
+  },
+  {
+    id: "adguard", replacement: "other", name: "AdGuard Mini", platforms: "macOS", status: "left",
+    stack: "Sciter", note: "Formerly AdGuard for Safari.",
+    history: [
+      ["2025-11-27", "The Safari blocker became AdGuard Mini for Mac. Version 2 swapped Electron for Sciter, a separate engine that renders HTML and CSS.",
+        ["AdGuard", "https://adguard.com/en/blog/adguard-mini-for-mac-beta-is-out.html"],
+        ["Release history", "https://adguard.com/en/versions/mini-mac/release.html"], ["Sciter", "https://sciter.com/"]]
+    ]
+  },
+  {
+    id: "rstudioide", name: "RStudio", platforms: desktop, status: "still",
+    stack: "Electron", note: "Posit switched for screen reader support.",
+    history: [
+      ["2023-03-07", "Posit wrote about its six-month port of RStudio Desktop to Electron for version 2022.12.0. One reason for the move was better support for screen readers.",
+        ["Posit", "https://posit.co/blog/rstudio-2022-12-0-update-whats-new"]]
+    ]
+  },
+  {
+    id: "desktopdocs", replacement: "webview", name: "Desktop Docs", platforms: "macOS", status: "left",
+    stack: "Rust + Tauri", note: "2025 rewrite. Current build unverified.",
+    history: [
+      ["2025-05-28", "The developers rewrote their media search app in Rust and Tauri. They reported that the app took up 172 MB on disk, down from nearly 1 GB. The installer itself went from 232 MB to 69.5 MB.",
+        ["Developer report on HN", "https://news.ycombinator.com/item?id=44118023"]]
+    ]
+  },
+  {
+    id: "claude", name: "Claude Desktop", platforms: both, status: "still",
+    stack: "Electron", note: "Desktop client only. The CLI is separate.",
+    history: [
+      ["", "The Electron maintainers list Anthropic’s Claude among the apps built on their framework. That’s the app you download for Mac or Windows.",
+        electron, ["Desktop downloads", "https://claude.com/download"]]
+    ]
+  },
+  {
+    id: "scrcpy", replacement: "webview", name: "scrcpy+", platforms: desktop, status: "left",
+    stack: "Tauri", note: "The Windows installer fell to 2.2 MB.",
+    history: [
+      ["2026-10-13", "The graphical front end for scrcpy moved to Tauri in version 3. Its Windows x64 installer was 2.2 MB, down from 85.6 MB in 2.2.2. This entry covers the front end only.",
+        ["Before", "https://github.com/Frontesque/scrcpy-plus/releases/tag/2.2.2"], ["After", "https://github.com/Frontesque/scrcpy-plus/releases/tag/3.0.0"]]
+    ]
+  },
+  {
+    id: "bitwarden", name: "Bitwarden", platforms: desktop, status: "still",
+    stack: "Electron", note: "The vault shares code with the web app.",
+    history: [
+      ["", "Bitwarden groups its desktop app with the web vault and browser extension in its architecture guide. The desktop client wraps that shared code in Electron.",
+        ["Bitwarden architecture", "https://contributing.bitwarden.com/architecture/clients/"],
+        ["Desktop source", "https://github.com/bitwarden/clients/tree/main/apps/desktop"]]
+    ]
+  },
+  {
+    id: "brave", replacement: "other", name: "Brave", platforms: desktop, status: "left",
+    stack: "Chromium", note: "Fair enough. It’s a browser.",
+    history: [
+      ["2018-12-07", "Brave retired Muon, its fork of Electron, and moved users to the Chromium front end in version 0.57. It kept the part that displays websites.",
+        ["Why Muon", "https://brave.com/blog/development-plans-for-upcoming-release/"], ["Upgrade", "https://brave.com/blog/brave-upgrades/"]]
+    ]
+  },
+  {
+    id: "jan", replacement: "webview", name: "Jan", platforms: desktop, status: "left",
+    stack: "Tauri", note: "The desktop client uses the OS webview.",
+    history: [
+      ["2025-06-19", "Jan’s team added a Tauri build alongside Electron during the 0.6 cycle. The current desktop project uses Tauri to open the interface in a system webview.",
+        ["Migration plan", "https://github.com/janhq/jan/issues/4485"],
+        ["Version 0.6", "https://github.com/janhq/jan/releases/tag/v0.6.0"], ["Current build", "https://github.com/janhq/jan/blob/main/package.json"]]
+    ]
+  }
+];
