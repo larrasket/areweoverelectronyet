@@ -61,7 +61,13 @@ test("The count excludes previews and counts each app once", () => {
   assert(home.includes(`${native} went native.`));
   const segments = [...home.matchAll(/class="block (\w+)" href="#([^"]+)"/g)];
   assert.equal(segments.length, apps.length);
-  assert.deepEqual(new Set(segments.map(m => m[2])), new Set(apps.map(a => a.id)));
+  const bar = new Map(segments.map(([, group, id]) => [id, group]));
+  for (const app of apps) {
+    const group = app.replacement === "native" ? "native" : app.status;
+    assert.equal(bar.get(app.id), group, app.id);
+    const attrs = `id="${app.id}" data-status="${group}" data-replacement="${app.replacement ?? ""}"`;
+    assert(home.includes(attrs), app.id);
+  }
   for (const key of Object.keys(statuses)) {
     const total = apps.filter(app => (app.replacement === "native" ? "native" : app.status) === key).length;
     assert.equal(segments.filter(m => m[1] === key).length, total);

@@ -589,5 +589,646 @@ export default [
         ["Version 2.0.3","https://github.com/farion1231/cc-switch/releases/tag/v2.0.3"],
         ["Version 3.0.1","https://github.com/farion1231/cc-switch/releases/tag/v3.0.1"]]
     ]
+  },
+  {
+    id: "brewwery",
+    replacement: "native",
+    name: "Brewwery",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + AppKit",
+    note: "Same Homebrew commands, a 6.2 MB download.",
+    history: [
+      ["2026-09-15", "Brewwery 1.0 dropped Electron, React and Rust. The Swift app runs the same Homebrew commands and checks their arguments the same way as 0.9.7.",
+        ["Rewrite","https://github.com/brewwery/brewwery/commit/34dad571afcc340f621bca380fd487045e480cb0"],
+        ["Version 0.9.7","https://github.com/brewwery/brewwery/releases/tag/v0.9.7"],
+        ["Version 1.0.0","https://github.com/brewwery/brewwery/releases/tag/v1.0.0"]]
+    ]
+  },
+  {
+    id: "ccseva",
+    replacement: "native",
+    name: "CCSeva",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + AppKit",
+    note: "The Apple silicon download fell from 116 MB to 2 MB.",
+    history: [
+      ["2026-08-03", "CCSeva 2 replaced its Electron app with a SwiftUI popover that shows Claude Code usage in the menu bar. The Apple silicon download fell from 116 MB to 2 MB.",
+        ["Rewrite","https://github.com/Iamshankhadeep/ccseva/commit/3d9adbfba5b07a7aad02218b56d155911bd91f70"],
+        ["Version 1.3.0","https://github.com/Iamshankhadeep/ccseva/releases/tag/v1.3.0"],
+        ["Version 2.0.0","https://github.com/Iamshankhadeep/ccseva/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "chipmunk",
+    replacement: "native",
+    name: "Chipmunk",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "Rust + egui",
+    aliases: ["log viewer"],
+    note: "The log viewer already had a Rust backend.",
+    history: [
+      ["2026-06-11", "Chipmunk 4 replaced the Electron interface with egui. The developers measured about 500 MB of memory use before the switch and under 100 MB after it.",
+        ["Version 4.0.0","https://github.com/esrlabs/chipmunk/releases/tag/4.0.0"],
+        ["Developer’s account","https://github.com/emilk/egui/discussions/8206"]]
+    ]
+  },
+  {
+    id: "cleanmac",
+    replacement: "native",
+    name: "CleanMac",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + Go",
+    note: "A disk cleaner for Apple silicon.",
+    history: [
+      ["2026-09-28", "CleanMac dropped Electron and Node. The SwiftUI version shipped with a disk image of 4.9 MB, down from 108.1 MB three days earlier.",
+        ["Rewrite","https://github.com/Hasninemamud/CleanMac/commit/c360f441fb6d7b3f857ca9a3df5f098e14e8d49b"],
+        ["Version 1.3.0","https://github.com/Hasninemamud/CleanMac/releases/tag/v1.3.0"],
+        ["Version 2.1.1","https://github.com/Hasninemamud/CleanMac/releases/tag/v2.1.1"]]
+    ]
+  },
+  {
+    id: "ec25manager",
+    replacement: "native",
+    name: "EC25 Manager",
+    platforms: "macOS",
+    status: "left",
+    stack: "Swift",
+    note: "A single menu bar app replaced two processes.",
+    history: [
+      ["2026-07-10", "The Mac modem utility dropped Electron and its Node helper in 0.4.1. It now listens for hardware changes through IOKit instead of polling.",
+        ["Rewrite","https://github.com/Nickspace114514/ec25-manager/commit/2cd697a9f382394b4668420b251da9ba1dcd5443"],
+        ["Version 0.3.2","https://github.com/Nickspace114514/ec25-manager/releases/tag/v0.3.2"],
+        ["Version 0.4.1","https://github.com/Nickspace114514/ec25-manager/releases/tag/v0.4.1"]]
+    ]
+  },
+  {
+    id: "gglife",
+    replacement: "native",
+    name: "GG Life",
+    platforms: "Windows",
+    status: "left",
+    stack: "Unity + C#",
+    note: "Five days on Electron. Then everyone had to start a new game.",
+    history: [
+      ["2026-09-02", "GG Life launched on Steam in Early Access on August 28. Five days later the developer shipped a Unity rewrite. Players couldn’t load their saves from the Electron build.",
+        ["Developer’s plan","https://store.steampowered.com/news/app/4888680/view/698774255287926883"],
+        ["Early Access launch","https://store.steampowered.com/news/app/4888680/view/698774255287927182"],
+        ["Unity release","https://store.steampowered.com/news/app/4888680/view/698774889153167416"]]
+    ]
+  },
+  {
+    id: "hstimager",
+    replacement: "native",
+    name: "Hst Imager",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "Avalonia",
+    aliases: ["HstImager"],
+    note: "The disk imager traded React for Avalonia.",
+    history: [
+      ["2026-10-25", "Version 2.0.719 replaced Electron.NET and React with Avalonia. The new interface lets you resize, clone and format partitions.",
+        ["Version 1.7.649","https://github.com/henrikstengaard/hst-imager/releases/tag/1.7.649"],
+        ["Version 2.0.719","https://github.com/henrikstengaard/hst-imager/releases/tag/2.0.719"]]
+    ]
+  },
+  {
+    id: "hyprism",
+    replacement: "native",
+    name: "HyPrism",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "Avalonia",
+    aliases: ["Hytale"],
+    note: "The Hytale launcher dropped its entire web interface.",
+    history: [
+      ["2026-10-11", "Version 4 replaced Electron.NET with Avalonia. The team made the launcher fit a smaller window and added a first-run wizard.",
+        ["Version 3.0.3","https://github.com/hyprismteam/Hyprism/releases/tag/v3.0.3"],
+        ["Version 4.0.0","https://github.com/hyprismteam/Hyprism/releases/tag/v4.0.0"],
+        ["Architecture","https://hyprism.org/Hyprism/docs/architecture/overview/"]]
+    ]
+  },
+  {
+    id: "jittlelamp",
+    replacement: "native",
+    name: "Jittle Lamp",
+    platforms: "macOS",
+    status: "left",
+    stack: "Rust + GPUI",
+    note: "A session recorder that works with a browser extension.",
+    history: [
+      ["2026-12-09", "The new GPUI client reads the same session database as the Electron app. Between releases 1.8.5 and 1.8.8, the Apple silicon disk image went from 148.5 MB to 13.4 MB.",
+        ["Rewrite","https://github.com/namdien177/jittle-lamp/commit/06529a289f254b6ade0eb80e473def4577f8f14e"],
+        ["Version 1.8.5","https://github.com/namdien177/jittle-lamp/releases/tag/v1.8.5"],
+        ["Version 1.8.8","https://github.com/namdien177/jittle-lamp/releases/tag/v1.8.8"]]
+    ]
+  },
+  {
+    id: "krakenmp3",
+    replacement: "native",
+    name: "Kraken MP3",
+    platforms: "Windows",
+    status: "left",
+    stack: "WPF + SkiaSharp",
+    aliases: ["Winamp"],
+    note: "A Winamp-style music player.",
+    history: [
+      ["2026-12-04", "The developer rewrote Kraken MP3 so the visualizer could keep running when another window covered it. Version 3.3 shipped the WPF player, equalizer and playlist in one process.",
+        ["Rewrite","https://github.com/krakenunbound/kraken-mp3-winamp/commit/8b1c52b3cc5ae13384b82753ca389ab6df8e6a3e"],
+        ["Version 2.0.3","https://github.com/krakenunbound/kraken-mp3-winamp/releases/tag/v2.0.3"],
+        ["Version 3.3.0","https://github.com/krakenunbound/kraken-mp3-winamp/releases/tag/v3.3.0"]]
+    ]
+  },
+  {
+    id: "legioninterlink",
+    replacement: "native",
+    name: "Legion Interlink",
+    platforms: "macOS",
+    status: "left",
+    stack: "Swift",
+    note: "A Swift menu bar app took over.",
+    history: [
+      ["2026-05-16", "Version 2 replaced Electron with a Swift menu bar app. The old Apple silicon disk image was 164.5 MB. The new one supports both Intel and Apple silicon and weighs 3.8 MB.",
+        ["Version 1.1.25","https://github.com/LegionIO/legion-interlink/releases/tag/v1.1.25"],
+        ["Version 2.0.0","https://github.com/LegionIO/legion-interlink/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "lolka",
+    replacement: "native",
+    name: "Lolka",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "C++ + Qt 6",
+    aliases: ["Лолка"],
+    note: "Lolka X is the desktop download.",
+    history: [
+      ["2026-11-18", "Lolka now directs Mac, Windows and Linux users to Lolka X. The voice chat app shipped its C++ rewrite as an open beta. Version 2 replaced Electron with Qt 6.",
+        ["Download guide","https://lolka.app/help/getting-started/download-apps"],
+        ["Linux package change","https://github.com/smykoff/lolka.nix/commit/6acaa0c3f7261b5e559b3f10352a326a18556afc"],
+        ["Beta launch","https://kod.ru/lolka-x-klient-cpp"]]
+    ]
+  },
+  {
+    id: "mcpservermanager",
+    replacement: "native",
+    name: "MCP Server Manager",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI",
+    note: "The Mac disk image shrank from 86 MB to 1.7 MB.",
+    history: [
+      ["2025-10-24", "Version 3 replaced Electron with SwiftUI. The Mac disk image shrank from 86 MB to 1.7 MB.",
+        ["Rewrite","https://github.com/nikships/mcp-panel/commit/cc7a949461acb0aeeccfbf2c5e5aa43d6322442a"],
+        ["Version 2.1","https://github.com/nikships/mcp-panel/releases/tag/v2.1"],
+        ["Version 3","https://github.com/nikships/mcp-panel/releases/tag/v3"]]
+    ]
+  },
+  {
+    id: "mdow",
+    name: "Mdow",
+    platforms: "macOS, Windows, Linux",
+    status: "moving",
+    stack: "Electron → Rune",
+    note: "Mac and Linux switched. The last Windows build used Electron.",
+    history: [
+      ["2026-11-13", "Mdow 1.18 shipped its GPU renderer on Mac and Linux. It retired the Swift app and the Linux GTK preview. Windows last got a download in 1.16.3, still on Electron.",
+        ["Electron 45","https://github.com/ZainW/mdow/releases/tag/v1.16.2"],
+        ["Windows 1.16.3","https://github.com/ZainW/mdow/releases/tag/v1.16.3"],
+        ["Rune","https://github.com/ZainW/mdow/releases/tag/v1.17.0"],
+        ["Version 1.18.0","https://github.com/ZainW/mdow/releases/tag/v1.18.0"]],
+      ["2026-10-20", "The Markdown reader replaced Electron on Mac with Swift, AppKit and TextKit. Windows and Linux still shipped Electron at the time.",
+        ["Version 1.16.1","https://github.com/ZainW/mdow/releases/tag/v1.16.1"]]
+    ]
+  },
+  {
+    id: "memable",
+    replacement: "native",
+    name: "memable",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI",
+    note: "One 2.8 MB ZIP for Intel and Apple silicon.",
+    history: [
+      ["2026-11-07", "The SwiftUI rewrite of memable replaced both the Electron app and the web app. Version 2 kept the canvas, Kanban boards and Markdown notes.",
+        ["Rewrite","https://github.com/TetsuakiBaba/memable/commit/9fc917e202a96ffb9822b6f6541fcb45ebced121"],
+        ["Version 1.7.2","https://github.com/TetsuakiBaba/memable/releases/tag/v1.7.2"],
+        ["Version 2.0.0","https://github.com/TetsuakiBaba/memable/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "mouthpiece",
+    replacement: "native",
+    name: "Mouthpiece",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + AppKit",
+    note: "Dictation on Mac. Windows and Linux support ended.",
+    history: [
+      ["2026-07-20", "Mouthpiece 2 replaced Electron with Swift. The developers told Windows and Linux users to stay on 1.4.8. On Apple silicon the disk image went from 194.3 MB to 59.1 MB.",
+        ["Rewrite","https://github.com/NotWizard/Mouthpiece/commit/2c1a706d0276ed56e8896dc07e65eb78c8afd682"],
+        ["Version 1.4.8","https://github.com/NotWizard/Mouthpiece/releases/tag/v1.4.8"],
+        ["Version 2.0.0","https://github.com/NotWizard/Mouthpiece/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "munkterm",
+    replacement: "native",
+    name: "MunkTerm",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + SwiftTerm",
+    note: "SwiftTerm took over from xterm.js.",
+    history: [
+      ["2026-09-04", "MunkTerm 0.1 shipped with Electron and xterm.js. Version 0.2 switched to SwiftUI and SwiftTerm, with tabs and split panes in a 2.8 MB universal disk image.",
+        ["Rewrite","https://github.com/Udyatbhanu/munkterm/commit/6dbbc1431b0fe7918f0bef0421b11c2e31cd41be"],
+        ["Version 0.1.0","https://github.com/Udyatbhanu/munkterm/releases/tag/v0.1.0"],
+        ["Version 0.2.0","https://github.com/Udyatbhanu/munkterm/releases/tag/v0.2.0"]]
+    ]
+  },
+  {
+    id: "mydownloader",
+    replacement: "native",
+    name: "MyDownloader",
+    platforms: "Windows",
+    status: "left",
+    stack: "Rust + egui",
+    note: "The browser extension stopped talking to a local HTTP server.",
+    history: [
+      ["2026-11-15", "MyDownloader 2 switched from Electron to egui. The browser extension now launches the download manager through native messaging. Users had to reinstall the app but kept their download queue.",
+        ["Rewrite","https://github.com/ductruongvu23/mydownloader/commit/8b65e888267e4f8a6b430d1ded929ea540bfb6d3"],
+        ["Version 1.0.6","https://github.com/ductruongvu23/mydownloader/releases/tag/v1.0.6"],
+        ["Version 2.0.0","https://github.com/ductruongvu23/mydownloader/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "nexus",
+    replacement: "native",
+    name: "Nexus",
+    platforms: "macOS",
+    status: "left",
+    stack: "AppKit + SwiftUI",
+    note: "A menu bar timer and command palette.",
+    history: [
+      ["2026-05-31", "Nexus kept its bundle ID when it switched from Electron to Swift, so the Mac could remember its permissions. The universal disk image came in at 3.9 MB.",
+        ["Rewrite","https://github.com/Lightblues/nexus/commit/b2ee10379a0b30cb27cd6b9996de7b6aaa6147d8"],
+        ["Version 0.7.0","https://github.com/Lightblues/nexus/releases/tag/nexus-v0.7.0"],
+        ["Version 1.0.0","https://github.com/Lightblues/nexus/releases/tag/nexus-v1.0.0"],
+        ["Project history","https://github.com/Lightblues/nexus/blob/main/README.md"]]
+    ]
+  },
+  {
+    id: "nexuslauncher",
+    replacement: "native",
+    name: "Nexus Launcher",
+    platforms: "Linux",
+    status: "left",
+    stack: "Rust + Slint",
+    aliases: ["Xbox","Microsoft Store"],
+    note: "The old launcher couldn’t update itself to the new one.",
+    history: [
+      ["2026-12-13", "Nexus Launcher 0.6 replaced Electron with Rust and Slint. The old updater couldn’t make the switch. Linux players had to install the new AppImage and import their saved data.",
+        ["Electron 0.5.1","https://github.com/domsvoboda/nexus-launcher/releases/tag/v0.5.1"],
+        ["Version 0.6.0","https://github.com/domsvoboda/nexus-launcher/releases/tag/native-v0.6.0"],
+        ["Changelog","https://xodusnexus.com/changelog/"]]
+    ]
+  },
+  {
+    id: "nikkepresence",
+    replacement: "native",
+    name: "Nikke Rich Presence",
+    platforms: "Windows",
+    status: "left",
+    stack: "WinUI 3",
+    aliases: ["Nikke"],
+    note: "Discord still shows when you’re playing Nikke.",
+    history: [
+      ["2026-04-11", "Version 2 replaced Electron with C# and WinUI 3. The app sits in the Windows tray and updates your Discord status when you play Nikke.",
+        ["Developer’s account","https://kisenaa.com/"],
+        ["Electron dependencies","https://github.com/kisenaa/nikke-rich-presence/blob/v1.1.0/package.json"],
+        ["Version 1.1.0","https://github.com/kisenaa/nikke-rich-presence/releases/tag/v1.1.0"],
+        ["Version 2.0.0","https://github.com/kisenaa/nikke-rich-presence/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "notetaker",
+    replacement: "native",
+    name: "Note Taker",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + AppKit",
+    note: "Offline transcription through Apple’s Speech framework.",
+    history: [
+      ["2026-01-08", "Note Taker 3 replaced Electron with SwiftUI and AppKit. The new editor opens existing Markdown notes and highlights tags in NSTextView.",
+        ["Rewrite","https://github.com/jonducrou/note-taker/commit/d0b07d4133bdd5521b5083a5aafbbd8eb5f28b97"],
+        ["Version 2.2.10","https://github.com/jonducrou/note-taker/releases/tag/v2.2.10"],
+        ["Version 3.0.0","https://github.com/jonducrou/note-taker/releases/tag/v3.0.0"]]
+    ]
+  },
+  {
+    id: "onscreenkeyboard",
+    replacement: "native",
+    name: "OnScreen Keyboard",
+    platforms: "macOS",
+    status: "left",
+    stack: "AppKit + SwiftUI",
+    note: "A floating piano keyboard that leaves focus in your app.",
+    history: [
+      ["2026-06-01", "Version 2 dropped Electron. An AppKit panel keeps the SwiftUI piano on top without taking focus, and CoreMIDI sends the notes.",
+        ["Rewrite","https://github.com/oe1n/onscreen-keyboard/commit/10ee5b5beaf0586fa15400848dccd1bd251da375"],
+        ["Version 1.0.2","https://github.com/oe1n/onscreen-keyboard/releases/tag/v1.0.2"],
+        ["Version 2.0.0","https://github.com/oe1n/onscreen-keyboard/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "opennow",
+    replacement: "native",
+    name: "OpenNOW",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "Qt Quick + Rust",
+    aliases: ["GeForce NOW","NVIDIA"],
+    note: "An unofficial GeForce NOW client with a gamepad layout.",
+    history: [
+      ["2026-09-11", "OpenNOW 1.0 dropped Electron. Qt Quick draws the game library and Rust handles streaming. You can switch between a desktop layout and one you can navigate with a controller.",
+        ["Version 1.0.0","https://github.com/OpenCloudGaming/OpenNOW/releases/tag/v1.0.0"],
+        ["Client guide","https://opennow.zortos.me/docs/guides/getting-started/"]]
+    ]
+  },
+  {
+    id: "poratake",
+    replacement: "native",
+    name: "Poratake",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "Rust + GPUI",
+    note: "A screen recorder shed 202 MB on Mac.",
+    history: [
+      ["2026-11-22", "Poratake used Electron overlays to select an area of the screen. Version 1.0 shipped a GPUI interface across all three desktops. The universal Mac download fell from 243.6 MB to 42 MB.",
+        ["Version 0.9.5","https://github.com/Porabuild/Poratake/releases/tag/v0.9.5"],
+        ["Version 1.0.0","https://github.com/Porabuild/Poratake/releases/tag/v1.0.0"]]
+    ]
+  },
+  {
+    id: "portside",
+    replacement: "native",
+    name: "Portside",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI",
+    note: "A Docker dashboard rebuilt in SwiftUI.",
+    history: [
+      ["2026-07-30", "Portside 3 replaced the Electron dashboard with SwiftUI. The charts and bulk actions stayed. The Mac disk image went from 96.2 MB to 6.9 MB.",
+        ["Rewrite","https://github.com/Mac2100/Portside/commit/c0a196730c521384d466e370da596d1cabecce57"],
+        ["Version 2.1.0","https://github.com/Mac2100/Portside/releases/tag/v2.1.0"],
+        ["Version 3.0.0","https://github.com/Mac2100/Portside/releases/tag/v3.0.0"]]
+    ]
+  },
+  {
+    id: "proofly",
+    replacement: "native",
+    name: "Proofly",
+    platforms: "Windows",
+    status: "left",
+    stack: "WPF",
+    note: "Screen recordings and screenshots for bug reports.",
+    history: [
+      ["2026-10-02", "Proofly 3 replaced Electron with WPF. Testers can now reopen a recording session after a crash and export their screenshots to Word.",
+        ["Rewrite","https://github.com/JakMach00/Proofly/commit/79e0546e4a42600f2f83589ae5dd10b3e58e273a"],
+        ["Version 2.1.0","https://github.com/JakMach00/Proofly/releases/tag/v2.1.0"],
+        ["Version 3.0.0","https://github.com/JakMach00/Proofly/releases/tag/v3.0.0"]]
+    ]
+  },
+  {
+    id: "rainy",
+    replacement: "native webview",
+    name: "Rainy",
+    platforms: "Windows",
+    status: "left",
+    stack: "GPUI + WebView2",
+    note: "Native windows with embedded webviews.",
+    history: [
+      ["2026-10-23", "Rainy 4 dropped Electron. GPUI draws the windows, terminal and chat. The rich text editor, Office previews and built-in browser use WebView2.",
+        ["Rewrite","https://github.com/RainyMarks/Rainy/commit/90a4b34fd5caf42647dafe86d434163e0cd99b16"],
+        ["Version 1.0.4","https://github.com/RainyMarks/Rainy/releases/tag/v1.0.4"],
+        ["Version 4.0.0","https://github.com/RainyMarks/Rainy/releases/tag/v4.0.0"]]
+    ]
+  },
+  {
+    id: "razerautopollingrate",
+    replacement: "native",
+    name: "RazerAutoPollingRate",
+    platforms: "Windows",
+    status: "left",
+    stack: "Rust + egui",
+    aliases: ["Razer Auto Polling Rate","Pulsar"],
+    note: "A Windows tray app for gaming mice.",
+    history: [
+      ["2026-12-17", "The mouse utility dropped Electron, Node and its PowerShell helpers in one update. The Windows installer went from 165.1 MB to 4.3 MB overnight.",
+        ["Version 20261216.1723","https://github.com/marcmy/RazerAutoPollingRate/releases/tag/20261216.1723"],
+        ["Version 20261217.0545","https://github.com/marcmy/RazerAutoPollingRate/releases/tag/20261217.0545"]]
+    ]
+  },
+  {
+    id: "rigel",
+    replacement: "native",
+    name: "Rigel",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "Rust + GPUI",
+    note: "The Mac download lost 121 MB in a day.",
+    history: [
+      ["2026-12-17", "Rigel retired its Electron app with the first stable GPUI release. The Apple silicon disk image went from 142.3 MB to 21.4 MB. Both builds came out the same day.",
+        ["Electron 0.17.0","https://github.com/tyrelchambers/rigel/releases/tag/v0.17.0"],
+        ["Native 1.0.0","https://github.com/tyrelchambers/rigel/releases/tag/native-v1.0.0"]]
+    ]
+  },
+  {
+    id: "rocket",
+    replacement: "native",
+    name: "Rocket",
+    platforms: "Windows",
+    status: "left",
+    stack: "WPF",
+    note: "A Windows disk cleanup utility.",
+    history: [
+      ["2026-10-07", "Rocket 2.2 replaced the Electron cleaner with a WPF app on .NET 9. The installer went from 74.7 MB to 2.4 MB.",
+        ["Rewrite","https://github.com/sasanrk/rocket/commit/6fdbcd651d82223b2ebb9a5486a0059c0edfed05"],
+        ["Version 1.2.0","https://github.com/sasanrk/rocket/releases/tag/v1.2.0"],
+        ["Version 2.2.0","https://github.com/sasanrk/rocket/releases/tag/v2.2.0"]]
+    ]
+  },
+  {
+    id: "screencap",
+    replacement: "native",
+    name: "Screencap",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI",
+    note: "The last Electron release points users to Screencap 2.",
+    history: [
+      ["2026-10-16", "Screencap 1.36 was the last Electron build. Version 2 uses SwiftUI and reads the text in screenshots on the Mac. The disk image went from 136.7 MB to 5.7 MB on Apple silicon.",
+        ["Rewrite","https://github.com/yahorbarkouski/screencap/commit/74ccc4af26f7e40fb9abca381f1a1fb5c55020ee"],
+        ["Version 1.36.0","https://github.com/yahorbarkouski/screencap/releases/tag/v1.36.0"],
+        ["Version 2.0.0","https://github.com/yahorbarkouski/screencap/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "secretsauce",
+    replacement: "native",
+    name: "SecretSauce",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI",
+    aliases: ["EnvManager"],
+    note: "One download for Intel and Apple silicon.",
+    history: [
+      ["2026-06-11", "The Mac utility used to ship two Electron builds, each about 100 MB. A day later its developer released the SwiftUI rewrite as a single 1.5 MB ZIP.",
+        ["Rewrite","https://github.com/NicoBraun93/SecretSauce/commit/2e6bb28d66da672aa2826554a7472b152deaecf2"],
+        ["Version 1.0.2","https://github.com/NicoBraun93/SecretSauce/releases/tag/v1.0.2"],
+        ["Version 1.0.3","https://github.com/NicoBraun93/SecretSauce/releases/tag/v1.0.3"]]
+    ]
+  },
+  {
+    id: "slate",
+    replacement: "native",
+    name: "Slate",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + AppKit",
+    note: "A daily journal with a 1.9 MB download.",
+    history: [
+      ["2026-03-14", "The journal switched from Electron to AppKit’s NSTextView. You still get one entry a day, with slash commands for headings and checklists. The new disk image was 1.9 MB.",
+        ["Rewrite","https://github.com/vipinmeena1468/slate/commit/3c8243c18a7f5f6f9b0449fe80498c8d235bd6e8"],
+        ["Version 0.1.0","https://github.com/vipinmeena1468/slate/releases/tag/v0.1.0"],
+        ["Version 1.0.0","https://github.com/vipinmeena1468/slate/releases/tag/v1.0.0"]]
+    ]
+  },
+  {
+    id: "snag",
+    replacement: "native",
+    name: "snag",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI",
+    aliases: ["yt-dlp"],
+    note: "SwiftUI replaced Electron. Node still handles downloads.",
+    history: [
+      ["2026-11-24", "Version 2 replaced Electron with SwiftUI and uses AVKit for video. Node still runs the download engine. The developer dropped the Windows build.",
+        ["Rewrite","https://github.com/arryk1337/snag/commit/6081e9dd80c49a9d17d685d76a65ab9a837bf51b"],
+        ["Version 1.0.5","https://github.com/arryk1337/snag/releases/tag/v1.0.5"],
+        ["Version 2.0.0","https://github.com/arryk1337/snag/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "subtitleextractor",
+    replacement: "native",
+    name: "Subtitle Extractor",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI",
+    note: "Apple’s Vision framework now reads the subtitles.",
+    history: [
+      ["2026-12-12", "Version 2 replaced Electron with SwiftUI. Apple’s Vision framework now reads the subtitles and AVFoundation handles video.",
+        ["Rewrite","https://github.com/alitemp616-cloud/subtitle-extractor/commit/6cbac4e46757d39d1abaa74fc6aa9d20e3cf93d1"],
+        ["Version 1.0.0","https://github.com/alitemp616-cloud/subtitle-extractor/releases/tag/v1.0.0"],
+        ["Version 2.0.0","https://github.com/alitemp616-cloud/subtitle-extractor/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "tempo",
+    replacement: "native",
+    name: "Tempo",
+    platforms: "macOS",
+    status: "left",
+    stack: "SwiftUI + AppKit",
+    note: "The time tracker fits in a download under 1 MB.",
+    history: [
+      ["2026-07-20", "Tempo 2 replaced Electron with a Swift app that fits in an 858 KB download. The timer stays visible in the menu bar when you close the window.",
+        ["Rewrite","https://github.com/bananacoffeecode/tempo-time-tracker/commit/068d178fdb997587ea29ac90b399ebd52380fa07"],
+        ["Version 1.1.0","https://github.com/bananacoffeecode/tempo-time-tracker/releases/tag/v1.1.0"],
+        ["Version 2.0.0","https://github.com/bananacoffeecode/tempo-time-tracker/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "videorc",
+    replacement: "native",
+    name: "Videorc",
+    platforms: "macOS, Windows, Linux",
+    status: "left",
+    stack: "Rust + GPUI",
+    note: "Live streaming and screen recording. Windows and Linux are in beta.",
+    history: [
+      ["2026-12-19", "The native Windows beta replaced the old alpha. Windows users have to install it by hand. Linux is also in beta.",
+        ["Windows release","https://github.com/TheOrcDev/videorc/releases/tag/v0.39.7"],
+        ["Mac and Linux","https://github.com/TheOrcDev/videorc/releases/tag/v0.39.5"]],
+      ["2026-12-16", "Version 0.39.1 replaced the Electron studio on Mac and Linux. Scenes and recordings carried over. Mac users with HTML banners stayed on the old build because GPUI couldn’t show them yet.",
+        ["Electron to GPUI","https://github.com/TheOrcDev/videorc/commit/dad36b963a2c34bfaf1860648df541bda6508a3e"],
+        ["Version 0.39.1","https://github.com/TheOrcDev/videorc/releases/tag/v0.39.1"]]
+    ]
+  },
+  {
+    id: "violetwire",
+    replacement: "native",
+    name: "VioletWire",
+    platforms: "Windows",
+    status: "left",
+    stack: "Rust + GPUI",
+    note: "The last Electron update uninstalled itself.",
+    history: [
+      ["2026-11-24", "VioletWire switched during its public alpha. Build 27 downloaded the native Windows app, moved favorites and chat settings across, then removed the Electron copy. Viewers had to sign in again.",
+        ["Migration update","https://github.com/lucaboox/VioletWire/releases/tag/v0.3.4-alpha.27"],
+        ["GPUI code","https://github.com/lucaboox/VioletWire/commit/e486ca0edf98bbde9ca086f68bf096a07b1fa9c1"],
+        ["Rust installer","https://github.com/lucaboox/VioletWire/releases/tag/rust-v0.3.4-alpha.29"]]
+    ]
+  },
+  {
+    id: "voxflow",
+    replacement: "native",
+    name: "VoxFlow",
+    platforms: "Windows",
+    status: "left",
+    stack: "WPF",
+    aliases: ["Gemini Live","Voice to Text Overlay"],
+    note: "Formerly Voice-to-Text Overlay.",
+    history: [
+      ["2026-10-20", "Voice-to-Text Overlay became VoxFlow in version 2. The developer rewrote the floating dictation window in C# and WPF and dropped Electron.",
+        ["Rewrite","https://github.com/MizZer3/free-voice-to-text/commit/22d733da3dec68eba49627ff9dd4548b24189c78"],
+        ["Version 1.1.0","https://github.com/MizZer3/free-voice-to-text/releases/tag/v1.1.0"],
+        ["Version 2.0.0","https://github.com/MizZer3/free-voice-to-text/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "wandenhancer",
+    replacement: "native",
+    name: "WandEnhancer",
+    platforms: "Windows",
+    status: "left",
+    stack: "WPF",
+    aliases: ["WeMod"],
+    note: "The WeMod helper switched to WPF.",
+    history: [
+      ["2025-03-24", "The first release wrapped a script in Electron. Version 1.0.0.0 switched to WPF. The developer says that cut the size of the Windows executable by over 98%.",
+        ["Changelog","https://github.com/k1tbyte/Wand-Enhancer/blob/master/CHANGELOG.md#1000---2025-03-24"]]
+    ]
+  },
+  {
+    id: "yessessions",
+    replacement: "native webview",
+    name: "Yes Sessions",
+    platforms: "macOS",
+    status: "left",
+    stack: "GPUI + WebKit",
+    aliases: ["yes-sessions"],
+    note: "The coding session browser keeps a webview for diagrams.",
+    history: [
+      ["2026-09-07", "Yes Sessions moved its Mac interface from Electron to GPUI. It still opens a WebKit view inside the app to draw Mermaid diagrams.",
+        ["Rewrite","https://github.com/KrabsWong/yes-sessions/commit/c2e946e652d685e67bbabb668d55130b14b08c63"],
+        ["Version 9.4.1","https://github.com/KrabsWong/yes-sessions/releases/tag/v9.4.1"],
+        ["Version 11.0.2","https://github.com/KrabsWong/yes-sessions/releases/tag/v11.0.2"]]
+    ]
   }
 ];

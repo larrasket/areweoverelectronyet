@@ -266,7 +266,7 @@ const packages = manifests.map(([name, repo, branch, version, platforms]) => ({
 }));
 
 // Lead with a mix of rewrites, ongoing ports and apps that kept Electron.
-const lead = ["opencode", "discord", "phiewer", "notion", "teams", "ray", "whatsapp", "slack", "opentype", "1password"];
+const lead = ["opencode", "discord", "phiewer", "notion", "chipmunk", "teams", "ray", "whatsapp", "opennow", "slack", "opentype", "1password"];
 const catalog = [...featured, ...migrations, ...desktopApps, ...packages];
 export const apps = [
   ...lead.map(id => catalog.find(app => app.id === id)),

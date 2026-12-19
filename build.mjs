@@ -3,7 +3,7 @@ import { apps, statuses, checked } from "./apps.mjs";
 
 const repo = "https://github.com/larrasket/areweoverelectronyet";
 const title = "Are we over Electron yet?";
-// Mixed-platform apps count once in other exits, never as fully native.
+// Mixed apps count once in other exits.
 function category(app) {
   return app.status === "left" && app.replacement === "native" ? "native" : app.status;
 }
@@ -133,11 +133,11 @@ function page(isTimeline) {
   <aside id="about" aria-labelledby="about-title" popover>
     <button type="button" popovertarget="about" popovertargetaction="hide" aria-label="Close">×</button>
     <h2 id="about-title">How it’s counted</h2>
-    <p>One block per app on this list. Only shipped replacements count.</p>
+    <p>One block per app. A replacement counts once it becomes the default download. An optional preview doesn’t count.</p>
     <dl>
-      <dt class="key native">Went native</dt><dd>Every tracked desktop version replaced Electron with platform controls or a custom renderer such as GPUI.</dd>
-      <dt class="key left">Other exits</dt><dd>Apps that switched to a webview or another engine. This includes mixed cases like WhatsApp, which went native on Mac and uses WebView2 on Windows.</dd>
-      <dt class="key moving">Migrating</dt><dd>A replacement is in testing. Electron still ships by default.</dd>
+      <dt class="key native">Went native</dt><dd>The desktop interface now uses platform controls or a custom renderer like GPUI. If a team dropped a platform, the entry says so.</dd>
+      <dt class="key left">Other exits</dt><dd>The app left Electron for a webview or another engine. Mixed means some screens or platforms still use a webview.</dd>
+      <dt class="key moving">Migrating</dt><dd>The replacement is in testing or only some platforms have switched.</dd>
       <dt class="key still">Still Electron</dt><dd>The desktop app uses Electron, even if parts of it run native code.</dd>
     </dl>
     <p>The percentage includes both kinds of exits. It only describes the apps listed here. A version range comes from the project’s build file and can differ from the installed version.</p>
