@@ -105,16 +105,6 @@ const featured = [
     ]
   },
   {
-    id: "troy", name: "Troy", platforms: both, status: "still", stack: "Electron",
-    scope: "Rust shell planned", note: "Rust browser shell planned for version 2.",
-    history: [
-      ["2026-12-03", "Troy’s developers plan to replace the Electron shell with Rust in version 2. The browser will still use Chromium to display pages. The team hasn’t said how it will draw every part of the interface.",
-        ["Roadmap", "https://github.com/velofy/troy/blob/0f2b9c46d53c21c83fc23ad1adb170b869d12a01/README.md"],
-        ["Announcement", "https://github.com/velofy/troy/commit/d08a9b01a13282959561899d4183ee322e1c2343"],
-        ["Version 1.1", "https://github.com/velofy/troy/releases/tag/v1.1"]]
-    ]
-  },
-  {
     id: "timodesk", name: "TimoDesk", platforms: desktop, status: "moving", stack: "SwiftUI / WPF / Electron",
     scope: "Native on Mac and Windows", note: "The Linux tracker still uses Electron.",
     history: [
@@ -458,14 +448,6 @@ const featured = [
       ["", "Bitwarden groups its desktop app with the web vault and browser extension in its architecture guide. The desktop client wraps that shared code in Electron.",
         ["Bitwarden architecture", "https://contributing.bitwarden.com/architecture/clients/"],
         ["Desktop source", "https://github.com/bitwarden/clients/tree/main/apps/desktop"]]
-    ]
-  },
-  {
-    id: "brave", replacement: "other", name: "Brave", platforms: desktop, status: "left",
-    stack: "Chromium", note: "Fair enough. It’s a browser.",
-    history: [
-      ["2018-12-07", "Brave retired Muon, its fork of Electron, and moved users to the Chromium front end in version 0.57. It kept the part that displays websites.",
-        ["Why Muon", "https://brave.com/blog/development-plans-for-upcoming-release/"], ["Upgrade", "https://brave.com/blog/brave-upgrades/"]]
     ]
   },
   {

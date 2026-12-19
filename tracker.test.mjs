@@ -12,6 +12,19 @@ const mentions = readFileSync("dist/mentions.html", "utf8");
 const plans = readFileSync("dist/plans.html", "utf8");
 const pages = [home, timeline, mentions, plans];
 
+test("Every page uses its production URL without www", () => {
+  for (const [page, path] of [[home, ""], [timeline, "timeline"], [mentions, "mentions"], [plans, "plans"]]) {
+    assert(page.includes(`<link rel="canonical" href="https://areweoverelectronyet.com/${path}">`));
+  }
+});
+
+test("Browsers are excluded from the tracker and mentions", () => {
+  const ids = new Set([...apps, ...debuts, ...retired, ...prelaunch].map(app => app.id));
+  for (const id of ["brave", "polypane", "troy", "vieb", "poi", "lbrydesktop", "atlas"]) {
+    assert(!ids.has(id), id);
+  }
+});
+
 test("Popularity covers the entire catalog, every filter and each progress group", () => {
   assert.equal(new Set(popularity).size, popularity.length);
   assert.deepEqual(apps.map(a => a.id), popularity);

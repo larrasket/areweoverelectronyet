@@ -59,12 +59,6 @@ export const retired = [
     links: [["React Native team", "https://reactnative.dev/blog/2021/08/19/h2-2021"],
       ["Developer talk", "https://chainreactconf.com/talks/from-electron-to-react-native"],
       ["Shutdown", "https://techcrunch.com/2025/12/15/facebook-messengers-desktop-app-is-no-more/"]]
-  },
-  {
-    id: "atlas", name: "ChatGPT Atlas", company: "OpenAI", platforms: "macOS", stack: "SwiftUI + AppKit",
-    text: "Atlas used SwiftUI and AppKit for the Mac browser interface. Chromium ran separately to display web pages. OpenAI retired Atlas in 2026.",
-    links: [["Browser architecture", "https://openai.com/index/building-chatgpt-atlas/"],
-      ["Retirement", "https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement"]]
   }
 ];
 

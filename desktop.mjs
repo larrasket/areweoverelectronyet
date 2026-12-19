@@ -842,19 +842,6 @@ export default [
     ]
   },
   {
-    id: "polypane",
-    name: "Polypane",
-    platforms: "macOS, Windows, Linux",
-    status: "still",
-    stack: "Electron",
-    note: "This one really is a browser.",
-    history: [
-      ["", "Polypane’s release notes track updates to both Electron and the Chromium engine it uses to preview layouts.",
-        ["Changelog","https://polypane.app/docs/changelog/"],
-        ["Electron apps","https://www.electronjs.org/"]]
-    ]
-  },
-  {
     id: "splice",
     name: "Splice",
     platforms: "macOS, Windows",

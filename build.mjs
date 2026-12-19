@@ -179,7 +179,7 @@ function mentions() {
     </section>
     <section id="retired">
       <h2>Retired apps</h2>
-      <p>These desktop apps are gone. We’ve kept their history here.</p>
+      <p>Retired apps stay out of the count.</p>
       ${retired.map(entry).join("\n")}
     </section>
   </div>`;
@@ -193,6 +193,7 @@ function page(view) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${view === "apps" ? "" : heading + " | "}${title}</title>
+  <link rel="canonical" href="https://areweoverelectronyet.com/${view === "apps" ? "" : view}">
   <meta name="description" content="A running list of desktop apps that use Electron, and what replaced it in the ones that left.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
@@ -235,7 +236,7 @@ function page(view) {
     </table>
     <p>React Native lets JavaScript drive native controls, as in Xbox for Windows. If an app uses React Native to wrap a website, we count it as a webview. A Rust backend doesn’t make Tauri’s web UI native either.</p>
     <h3>How to read the bar</h3>
-    <p>Each block is one app. The percentage includes both kinds of exits. We count a switch when the replacement ships by default on all supported desktops.</p>
+    <p>Each block is one app. We leave browsers off the list. The percentage includes both kinds of exits. We count a switch when the replacement ships by default on all supported desktops.</p>
     <dl>
       <dt class="key native">Went native</dt><dd>The main interface meets the test above. An optional browser for opening websites is fine.</dd>
       <dt class="key left">Other exits</dt><dd>Electron is gone, but the UI still uses web technology. We label an app Mixed if a built-in feature or one desktop version still uses a webview.</dd>
