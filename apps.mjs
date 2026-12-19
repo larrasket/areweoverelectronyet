@@ -190,15 +190,22 @@ const featured = [
     stack: "Electron", note: "The SwiftUI rewrite was on mobile.",
     scope: "Native recording, Electron UI",
     history: [
+      ["2026-11-04", "Notion CEO Ivan Zhao said a fully native mobile app was coming soon. He didn’t mention desktop.",
+        ["Zhao on X", "https://x.com/ivanhzhao/status/2118039895981887491"]],
       ["2026-10-28", "Notion rebuilt Home, then Search, in SwiftUI on iPhone and iPad. Its mobile lead said the app launched at least twice as fast. The Mac and Windows apps still use Electron.",
         ["Apple interview", "https://developer.apple.com/news/?id=tejokjnx"], electron],
       ["2026-03-25", "Notion engineer Jake Teton-Landis said the desktop team wrote native code to record microphone audio for Meeting Notes. It also uses native SQLite bindings. Electron still draws the interface.",
         ["Notion engineer on HN", "https://news.ycombinator.com/item?id=47516530"],
         ["How the cache works", "https://news.ycombinator.com/item?id=40989990"]],
+      ["2025-10-13", "Notion credited local caching and native optimizations for some of the desktop app’s speed.",
+        ["Notion on X", "https://x.com/NotionHQ/status/1977838011795513524"]],
       ["2024-05-01", "On Android, Home began loading from a saved copy of the account and workspace while the session started. Notion measured about a 30% improvement in the first render.",
         ["Notion Engineering", "https://www.notion.com/blog/notion-on-android-is-now-more-than-twice-as-fast-to-launch"]],
       ["2021-04-21", "On desktop, Notion replaced IndexedDB with SQLite. Notion reported 50% faster initial page loads for most users. It didn’t measure app launch time in that test.",
-        ["Notion Engineering", "https://www.notion.com/blog/faster-page-load-navigation"]]
+        ["Notion Engineering", "https://www.notion.com/blog/faster-page-load-navigation"]],
+      ["2019-03-07", "Asked to drop Electron, Notion replied, “We hope to have a native Mac app in the future.” The team offered to count the request as a vote.",
+        ["Notion on X", "https://x.com/NotionHQ/status/1103462922196414464"],
+        ["Original request", "https://x.com/gueriza/status/1103155706717458432"]]
     ]
   },
   {
@@ -218,9 +225,14 @@ const featured = [
       ["2024-08-09", "Anaïs Betts, who moved Slack for Mac off the system webview, said bugs in older versions of Safari had helped drive the switch to Electron.",
         ["Betts on HN", "https://news.ycombinator.com/item?id=41204802"],
         ["Original Mac port", "https://news.ycombinator.com/item?id=18763449"]],
+      ["2020-06-25", "Slack said it had no plans to leave Electron at the time. A month later it gave the same answer about a native app.",
+        ["Slack on Electron", "https://x.com/SlackHQ/status/1276288061756911616"],
+        ["Slack on native apps", "https://x.com/SlackHQ/status/1288962989043974144"]],
       ["2019-07-22", "Slack used to run a whole copy of its web client for each workspace. Its rewrite let workspaces share a process. Slack reported 33% faster launches and up to 50% less memory use.",
         ["Slack Engineering", "https://slack.engineering/rebuilding-slack-on-the-desktop/"],
-        ["Slack’s measurements", "https://slack.com/blog/productivity/introducing-a-more-efficient-slack-desktop-experience"], electron]
+        ["Slack’s measurements", "https://slack.com/blog/productivity/introducing-a-more-efficient-slack-desktop-experience"], electron],
+      ["2014-04-18", "Before the Mac app used Electron, Slack said it might build a fully native version someday. The team kept the webview because it let them ship faster.",
+        ["Slack on X", "https://x.com/SlackHQ/status/457280204973813760"]]
     ]
   },
   {
@@ -293,6 +305,18 @@ const featured = [
     id: "figma", name: "Figma", platforms: both, status: "still",
     stack: "Electron", note: "Figma helped build Electron’s BrowserView.",
     history: [
+      ["2025-06-18", "Rasmus Andersson recalled that a handful of testers got an early Mac app built with the Chromium Embedded Framework. Figma later replaced it with Electron.",
+        ["Andersson on X", "https://x.com/rsms/status/1935392175124324697"],
+        ["How he built the prototype", "https://rsms.me/work/figma/"]],
+      ["2021-10-19", "Rasmus Andersson said the team built Figma’s renderer as a native Mac app to debug it in Xcode. The main app runs the same C++ code as WebAssembly.",
+        ["Andersson on X", "https://x.com/rsms/status/1450492256683655170"],
+        ["Figma Engineering", "https://www.figma.com/blog/figma-rendering-powered-by-webgpu/"]],
+      ["2021-05-24", "Figma released a Mac build that ran directly on Apple silicon. The interface still ran in Electron.",
+        ["Mac release", "https://x.com/figma/status/1396861380506968070"],
+        ["Desktop docs", "https://developers.figma.com/docs/plugins/oauth-with-plugins/"]],
+      ["2021-02-02", "In a reply about M1 Macs, Figma said it was looking into a “native desktop option.” Eight days later the team described its plan to upgrade Electron for M1 support.",
+        ["Figma on M1 Macs", "https://x.com/figma/status/1356436992461066241"],
+        ["Figma on Electron", "https://x.com/figma/status/1359563381016002562"]],
       ["2017-06-29", "Figma worked with Electron’s maintainers on a way to embed web apps using the operating system’s window hierarchy. Its plugin docs still identify the desktop client as an Electron app.",
         ["Figma Engineering", "https://www.figma.com/blog/introducing-browserview-for-electron/"],
         ["Plugin docs", "https://developers.figma.com/docs/plugins/oauth-with-plugins/"]]

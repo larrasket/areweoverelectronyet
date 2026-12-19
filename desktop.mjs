@@ -801,8 +801,13 @@ export default [
     stack: "Electron",
     note: "React on the web and on the Mac.",
     history: [
-      ["2026-09-12", "Karri Saarinen’s post about building Linear natively from day one referred to the mobile app. The desktop app still uses Electron.",
-        ["Saarinen on X", "https://x.com/karrisaarinen/status/2098626352752836817"]],
+      ["2026-09-12", "Asked why Linear uses Electron on desktop, CEO Karri Saarinen said customers had no clear preference between the browser and the app. He wanted both to feel the same. His original post described Linear’s native mobile app.",
+        ["Desktop reply", "https://x.com/karrisaarinen/status/2098672181752508717"],
+        ["Mobile post", "https://x.com/karrisaarinen/status/2098626352752836817"]],
+      ["2025-03-17", "Saarinen said customers like sharing links and opening Linear in a browser. The team would still have to maintain the web app alongside a native client for each operating system.",
+        ["Saarinen on X", "https://x.com/karrisaarinen/status/1901717692257816650"]],
+      ["2022-12-08", "A user asked about a native Mac app. Linear said it had no news to share.",
+        ["Linear on X", "https://x.com/linear/status/1600827845122498560"]],
       ["2019-04-26", "Linear launched its Mac client by wrapping the React app in Electron. That gave it a Dock badge and desktop notifications.",
         ["Linear launch","https://linear.app/changelog/2019-04-25-linear-desktop-app"],
         ["macOS app tracker","https://avarayr.github.io/shamelectron/"]]
