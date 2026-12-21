@@ -61,7 +61,7 @@ function setupDirectory() {
   const related = directory.querySelector(".related");
   const matches = [...related.querySelectorAll("[data-match]")];
   const prelaunch = directory.querySelector(".prelaunch");
-  const previews = [...prelaunch.querySelectorAll("article")].map(article => ({
+  const previews = [...directory.querySelectorAll(".prelaunch article")].map(article => ({
     article,
     search: ["native plans", article.querySelector(".name").textContent, article.querySelector(".spec").textContent]
       .join(" ").toLowerCase()
@@ -96,7 +96,7 @@ function setupDirectory() {
       article.hidden = (selected !== "all" && selected !== "plans") || !search.includes(query);
       if (!article.hidden) unreleased++;
     }
-    prelaunch.hidden = !unreleased;
+    if (prelaunch) prelaunch.hidden = !unreleased;
     directory.querySelector(".head").hidden = !count && !!unreleased;
     const showDebuts = selected === "native" && !query;
     related.hidden = !showDebuts && !mentions;

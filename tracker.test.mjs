@@ -40,6 +40,9 @@ test("Popularity covers the entire catalog, every filter and each progress group
 
 test("Mentions and unreleased apps have sources, deep links and no progress blocks", () => {
   const ids = new Set(apps.map(a => a.id));
+  for (const page of [home, plans]) {
+    assert.equal(page.includes("<h2>Before launch</h2>"), prelaunch.length > 0);
+  }
   for (const app of [...debuts, ...retired, ...prelaunch]) {
     const {id, name, links} = app;
     const page = prelaunch.includes(app) ? plans : mentions;
@@ -155,11 +158,10 @@ test("Closed rows identify native plans separately from current status and parti
     if (app.plan) assert.match(update, /native/i, app.id);
     else assert.equal(update, app.scope, app.id);
   }
-  assert.match(summaries.get("signet").summary, /Native UI proposed/);
+  assert.match(summaries.get("claude").summary, /Native Mac experiment/);
   assert.match(summaries.get("wappler").summary, /Native rewrite underway/);
   assert.match(summaries.get("discord").summary, /Native app in early access/);
-  assert.match(summaries.get("blueprint").summary, /on hold/);
-  assert.match(summaries.get("jsoninja").summary, /Native app in public beta/);
+  assert.match(summaries.get("screenstudio").summary, /Native app in public beta/);
   assert.match(summaries.get("loom").summary, /Native on macOS 15\+/);
 });
 

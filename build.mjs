@@ -178,6 +178,7 @@ function entry(app) {
 }
 
 function beforeLaunch() {
+  if (!prelaunch.length) return "";
   return `<div class="mentions prelaunch">
       <section>
         <h2>Before launch</h2>
@@ -271,7 +272,7 @@ function page(view) {
     <p>The Native plans filter shows <a href="plans.html">developer updates ↗</a> across all statuses. A user request alone doesn’t qualify. Apps in <a href="mentions.html">Honorable mentions ↗</a> sit outside the count.</p>
     <details class="method">
       <summary>Popularity, dates and measurements</summary>
-      <p>Popularity is an estimate. We rank familiar products by name recognition. For smaller projects we use GitHub stars, then downloads of the latest release to break ties. We place apps without public repositories alongside similar products.</p>
+      <p>We rank familiar apps by name recognition. For lesser-known open source apps, we use a cutoff of 2,000 GitHub stars on the main project. We sort those apps by stars and break ties with downloads of the latest release. We place apps without public repositories alongside similar products.</p>
       <p>Dates refer to releases or reports. Download sizes use decimal MB. Performance figures come from the developers. Versions in build files can differ from installed versions.</p>
     </details>
     <h3>From my blog</h3>

@@ -37,80 +37,6 @@ const featured = [
     ]
   },
   {
-    id: "signet", name: "Signet", platforms: desktop, status: "still", stack: "Electron",
-    plan: {stage: "Proposed", date: "2026-11-17"}, note: "Rune proposal",
-    history: [
-      ["2026-11-17", "A Signet collaborator proposed replacing the Electron interface and the web dashboard with a shared Rust UI built in Rune. The team hasn’t committed to a release.",
-        ["Contributor proposal", "https://github.com/Signet-AI/signetai/issues/2248"],
-        ["Desktop dependencies", "https://github.com/Signet-AI/signetai/blob/v1.0.1/surfaces/desktop/package.json"]]
-    ]
-  },
-  {
-    id: "orc", name: "ORC", platforms: desktop, status: "still", stack: "Electron",
-    plan: {stage: "Prototype", date: "2026-12-18"}, note: "Rust and Rune",
-    history: [
-      ["2026-12-20", "ORC 0.1.88 still ships Electron 45.",
-        ["Desktop build", "https://github.com/niradler/orc/blob/v0.1.88/packages/desktop/package.json"],
-        ["Release", "https://github.com/niradler/orc/releases/tag/v0.1.88"]],
-      ["2026-12-18", "ORC’s maintainer picked Rune for a prototype and tested it on Windows. A wider port depends on how well it handles the tray, updates and other desktop features.",
-        ["Maintainer’s plan and tests", "https://github.com/niradler/orc/issues/886"],
-        ["Version 0.1.86", "https://github.com/niradler/orc/blob/v0.1.86/packages/desktop/package.json"]]
-    ]
-  },
-  {
-    id: "blueprint", name: "Blueprint", platforms: "macOS, Linux", status: "still", stack: "Electron",
-    plan: {stage: "On hold", date: "2026-12-12"}, note: "GPUI trial",
-    history: [
-      ["2026-12-12", "Blueprint’s maintainer built a GPUI copy of the terminal window to compare it with Electron. The maintainer put the decision on hold until after 1.0.",
-        ["Decision", "https://github.com/karsanda/blueprint/issues/101#issuecomment-7646328970"],
-        ["Prototype", "https://github.com/karsanda/blueprint/issues/101"],
-        ["Version 0.4.0", "https://github.com/karsanda/blueprint/blob/v0.4.0/package.json"]]
-    ]
-  },
-  {
-    id: "yara", name: "YARA", company: "FreeTAKTeam", platforms: desktop, status: "moving", stack: "Electron → Rune",
-    plan: {stage: "Public beta", date: "2026-12-21"},
-    history: [
-      ["2026-12-21", "YARA’s third Rune beta adds topic subscriptions on Mac, Windows and Linux. The team still maintains the Electron app on its main branch.",
-        ["YARA 2 beta 3", "https://github.com/FreeTAKTeam/YARA/releases/tag/v2.0.0-beta.3"],
-        ["Rune dependency", "https://github.com/FreeTAKTeam/YARA/blob/v2.0.0-beta.3/native/yara-rune/Cargo.toml"]],
-      ["2026-12-08", "YARA’s second beta uses Rune to draw the chat interface on Linux, Windows and Mac.",
-        ["YARA 2 beta", "https://github.com/FreeTAKTeam/YARA/releases/tag/v2.0.0-beta.2"],
-        ["Rune dependency", "https://github.com/FreeTAKTeam/YARA/blob/v2.0.0-beta.2/native/yara-rune/Cargo.toml"],
-        ["YARA 1 source", "https://github.com/FreeTAKTeam/YARA/blob/main/package.json"]]
-    ]
-  },
-  {
-    id: "grace", name: "Grace", platforms: "Windows", status: "moving", stack: "Electron → GPUI",
-    plan: {stage: "In development", date: "2026-12-12"},
-    history: [
-      ["2026-12-12", "The author of this Windows test runner documented the move to GPUI in November. Work on clipboard support followed in December. The last downloadable release candidate uses Electron.",
-        ["Clipboard work", "https://github.com/hpagniez/grace/commit/2402c356af57904c25c310c6587d47ffd70d11dd"],
-        ["Migration guide", "https://github.com/hpagniez/grace/commit/0279c991be74f228e9a72d653f7d5931cfa0a08b"],
-        ["Release candidate", "https://github.com/hpagniez/grace/blob/v1.0.0-rc.9/package.json"]]
-    ]
-  },
-  {
-    id: "drift", name: "Drift", platforms: desktop, status: "moving", stack: "Electron → GPUI",
-    plan: {stage: "In development", date: "2026-11-13"},
-    history: [
-      ["2026-11-13", "Drift’s developer replaced the music player’s Electron code with a Rust app using svelte-gpui. The developer can build a Linux package locally. The public release process still targets Electron.",
-        ["Packaging work", "https://github.com/Letsmoe/drift/issues/26"],
-        ["Port", "https://github.com/Letsmoe/drift/issues/24"],
-        ["Last release", "https://github.com/Letsmoe/drift/releases/tag/v0.0.1"]]
-    ]
-  },
-  {
-    id: "pond", name: "Pond", platforms: desktop, status: "still", stack: "Electron",
-    note: "GPUI evaluation",
-    history: [
-      ["2026-12-09", "Pond’s developers compared the Electron grid with a GPUI prototype using 10,000 and 50,000 saved items. They recommended keeping Electron for now.",
-        ["Benchmark decision", "https://github.com/raphaelsalaja/pond/commit/25c85092ea0a8d44e9b1e1203b1966a59acbacc7"],
-        ["Prototype request", "https://github.com/raphaelsalaja/pond/issues/1041"],
-        ["Version 2.12.2", "https://github.com/raphaelsalaja/pond/blob/v2.12.2/apps/desktop/package.json"]]
-    ]
-  },
-  {
     id: "timodesk", name: "TimoDesk", platforms: desktop, status: "moving", stack: "SwiftUI / WPF / Electron",
     scope: "Native on Mac and Windows", note: "The Linux tracker still uses Electron.",
     history: [
@@ -306,16 +232,6 @@ const featured = [
     ]
   },
   {
-    id: "ytdlp", name: "yt-dlp GUI", platforms: both, status: "still",
-    stack: "Electron", note: "Tried Tauri. Came back 16 days later.",
-    history: [
-      ["2026-02-01", "Tomakura switched back to Electron in 1.3.1, citing stability problems. The universal Mac disk image grew to 212.5 MB.",
-        ["Version 1.3.1", "https://github.com/tomakura/yt-dlp-gui/releases/tag/v1.3.1"]],
-      ["2026-01-16", "Version 1.3.0 moved from Electron to Tauri. The universal Mac download fell from 209.9 MB to 17.9 MB.",
-        ["Before", "https://github.com/tomakura/yt-dlp-gui/releases/tag/v1.2.0"], ["After", "https://github.com/tomakura/yt-dlp-gui/releases/tag/v1.3.0"]]
-    ]
-  },
-  {
     id: "figma", name: "Figma", platforms: both, status: "still",
     stack: "Electron", note: "Figma helped build Electron’s BrowserView.",
     history: [
@@ -350,15 +266,6 @@ const featured = [
     ]
   },
   {
-    id: "beaver", replacement: "webview", name: "Beaver Notes", platforms: desktop, status: "left",
-    stack: "Tauri", note: "The Mac download shrank by 173 MB.",
-    history: [
-      ["2026-11-27", "Beaver Notes 5 moved from Electron to Tauri. Compare the universal Mac disk images below. Version 4.4 weighed 198.2 MB. Version 5 came in at 24.8 MB.",
-        ["Version 4.4", "https://github.com/Beaver-Notes/Beaver-Notes/releases/tag/4.4.0"],
-        ["Version 5", "https://github.com/Beaver-Notes/Beaver-Notes/releases/tag/v5.0.0"]]
-    ]
-  },
-  {
     id: "github", name: "GitHub Desktop", platforms: both, status: "still",
     stack: "Electron", note: "Two desktop clients became one.",
     scope: "Native rewrite off the roadmap",
@@ -370,15 +277,6 @@ const featured = [
       ["2017-09", "GitHub shipped version 1.0 of its shared Electron client. Within six months it had more users than the classic Windows and Mac apps put together.",
         ["GitHub retrospective", "https://github.blog/news-insights/everyones-moving-to-github-desktop/"],
         ["Current source", "https://github.com/desktop/desktop/blob/development/package.json"]]
-    ]
-  },
-  {
-    id: "opentype", replacement: "native", name: "OpenType", platforms: "macOS", status: "left",
-    stack: "AppKit + SwiftUI", note: "A 3.5 MB dictation app for the menu bar.",
-    history: [
-      ["2026-03-24", "OpenType 0.4 replaced Electron with a Swift menu bar app. Its disk image was 3.5 MB. The previous release offered two Mac downloads at 112.2 and 119.6 MB.",
-        ["Version 0.3.5", "https://github.com/G3niusYukki/OpenType/releases/tag/v0.3.5"],
-        ["Version 0.4", "https://github.com/G3niusYukki/OpenType/releases/tag/v0.4.0"]]
     ]
   },
   {
@@ -468,14 +366,6 @@ const featured = [
         ["Video interview", "https://www.youtube.com/watch?v=qyPCVqFUyDo&t=1230s"]],
       ["2026-02-21", "Anthropic’s Boris Cherny said Electron lets the team share code with the web app. He left the door open to a change without announcing a native rewrite.",
         ["Boris Cherny on Hacker News", "https://news.ycombinator.com/item?id=47106368"]]
-    ]
-  },
-  {
-    id: "scrcpy", replacement: "webview", name: "scrcpy+", platforms: desktop, status: "left",
-    stack: "Tauri", note: "The Windows installer fell to 2.2 MB.",
-    history: [
-      ["2026-10-13", "The graphical front end for scrcpy moved to Tauri in version 3. Its Windows x64 installer was 2.2 MB, down from 85.6 MB in 2.2.2. This entry covers the front end only.",
-        ["Before", "https://github.com/Frontesque/scrcpy-plus/releases/tag/2.2.2"], ["After", "https://github.com/Frontesque/scrcpy-plus/releases/tag/3.0.0"]]
     ]
   },
   {

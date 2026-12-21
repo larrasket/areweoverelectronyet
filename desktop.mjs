@@ -82,15 +82,6 @@ export default [
     ]
   },
   {
-    id: "cursr", name: "Cursr", platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
-    scope: "Considering Tauri or Swift",
-    history: [
-      ["2026-01-04", "Cursr’s developer said a rewrite was likely but could take a long time. The roadmap mentions Tauri and a Swift alternative. The current app uses Electron with a C++ module for platform features.",
-        ["Developer reply", "https://github.com/bitgapp/Cursr/issues/126#issuecomment-3708161637"],
-        ["Roadmap", "https://github.com/bitgapp/Cursr#roadmap---whats-next"]]
-    ]
-  },
-  {
     id: "joplin",
     name: "Joplin",
     platforms: "macOS, Windows, Linux",
@@ -608,18 +599,6 @@ export default [
     history: [
       ["", "SiYuan compiles its Electron code separately and starts the result from electron-dist.",
         ["Desktop source","https://github.com/siyuan-note/siyuan/blob/master/app/package.json"]]
-    ]
-  },
-  {
-    id: "tropy",
-    name: "Tropy",
-    platforms: "macOS, Windows, Linux",
-    status: "still",
-    stack: "Electron",
-    note: "Research photos in a React interface.",
-    history: [
-      ["", "Tropy’s Electron app pairs the Sharp image library with a local SQLite database.",
-        ["Desktop source","https://github.com/tropy/tropy/blob/main/package.json"]]
     ]
   },
   {

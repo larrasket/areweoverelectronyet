@@ -62,13 +62,4 @@ export const retired = [
   }
 ];
 
-export const prelaunch = [
-  {
-    id: "openartifacts", name: "Open Artifacts Desktop", platforms: "macOS, Windows", stack: "Considering a native UI with Rune",
-    date: "2026-12-17",
-    text: "The team plans to compare its Electron build with Rune in January 2027. It wants to see whether a native shell can still display interactive documents in a sandboxed webview. The desktop app hasn’t shipped yet.",
-    links: [["Evaluation plan", "https://github.com/open-artifacts-ai/open-artifacts/issues/4997"],
-      ["Desktop build", "https://github.com/open-artifacts-ai/open-artifacts/blob/3daee50513a4c66f8770e79f6ae5814d1af2acc2/apps/desktop/package.json"],
-      ["Download status", "https://open-artifacts.com/download/"]]
-  }
-];
+export const prelaunch = [];
