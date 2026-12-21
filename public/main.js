@@ -45,15 +45,15 @@ function setupDirectory() {
       block.style.flexGrow = on ? block.dataset.weight : "";
     }
   }
-  setWeighted(params.get("weight") === "popularity");
+  // Older preview links carried this preference in the URL.
+  if (params.has("weight")) {
+    const url = new URL(location.href);
+    url.searchParams.delete("weight");
+    history.replaceState(null, "", url);
+  }
   toggle.hidden = false;
   toggle.addEventListener("click", () => {
-    const on = toggle.getAttribute("aria-pressed") !== "true";
-    setWeighted(on);
-    const url = new URL(location.href);
-    if (on) url.searchParams.set("weight", "popularity");
-    else url.searchParams.delete("weight");
-    history.replaceState(null, "", url);
+    setWeighted(toggle.getAttribute("aria-pressed") !== "true");
   });
   let selected = filters.find(b => b.dataset.filter === params.get("status"))?.dataset.filter || "all";
   let kind = kinds.find(b => b.dataset.kind === params.get("ui"))?.dataset.kind || "all";

@@ -1,9 +1,8 @@
-// Weight is based on the app's overall rank, even when filtering or sorting.
+// One point per app, plus a bonus that halves every 25 places.
+// Round here so the multipliers on the page reproduce the score exactly.
 export function weightForRank(rank) {
-  if (rank <= 10) return 10;
-  if (rank <= 30) return 5;
-  if (rank <= 70) return 2;
-  return 1;
+  const bonus = 9 * 2 ** (-(rank - 1) / 25);
+  return Math.round((1 + bonus) * 10) / 10;
 }
 
 // Approximate recognition among desktop users. The first group is hand-ranked.

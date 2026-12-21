@@ -73,8 +73,7 @@ strong, .name { font-weight: 600 }
 .bar.weighted { gap: 0 }
 .weighted .block::after { inset: 0 }
 @media (min-width: 861px) {
-  .weighted .block + .block { box-shadow: inset 1px 0 var(--paper) }
-  .weighted .block[data-weight="1"] { box-shadow: inset 1px 0 #fbfbf85c }
+  .weighted .block + .block { box-shadow: inset 1px 0 #fbfbf86b }
 }
 @media (forced-colors: active) {
   #weight::before { content: "☐"; background: none; width: auto; height: auto }
@@ -234,8 +233,7 @@ h2 { font-size: 35px; letter-spacing: -.04em }
   .reading { font-size: 15px; flex-wrap: wrap; row-gap: 1px; margin-bottom: 6px }
   #caption, #inspection { flex-basis: 100% }
   #weight { margin: 0; font-size: 11px }
-  .percentage { margin-left: auto }
-  .percentage { font-size: 21px }
+  .percentage { margin-left: auto; font-size: 21px }
   .exits { margin: -13px 0 16px; gap: 16px }
   .related { margin: -3px 0 12px }
   .mentions article { grid-template-columns: 35% 1fr }

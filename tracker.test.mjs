@@ -184,9 +184,30 @@ test("The count excludes previews and counts each app once", () => {
   }
 });
 
-test("Popularity weights follow the overall ranking, including each tier boundary", () => {
-  assert.deepEqual([1, 10, 11, 30, 31, 70, 71, 1000].map(weightForRank), [10, 10, 5, 5, 2, 2, 1, 1]);
-  const blocks = new Map([...home.matchAll(/class="block \w+" href="#([^"]+)"[^>]*data-weight="(\d+)"/g)]
+test("The initial page shows the unweighted count and keeps weighting off", () => {
+  const exits = apps.filter(app => app.status === "left").length;
+  const percent = (100 * exits / apps.length).toFixed(1);
+  assert(home.includes('id="weight" aria-pressed="false" hidden>Weight by popularity'));
+  assert(home.includes('<details id="weights" hidden>'));
+  assert(home.includes(`aria-atomic="true">${percent}%</span>`));
+  assert(home.includes(`<div class="bar" role="group"`));
+  assert.doesNotMatch(home, /class="[^"]*\bweighted\b/);
+});
+
+test("Popularity fades gradually with no jumps at tier boundaries", () => {
+  assert.deepEqual([1, 10, 11, 26, 30, 31, 51, 70, 71, 1000].map(weightForRank),
+    [10, 8, 7.8, 5.5, 5, 4.9, 3.3, 2.3, 2.3, 1]);
+  let previous = 100;
+  for (let rank = 1; rank <= apps.length; rank++) {
+    const tenths = weightForRank(rank) * 10;
+    assert(Number.isInteger(tenths) && tenths >= 10 && tenths <= 100);
+    assert(tenths <= previous && previous - tenths <= 3, `rank ${rank}`);
+    previous = tenths;
+  }
+});
+
+test("Per-app multipliers match the bar and use the overall ranking", () => {
+  const blocks = new Map([...home.matchAll(/class="block \w+" href="#([^"]+)"[^>]*data-weight="(\d+(?:\.\d+)?)"/g)]
     .map(([, id, weight]) => [id, Number(weight)]));
   assert.equal(blocks.size, apps.length);
   const rows = new Map([...home.matchAll(/<details class="app" id="([^"]+)"[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>/g)]
@@ -196,19 +217,20 @@ test("Popularity weights follow the overall ranking, including each tier boundar
     assert.equal(blocks.get(id), expected, id);
     assert(rows.get(id).includes(`<small class="weight">${expected}×</small>`), id);
   }
+  const ranks = [...home.matchAll(/class="weight"> · Rank (\d+) of (\d+)</g)];
+  assert.deepEqual(ranks.map(m => Number(m[1])), popularity.map((_, index) => index + 1));
+  assert(ranks.every(m => Number(m[2]) === apps.length));
 });
 
 test("The weighted score counts every exit once, with a separate native share", () => {
-  const total = entries => entries.reduce((sum, app) => sum + app.weight, 0);
+  const total = entries => Number(entries.reduce((sum, app) => sum + app.weight, 0).toFixed(1));
   const all = total(apps);
   const native = total(apps.filter(app => app.replacement === "native"));
   const other = total(apps.filter(app => app.replacement && app.replacement !== "native"));
-  const exits = native + other;
-  assert.equal(all, 10 * 10 + 20 * 5 + 40 * 2 + apps.length - 70);
+  const exits = Number((native + other).toFixed(1));
   assert(home.includes(`value="${exits}" max="${all}" hidden>${(100 * exits / all).toFixed(1)}%</progress>`));
   assert(home.includes(`${exits}/${all} points · ${(100 * native / all).toFixed(1)}% native`));
-  assert(home.includes('id="weight" aria-pressed="false" hidden>Weight by popularity'));
-  for (const page of pages) assert(page.includes("the top 10 get 10 points each"));
+  for (const page of pages) assert(page.includes("every 25 places"));
 });
 
 test("The static pages only load local assets and every reference resolves", () => {

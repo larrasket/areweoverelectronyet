@@ -15,10 +15,11 @@ const groups = ["native", "left", "moving", "still"].map(status => ({
 const native = groups[0].entries.length;
 const completed = native + groups[1].entries.length;
 const percentage = (100 * completed / apps.length).toFixed(1);
-const points = entries => entries.reduce((sum, app) => sum + app.weight, 0);
+// Sum integer tenths so the displayed totals never pick up rounding noise.
+const points = entries => entries.reduce((sum, app) => sum + Math.round(app.weight * 10), 0) / 10;
 const totalPoints = points(apps);
 const nativePoints = points(groups[0].entries);
-const exitPoints = nativePoints + points(groups[1].entries);
+const exitPoints = points(apps.filter(app => app.status === "left"));
 const share = value => (100 * value / totalPoints).toFixed(1) + "%";
 
 const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
@@ -76,7 +77,7 @@ const planLabels = {
   "On hold": "Native proposal on hold"
 };
 
-function row(app) {
+function row(app, index) {
   const {id, name, platforms, stack, note, history} = app;
   const group = category(app);
   const label = group === "left" ? ({webview: "Webview", "native webview": "Mixed", other: "Other exit"}[app.replacement] ?? "Other exit") : statuses[group];
@@ -90,7 +91,7 @@ function row(app) {
       <span class="toggle" aria-hidden="true"></span>
     </summary>
     <div class="body">
-      <div class="meta"><span>${escape(platforms)}</span> <a href="#${id}">Permalink</a></div>
+      <div class="meta"><span>${escape(platforms)}<span class="weight"> · Rank ${index + 1} of ${apps.length}</span></span> <a href="#${id}">Permalink</a></div>
       ${app.caveat ? `<p class="caveat">${escape(app.caveat)}</p>` : ""}
       <ol>${history.map(([date, text, ...links]) =>
         `<li>${time(date)}<div>${phase(app, date)}<p>${escape(text)}</p>${sources(links)}</div></li>`).join("")}</ol>
@@ -196,7 +197,7 @@ function mentions() {
   </div>`;
 }
 
-const weightExplanation = "Each app counts once by default. With weighting on, the top 10 get 10 points each, ranks 11 to 30 get 5, ranks 31 to 70 get 2, and the rest get 1. We add up the points for apps that left Electron and divide by the total for all apps. The native share uses the same total. We estimate popularity from name recognition and public project stats. We don’t have install counts.";
+const weightExplanation = "Each app gets one point. Turn on weighting and the top app gets nine extra points. The bonus halves every 25 places. We round each weight to the nearest tenth, then divide the points for apps that left Electron by the total for all apps. The native share uses the same total. Popularity is an estimate based on name recognition and public project stats.";
 
 function page(view) {
   const heading = {apps: "Are we over Electron <i>yet?</i>", timeline: "Timeline", plans: "Native plans", mentions: "Honorable mentions"}[view];
