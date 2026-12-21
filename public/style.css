@@ -47,7 +47,13 @@ nav a, nav button { padding: 6px 0 }
 strong, .name { font-weight: 600 }
 .green, .percentage, .sources a, .meta a, #inspection { color: var(--green) }
 .percentage { font: 500 25px/1 var(--mono); letter-spacing: -.07em; flex: none }
-#caption, #inspection { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#caption button {
+  font-weight: 600; letter-spacing: inherit;
+  text-decoration: underline dotted; text-underline-offset: 3px;
+}
+#caption button:hover { text-decoration-style: solid }
+#inspection { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.top-apps { margin-top: 8px; font-size: 13px; color: var(--muted); text-wrap: pretty }
 #weight {
   flex: none; display: flex; align-items: center; gap: 7px;
   margin: 0 12px 0 auto; min-height: 30px; color: var(--muted);
@@ -269,6 +275,7 @@ h2 { font-size: 35px; letter-spacing: -.04em }
   .spec span { display: inline }
   .spec span + span::before { content: "· "; color: var(--muted) }
   nav { gap: 10px }
+  .top-apps { font-size: 12px; text-wrap: balance }
   #weights { font-size: 11px }
   #weights summary { flex-wrap: wrap; gap: 4px 12px }
   .reading { font-size: clamp(12px, 3.4vw, 15px) }

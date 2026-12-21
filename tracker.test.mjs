@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { apps, checked, statuses } from "./apps.mjs";
 import popularity, { weightForRank } from "./popularity.mjs";
 import { debuts, retired, prelaunch } from "./mentions.mjs";
-import "./build.mjs";
+import { topAppsSummary } from "./build.mjs";
 
 const home = readFileSync("dist/index.html", "utf8");
 const timeline = readFileSync("dist/timeline.html", "utf8");
@@ -182,6 +182,30 @@ test("The count excludes previews and counts each app once", () => {
     assert.equal(segments.filter(m => m[1] === key).length, total);
     assert(home.includes(`${statuses[key]} <span>${total}</span>`));
   }
+});
+
+test("The native count opens About and the top apps summary sits below the bar", () => {
+  const count = apps.filter(app => app.replacement === "native").length;
+  const caption = home.split('id="caption">')[1].split("</div>")[0];
+  assert(caption.includes(`popovertarget="about">${count} went native.</button>`));
+  const summary = home.match(/<\/div>\s*<p class="top-apps">([^<]+)<\/p>\s*<details id="weights"/);
+  assert.equal(summary?.[1].replaceAll("&amp;", "&"), topAppsSummary(apps));
+});
+
+test("Only fully native apps in the first 25 ranks make the summary", () => {
+  const native = { name: "A", status: "left", replacement: "native" };
+  const ranked = Array(25).fill({ status: "still" });
+  ranked[0] = { name: "Mixed", status: "left", replacement: "native webview" };
+  ranked[1] = { name: "Beta", status: "moving" };
+  ranked.push({ ...native, name: "Outside" });
+  assert.equal(topAppsSummary(ranked), "None of our top 25 apps went native.");
+  ranked[24] = native;
+  assert.equal(topAppsSummary(ranked), "Of our top 25 apps, only A went native.");
+  ranked[2] = { ...native, name: "B" };
+  assert.equal(topAppsSummary(ranked), "Of our top 25 apps, only B and A went native.");
+  ranked[3] = { ...native, name: "C" };
+  ranked[4] = { ...native, name: "D" };
+  assert.equal(topAppsSummary(ranked), "4 of our top 25 apps went native.");
 });
 
 test("The initial page shows the unweighted count and keeps weighting off", () => {

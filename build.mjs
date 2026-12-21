@@ -35,11 +35,19 @@ function sources(links) {
     `<a href="${escape(url)}">${escape(text)} ↗</a>`).join("")}</div>`;
 }
 
+export function topAppsSummary(ranked) {
+  const top = ranked.slice(0, 25);
+  const names = top.filter(app => category(app) === "native").map(app => app.name);
+  if (!names.length) return `None of our top ${top.length} apps went native.`;
+  if (names.length > 3) return `${names.length} of our top ${top.length} apps went native.`;
+  return `Of our top ${top.length} apps, only ${new Intl.ListFormat("en").format(names)} went native.`;
+}
+
 function progress() {
   const ordered = groups.flatMap(group => group.entries);
   return `<section class="progress" aria-label="Migration progress">
     <div class="reading">
-      <div id="caption"><strong>${completed} of ${apps.length}</strong> apps left Electron. <strong class="green">${native} went native.</strong></div>
+      <div id="caption"><strong>${completed} of ${apps.length}</strong> apps left Electron. <button class="green" type="button" title="What counts as native?" popovertarget="about">${native} went native.</button></div>
       <span id="inspection" hidden></span>
       <button type="button" id="weight" aria-pressed="false" hidden>Weight by popularity</button>
       <span class="percentage" aria-live="polite" aria-atomic="true">${percentage}%</span>
@@ -50,6 +58,7 @@ function progress() {
       ${ordered.map((app, i) => `<a class="block ${category(app)}" href="#${app.id}" tabindex="${i === 0 ? 0 : -1}"
         data-weight="${app.weight}" aria-label="${escape(app.name)}, ${statuses[category(app)]}" data-caption="${escape(app.name)} · ${escape(app.stack)}"></a>`).join("\n")}
     </div>
+    <p class="top-apps">${escape(topAppsSummary(apps))}</p>
     <details id="weights" hidden>
       <summary>${exitPoints}/${totalPoints} points · ${share(nativePoints)} native <span>How it works</span></summary>
       <p>${weightExplanation}</p>

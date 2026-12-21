@@ -5,6 +5,7 @@ if (about.showPopover) {
     else if (about.matches(":popover-open")) about.hidePopover();
   }
   about.addEventListener("toggle", ({newState}) => {
+    if (newState === "open") about.scrollTop = 0;
     const url = new URL(location.href);
     if (newState === "open" && !url.hash) url.hash = "about";
     else if (newState === "closed" && url.hash === "#about") url.hash = "";
