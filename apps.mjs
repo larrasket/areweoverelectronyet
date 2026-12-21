@@ -1,10 +1,10 @@
-import popularity from "./popularity.mjs";
+import popularity, { weightForRank } from "./popularity.mjs";
 import migrations from "./migrations.mjs";
 import desktopApps from "./desktop.mjs";
 import manifests from "./manifests.mjs";
 
 // A date here marks a release or a public report. Leave it blank for a current source check.
-export const checked = "2026-12-19";
+export const checked = "2026-12-21";
 const desktop = "macOS, Windows, Linux";
 const both = "macOS, Windows";
 const electron = ["Electron docs", "https://www.electronjs.org/docs/latest/why-electron"];
@@ -49,7 +49,10 @@ const featured = [
     id: "orc", name: "ORC", platforms: desktop, status: "still", stack: "Electron",
     plan: {stage: "Prototype", date: "2026-12-18"}, note: "Rust and Rune",
     history: [
-      ["2026-12-18", "ORC’s maintainer picked Rune for a prototype and tested it on Windows. A wider port depends on how well it handles the tray, updates and other desktop features. Version 0.1.86 still ships Electron.",
+      ["2026-12-20", "ORC 0.1.88 still ships Electron 45.",
+        ["Desktop build", "https://github.com/niradler/orc/blob/v0.1.88/packages/desktop/package.json"],
+        ["Release", "https://github.com/niradler/orc/releases/tag/v0.1.88"]],
+      ["2026-12-18", "ORC’s maintainer picked Rune for a prototype and tested it on Windows. A wider port depends on how well it handles the tray, updates and other desktop features.",
         ["Maintainer’s plan and tests", "https://github.com/niradler/orc/issues/886"],
         ["Version 0.1.86", "https://github.com/niradler/orc/blob/v0.1.86/packages/desktop/package.json"]]
     ]
@@ -66,9 +69,12 @@ const featured = [
   },
   {
     id: "yara", name: "YARA", company: "FreeTAKTeam", platforms: desktop, status: "moving", stack: "Electron → Rune",
-    plan: {stage: "Public beta", date: "2026-12-08"},
+    plan: {stage: "Public beta", date: "2026-12-21"},
     history: [
-      ["2026-12-08", "YARA’s second beta uses Rune to draw the chat interface on Linux, Windows and Mac. The team still maintains the Electron version on the main branch.",
+      ["2026-12-21", "YARA’s third Rune beta adds topic subscriptions on Mac, Windows and Linux. The team still maintains the Electron app on its main branch.",
+        ["YARA 2 beta 3", "https://github.com/FreeTAKTeam/YARA/releases/tag/v2.0.0-beta.3"],
+        ["Rune dependency", "https://github.com/FreeTAKTeam/YARA/blob/v2.0.0-beta.3/native/yara-rune/Cargo.toml"]],
+      ["2026-12-08", "YARA’s second beta uses Rune to draw the chat interface on Linux, Windows and Mac.",
         ["YARA 2 beta", "https://github.com/FreeTAKTeam/YARA/releases/tag/v2.0.0-beta.2"],
         ["Rune dependency", "https://github.com/FreeTAKTeam/YARA/blob/v2.0.0-beta.2/native/yara-rune/Cargo.toml"],
         ["YARA 1 source", "https://github.com/FreeTAKTeam/YARA/blob/main/package.json"]]
@@ -180,6 +186,8 @@ const featured = [
     stack: "Electron", note: "The SwiftUI rewrite was on mobile.",
     scope: "Native recording, Electron UI",
     history: [
+      ["2026-12-15", "Notion 7.48.0 for Mac shipped with Electron 45.3.1.",
+        ["Mac build", "https://desktopinsights.com/apps/notion?platform=macos"]],
       ["2026-11-04", "Notion CEO Ivan Zhao said a fully native mobile app was coming soon. He didn’t mention desktop.",
         ["Zhao on X", "https://x.com/ivanhzhao/status/2118039895981887491"]],
       ["2026-10-28", "Notion rebuilt Home, then Search, in SwiftUI on iPhone and iPad. Its mobile lead said the app launched at least twice as fast. The Mac and Windows apps still use Electron.",
@@ -187,6 +195,8 @@ const featured = [
       ["2026-03-25", "Notion engineer Jake Teton-Landis said the desktop team wrote native code to record microphone audio for Meeting Notes. It also uses native SQLite bindings. Electron still draws the interface.",
         ["Notion engineer on HN", "https://news.ycombinator.com/item?id=47516530"],
         ["How the cache works", "https://news.ycombinator.com/item?id=40989990"]],
+      ["2026-01-20", "Notion reported that pages opened 27% faster on Windows and 11% faster on Mac. The team measured opening a page inside the app.",
+        ["Notion release notes", "https://www.notion.com/releases/2026-01-20"]],
       ["2025-10-13", "Notion credited local caching and native optimizations for some of the desktop app’s speed.",
         ["Notion on X", "https://x.com/NotionHQ/status/1977838011795513524"]],
       ["2024-05-01", "On Android, Home began loading from a saved copy of the account and workspace while the session started. Notion measured about a 30% improvement in the first render.",
@@ -199,10 +209,12 @@ const featured = [
     ]
   },
   {
-    id: "teams", replacement: "webview", name: "Microsoft Teams", platforms: "Windows", status: "left",
-    stack: "WebView2", note: "Still Chromium, now shared with Windows.",
+    id: "teams", replacement: "webview", name: "Microsoft Teams", platforms: both, status: "left",
+    stack: "WebView2", note: "WebView2 on Mac and Windows.",
     history: [
-      ["2023-10-05", "The new Teams for Windows went into general release. It uses Edge WebView2, so other apps can share the same browser runtime. The interface is still a web app.",
+      ["", "Teams uses WebView2 on both platforms. Windows updates the runtime automatically. On Mac, Teams handles the updates.",
+        ["Microsoft Learn", "https://learn.microsoft.com/en-us/microsoftteams/teams-client-update"]],
+      ["2023-10-05", "Microsoft released the new Teams for Mac and Windows. The main interface is still a web app.",
         ["Microsoft launch", "https://techcommunity.microsoft.com/blog/microsoftteamsblog/announcing-general-availability-of-the-new-microsoft-teams-app-for-windows-and-m/3934603"]],
       ["2023-04-25", "Microsoft explained the switch from Electron to WebView2. Both use Chromium, but the Windows runtime updates independently of Teams.",
         ["Architecture notes", "https://techcommunity.microsoft.com/blog/microsoftteamsblog/what%E2%80%99s-new-for-security-in-the-new-microsoft-teams/3804261"]]
@@ -212,6 +224,9 @@ const featured = [
     id: "slack", name: "Slack", platforms: desktop, status: "still",
     stack: "Electron", note: "Workspaces share a renderer now.",
     history: [
+      ["2026-12-08", "Slack 4.53.304 shipped with Electron 45.6.0. Mac and Windows got it on December 7. Linux followed a day later.",
+        ["Runtime versions", "https://gist.github.com/felixrieseberg/7f3e89bb7b00418fb6d9c474774eba5a"],
+        ["Mac", "https://slack.com/release-notes/mac"], ["Windows", "https://slack.com/release-notes/windows"], ["Linux", "https://slack.com/release-notes/linux"]],
       ["2024-08-09", "Anaïs Betts, who moved Slack for Mac off the system webview, said bugs in older versions of Safari had helped drive the switch to Electron.",
         ["Betts on HN", "https://news.ycombinator.com/item?id=41204802"],
         ["Original Mac port", "https://news.ycombinator.com/item?id=18763449"]],
@@ -236,12 +251,15 @@ const featured = [
     ]
   },
   {
-    id: "1password", name: "1Password", platforms: "macOS", status: "still",
+    id: "1password", name: "1Password", platforms: desktop, status: "still",
     stack: "Electron + Rust", note: "Rust underneath, Electron on top.",
     scope: "SwiftUI version shelved",
     history: [
+      ["2026-11-24", "1Password 8.12.48 for Linux upgraded to Electron 43.8.7.",
+        ["Linux release notes", "https://releases.1password.com/linux/stable/"]],
       ["2022-05-03", "1Password 8 shipped on Mac with a shared Rust core and an Electron interface.",
-        ["Mac launch", "https://1password.com/blog/1password-8-for-mac"], ["Mac release notes", "https://releases.1password.com/mac/stable/"]],
+        ["Mac launch", "https://1password.com/blog/1password-8-for-mac"], ["Mac release notes", "https://releases.1password.com/mac/stable/"],
+        ["Windows and Linux", "https://www.1password.community/1password-at-home-31/new-version-of-windows-application-19464"]],
       ["2021-08-12", "The team had a SwiftUI version in the works. It shelved that one so the same desktop client could cover older macOS releases.",
         ["1Password Engineering", "https://1password.com/blog/1password-8-the-story-so-far"]],
       ["2021-05-19", "Co-founder Dave Teare said Sciter and Tauri looked interesting for a future review. At the time he was happy with Electron and Rust.",
@@ -250,13 +268,19 @@ const featured = [
   },
   {
     id: "whatsapp", company: "Meta", replacement: "native webview", name: "WhatsApp", platforms: both, status: "left",
-    stack: "Native / WebView2", note: "Mac went native. Windows went back to web.",
+    stack: "Catalyst / WebView2", note: "Mac went native. Windows went back to web.",
+    scope: "Native on Mac, web on Windows",
     history: [
+      ["2026-11-02", "A follow-up test found WhatsApp Web still running inside WebView2 on Windows. The Mac app uses Catalyst.",
+        ["Windows retest", "https://www.windowslatest.com/2026/11/02/i-uninstalled-windows-11s-worst-app-the-2gb-ram-eating-whatsapp-and-the-website-does-the-job-with-less-while-mac-users-still-get-a-native-app/"],
+        ["Current builds", "https://wabetainfo.com/download/"]],
       ["2025-11-12", "Windows Latest found the Windows build running WhatsApp Web in WebView2. That replaced the native UWP app, which had itself replaced Electron.",
         ["Windows Latest", "https://www.windowslatest.com/2025/11/12/meta-just-killed-native-whatsapp-on-windows-11-now-it-opens-webview-uses-1gb-ram-all-the-time/"]],
       ["2023-08-29", "WhatsApp released its new native Mac app. The old Electron client had run through Rosetta on Apple silicon.",
         ["WhatsApp", "https://blog.whatsapp.com/new-whatsapp-app-for-mac-now-with-group-calling"],
-        ["MacRumors", "https://www.macrumors.com/2023/01/23/whatsapp-beta-apple-silicon-mac/"]]
+        ["MacRumors", "https://www.macrumors.com/2023/01/23/whatsapp-beta-apple-silicon-mac/"]],
+      ["2023-06-27", "WhatsApp retired its Electron client on Windows and directed users to the native UWP app.",
+        ["Windows shutdown", "https://wabetainfo.com/whatsapp-desktop-built-with-the-electron-framework-officially-reaches-end-of-life-stage/"]]
     ]
   },
   {
@@ -295,6 +319,8 @@ const featured = [
     id: "figma", name: "Figma", platforms: both, status: "still",
     stack: "Electron", note: "Figma helped build Electron’s BrowserView.",
     history: [
+      ["2026-12-18", "The Apple silicon build of Figma 126.13.7 includes Electron 45.8.0.",
+        ["Mac build", "https://desktopinsights.com/apps/figma?platform=macos"]],
       ["2025-06-18", "Rasmus Andersson recalled that a handful of testers got an early Mac app built with the Chromium Embedded Framework. Figma later replaced it with Electron.",
         ["Andersson on X", "https://x.com/rsms/status/1935392175124324697"],
         ["How he built the prototype", "https://rsms.me/work/figma/"]],
@@ -316,6 +342,9 @@ const featured = [
     id: "delta", name: "Delta Chat", platforms: desktop, status: "moving",
     stack: "Electron → Tauri", scope: "Experimental webview", note: "The Tauri build is experimental.",
     history: [
+      ["2026-11-19", "Delta Chat Desktop 2.69.1 updated Electron to version 45. The experimental Tauri client now lives in a separate repository.",
+        ["Desktop release", "https://github.com/deltachat/deltachat-desktop/releases/tag/v2.69.1"],
+        ["Tauri project", "https://github.com/deltachat/deltachat-tauri"]],
       ["2025-05-22", "The project showed the desktop interface running in Firefox as part of its Tauri port. The repository still lists Electron as the default desktop app.",
         ["Developer post", "https://delta.chat/en/2025-05-22-browser-edition"], ["Current builds", "https://github.com/deltachat/deltachat-desktop"]]
     ]
@@ -340,7 +369,7 @@ const featured = [
         ["Native client request", "https://github.com/desktop/desktop/issues/22781#issuecomment-5480459143"]],
       ["2017-09", "GitHub shipped version 1.0 of its shared Electron client. Within six months it had more users than the classic Windows and Mac apps put together.",
         ["GitHub retrospective", "https://github.blog/news-insights/everyones-moving-to-github-desktop/"],
-        ["Current source", "https://github.com/desktop/desktop/blob/development/app/package.json"]]
+        ["Current source", "https://github.com/desktop/desktop/blob/development/package.json"]]
     ]
   },
   {
@@ -371,8 +400,10 @@ const featured = [
     id: "xbox", company: "Microsoft", replacement: "native", name: "Xbox", platforms: "Windows", status: "left",
     stack: "React Native", note: "Insiders can try a Rust build.",
     history: [
-      ["2026-12", "Xbox opened its Rust client to Insiders. The speed comparisons on the preview page use the November 2026 app as their baseline. Electron had been gone for six years.",
-        ["Xbox Labs", "https://labs.xbox.com/xbox-pc-app/"]],
+      ["2026-12-14", "Xbox Insiders can try a new PC app built with Rust and GPUI. The regular app already left Electron in 2020.",
+        ["Announcement", "https://x.com/asha_shar/status/2132591019980124628"],
+        ["Xbox Labs", "https://labs.xbox.com/xbox-pc-app/"],
+        ["GPUI in the preview", "https://www.windowslatest.com/2026/12/16/even-microsofts-own-engineers-are-skipping-windows-11s-winui-as-its-rebuilt-xbox-app-uses-rust-and-gpui-instead-and-boots-in-under-two-seconds/"]],
       ["2020-06-10", "Microsoft switched the Xbox PC beta from Electron to React Native and reported a drop in memory use.",
         ["Xbox Wire", "https://news.xbox.com/en-us/2020/06/10/coming-soon-xbox-game-pass-console-and-pc-june-2020/"]]
     ]
@@ -382,6 +413,9 @@ const featured = [
     stack: "Electron", note: "You used to need Chrome installed.",
     scope: "Catalyst considered in 2021",
     history: [
+      ["2026-12-18", "Signal Desktop 8.39.3 shipped with Electron 45.8.2.",
+        ["Release", "https://github.com/signalapp/Signal-Desktop/releases/tag/v8.39.3"],
+        ["Dependencies", "https://github.com/signalapp/Signal-Desktop/blob/v8.39.3/package.json"]],
       ["2021-01-11", "Signal developer Evan Hahn said the team was evaluating Mac Catalyst. At the time, Signal had no plans to drop Electron.",
         ["Developer comment", "https://github.com/signalapp/Signal-Desktop/issues/4743#issuecomment-758213439"]],
       ["2017-10-31", "Signal retired its Chrome app in favor of a standalone desktop download. The desktop project includes Electron in its own dependencies.",
@@ -423,6 +457,9 @@ const featured = [
     stack: "Electron", note: "Desktop client only. The CLI is separate.",
     plan: {stage: "Mac experiment", date: "2026-08-17"},
     history: [
+      ["2026-12-19", "Desktop Insights found Electron 45.7.0 in the Mac and Windows packages.",
+        ["Mac build", "https://desktopinsights.com/apps/claude?platform=macos"],
+        ["Windows build", "https://desktopinsights.com/apps/claude?platform=windows"]],
       ["", "The Electron maintainers list Anthropic’s Claude among the apps built on their framework. That’s the app you download for Mac or Windows.",
         electron, ["Desktop downloads", "https://claude.com/download"]],
       ["2026-08-17", "Anthropic’s Boris Cherny tried rewriting Claude Desktop for Mac in Swift. He had an agent compare screenshots of both apps. Asked about a native Mac release in August, he said the team couldn’t commit to one.",
@@ -472,4 +509,5 @@ const packages = manifests.map(([name, repo, branch, version, platforms]) => ({
 const ranks = new Map(popularity.map((id, index) => [id, index]));
 const rank = app => ranks.get(app.id) ?? ranks.size;
 export const apps = [...featured, ...migrations, ...desktopApps, ...packages]
-  .sort((a, b) => rank(a) - rank(b));
+  .sort((a, b) => rank(a) - rank(b))
+  .map((app, index) => ({...app, weight: weightForRank(index + 1)}));

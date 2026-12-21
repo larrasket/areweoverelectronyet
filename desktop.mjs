@@ -1,5 +1,96 @@
 export default [
   {
+    id: "qq", name: "QQ", company: "Tencent", aliases: ["QQNT", "QQ NT", "Tencent QQ"],
+    platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    history: [
+      ["2023-09-08", "Tencent’s desktop team explained how it cut memory use in QQ. It keeps a spare Electron renderer ready so new windows open quickly.",
+        ["QQ engineering", "https://developer.cloud.tencent.com/article/2325837?policyId=1003"],
+        ["Linux package", "https://wiki.archlinux.org/title/Tencent_QQ"]]
+    ]
+  },
+  {
+    id: "antigravity", name: "Antigravity", company: "Google", aliases: ["Google Antigravity"],
+    platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    history: [
+      ["", "Google ships Antigravity 2 as a separate desktop app alongside the IDE. The Mac and Windows packages include Electron, as does the Linux distribution.",
+        ["Google", "https://antigravity.google/blog/introducing-google-antigravity-2/"],
+        ["Mac build", "https://desktopinsights.com/apps/antigravity?platform=macos"],
+        ["Windows build", "https://desktopinsights.com/apps/antigravity?platform=windows"],
+        ["Linux package", "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/antigravity/PKGBUILD"]]
+    ]
+  },
+  {
+    id: "notioncalendar", name: "Notion Calendar", aliases: ["Cron"],
+    platforms: "macOS, Windows", status: "still", stack: "Electron",
+    history: [
+      ["", "Notion Calendar ships separately from Notion. Both desktop builds use Electron.",
+        ["Notion", "https://www.notion.com/help/notion-calendar-apps"],
+        ["Mac build", "https://desktopinsights.com/apps/notion-calendar?platform=macos"],
+        ["Windows build", "https://desktopinsights.com/apps/notion-calendar?platform=windows"]],
+      ["2024-05-23", "Cron founder Raphael Schaad started by loading Google Calendar inside an Electron window.",
+        ["Founder interview", "https://www.dive.club/ideas/cron-journey"]]
+    ]
+  },
+  {
+    id: "lmstudio", name: "LM Studio", platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    history: [
+      ["2026-12-20", "LM Studio 0.4.32 for Mac includes Electron 38.6.0. This entry covers the desktop interface. You can run the model server on its own.",
+        ["Mac build", "https://desktopinsights.com/apps/lm-studio?platform=macos"],
+        ["Linux updater", "https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2561"],
+        ["Desktop platforms", "https://lmstudio.ai/docs/app/system-requirements"]]
+    ]
+  },
+  {
+    id: "pandora", name: "Pandora", platforms: "Windows", status: "still", stack: "Electron",
+    history: [
+      ["2026-06-23", "Desktop Insights found Electron 4.2.10 in version 15.0.3 of Pandora for Windows.",
+        ["Windows build", "https://desktopinsights.com/apps/pandora?platform=windows"],
+        ["Pandora desktop apps", "https://help.pandora.com/s/article/The-Pandora-desktop-app?language=en_US"]]
+    ]
+  },
+  {
+    id: "pgadmin", name: "pgAdmin 4", aliases: ["PostgreSQL"],
+    platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    history: [
+      ["", "Desktop mode starts pgAdmin’s Python server locally and opens the database editor in an Electron window.",
+        ["Architecture", "https://github.com/pgadmin-org/pgadmin4/blob/master/docs/en_US/code_overview.rst"],
+        ["Desktop dependencies", "https://github.com/pgadmin-org/pgadmin4/blob/master/runtime/package.json"]]
+    ]
+  },
+  {
+    id: "vscodium", name: "VSCodium", platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    history: [
+      ["", "VSCodium builds Microsoft’s open source editor without the Microsoft branding. It keeps Electron. Some Linux packages use a system copy.",
+        ["Project and packages", "https://github.com/VSCodium/vscodium"],
+        ["Mac build", "https://desktopinsights.com/apps/vscodium?platform=macos"]]
+    ]
+  },
+  {
+    id: "gdevelop", name: "GDevelop", platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    history: [
+      ["", "GDevelop packages its game editor for the desktop with Electron. Games exported from the editor have their own runtime.",
+        ["Editor build", "https://github.com/4ian/GDevelop/blob/master/newIDE/electron-app/package.json"],
+        ["Build instructions", "https://github.com/4ian/GDevelop/blob/master/newIDE/README.md"]]
+    ]
+  },
+  {
+    id: "t3code", name: "T3 Code", platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    history: [
+      ["", "The desktop app bundles the T3 Code server and opens the interface in Electron.",
+        ["Main process", "https://github.com/pingdotgg/t3code/blob/main/apps/desktop/src/main.ts"],
+        ["Desktop dependencies", "https://github.com/pingdotgg/t3code/blob/main/apps/desktop/package.json"]]
+    ]
+  },
+  {
+    id: "cursr", name: "Cursr", platforms: "macOS, Windows, Linux", status: "still", stack: "Electron",
+    scope: "Considering Tauri or Swift",
+    history: [
+      ["2026-01-04", "Cursr’s developer said a rewrite was likely but could take a long time. The roadmap mentions Tauri and a Swift alternative. The current app uses Electron with a C++ module for platform features.",
+        ["Developer reply", "https://github.com/bitgapp/Cursr/issues/126#issuecomment-3708161637"],
+        ["Roadmap", "https://github.com/bitgapp/Cursr#roadmap---whats-next"]]
+    ]
+  },
+  {
     id: "joplin",
     name: "Joplin",
     platforms: "macOS, Windows, Linux",
@@ -61,6 +152,8 @@ export default [
     history: [
       ["", "The diagrams.net desktop app opens the editor from src/main/electron.js and ships its own updater.",
         ["Desktop source","https://github.com/jgraph/drawio-desktop/blob/dev/package.json"]],
+      ["2026-12-20", "The desktop team shipped draw.io 33.0.6 with Electron 45.8.2.",
+        ["Release notes","https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6"]],
       ["2026-11-07", "David Benson tested the same diagram editor in Electron and Apple’s WKWebView. The webview would cut the download size, but a 5,000-shape diagram took 1,006 MB of memory in WebKit versus 634 MB in Electron. He decided against the port.",
         ["Developer’s measurements", "https://github.com/jgraph/drawio-desktop/issues/2044#issuecomment-6714082553"]]
     ]
@@ -125,7 +218,7 @@ export default [
     scope: "Separate Tauri prototype",
     history: [
       ["", "Element packs its web client into webapp.asar and launches it from an Electron entry point.",
-        ["Desktop source","https://github.com/element-hq/element-desktop/blob/develop/package.json"]],
+        ["Desktop source","https://github.com/element-hq/element-web/blob/develop/apps/desktop/package.json"]],
       ["2026-02-12", "Element maintainer t3chguy clarified that the Tauri prototype was a separate Matrix client built on the Rust SDK. The existing desktop app still uses Electron.",
         ["Maintainer clarification", "https://github.com/element-hq/element-web/issues/32278#issuecomment-3889846263"],
         ["Rust SDK update", "https://news.ycombinator.com/item?id=46903661"]],
@@ -725,15 +818,16 @@ export default [
   {
     id: "chatgpt",
     name: "ChatGPT / Codex",
-    platforms: "macOS",
+    platforms: "macOS, Windows",
     status: "still",
     stack: "Electron",
     note: "The new app arrived as a Codex update.",
     aliases: ["Codex","Codex Desktop","OpenAI"],
     history: [
-      ["", "Updating Codex installs the new ChatGPT desktop app. The Mac build still carries the Codex bundle ID and ships Electron.",
+      ["", "On Mac and Windows, updating Codex installs the new ChatGPT desktop app. Both builds use Electron. The Mac app still carries the Codex bundle ID.",
         ["OpenAI","https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"],
-        ["Mac package report","https://github.com/seanthegeek/doubleagent/issues/121"]],
+        ["Mac package report","https://github.com/seanthegeek/doubleagent/issues/121"],
+        ["Windows package report","https://github.com/openai/codex/issues/67493"]],
       ["2026-11-04", "Jimmy Lai posted a screenshot of a prompt asking for the Codex UI in Rust. Andrew Ambrosino joked that he’d tried it with every new model. Neither announced a native desktop client.",
         ["Lai’s screenshot on X", "https://x.com/feedthejim/status/2118104390024511513"],
         ["Ambrosino’s reply", "https://x.com/ajambrosino/status/2118115815581241374"]],
@@ -770,11 +864,13 @@ export default [
   {
     id: "trello",
     name: "Trello",
-    platforms: "macOS",
+    platforms: "macOS, Windows",
     status: "still",
     stack: "Electron",
     note: "Native calendar sign-in. Electron boards.",
     history: [
+      ["2026-10-29", "Atlassian traced a one-hour discrepancy in Trello due dates to how Electron handled British Columbia’s new time zone on Windows.",
+        ["Atlassian bug report","https://jira.atlassian.com/browse/TRELLO-1918"]],
       ["2025-12-11", "Trello for Mac updated Electron in version 2.15.15. An earlier update added a native sign-in screen for Planner calendars.",
         ["Mac release history","https://apps.apple.com/us/app/trello/id1278508951?mt=12"]]
     ]
@@ -796,16 +892,18 @@ export default [
   {
     id: "linear",
     name: "Linear",
-    platforms: "macOS",
+    platforms: "macOS, Windows",
     status: "still",
     stack: "Electron",
-    note: "React on the web and on the Mac.",
+    note: "One Electron app for Mac and Windows.",
     history: [
       ["2026-09-12", "Asked why Linear uses Electron on desktop, CEO Karri Saarinen said customers had no clear preference between the browser and the app. He wanted both to feel the same. His original post described Linear’s native mobile app.",
         ["Desktop reply", "https://x.com/karrisaarinen/status/2098672181752508717"],
         ["Mobile post", "https://x.com/karrisaarinen/status/2098626352752836817"]],
       ["2025-03-17", "Saarinen said customers like sharing links and opening Linear in a browser. The team would still have to maintain the web app alongside a native client for each operating system.",
         ["Saarinen on X", "https://x.com/karrisaarinen/status/1901717692257816650"]],
+      ["2024-03-28", "Linear designed one navigation bar for its Electron apps on Mac and Windows. On the web, it hides the buttons the browser already provides.",
+        ["Linear design team","https://linear.app/now/how-we-redesigned-the-linear-ui"]],
       ["2022-12-08", "A user asked about a native Mac app. Linear said it had no news to share.",
         ["Linear on X", "https://x.com/linear/status/1600827845122498560"]],
       ["2019-04-26", "Linear launched its Mac client by wrapping the React app in Electron. That gave it a Dock badge and desktop notifications.",
@@ -837,6 +935,8 @@ export default [
     stack: "Electron",
     note: "Microsoft ships Electron alongside AzCopy.",
     history: [
+      ["2026-12-15", "Microsoft updated Storage Explorer 1.48 to Electron 45 and AzCopy 10.34.2.",
+        ["Microsoft release notes","https://github.com/microsoft/AzureStorageExplorer/releases/tag/v1.48.0"]],
       ["2026-08-31", "Storage Explorer 1.46 updated the interface to Electron 43 and the transfer tool to AzCopy 10.32.7.",
         ["Microsoft release notes","https://github.com/microsoft/AzureStorageExplorer/releases/tag/v1.46.0"]]
     ]

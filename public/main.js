@@ -30,6 +30,31 @@ function setupDirectory() {
   const input = document.querySelector("#query");
   const sort = document.querySelector("#sort");
   const params = new URLSearchParams(location.search);
+  const toggle = document.querySelector("#weight");
+  const explanation = document.querySelector("#weights");
+  const [appProgress, weightedProgress] = document.querySelectorAll(".progress progress");
+  const percentage = document.querySelector(".percentage");
+  function setWeighted(on) {
+    toggle.setAttribute("aria-pressed", on);
+    directory.classList.toggle("weighted", on);
+    bar.classList.toggle("weighted", on);
+    appProgress.hidden = on;
+    weightedProgress.hidden = explanation.hidden = !on;
+    percentage.textContent = (on ? weightedProgress : appProgress).textContent;
+    for (const block of blocks) {
+      block.style.flexGrow = on ? block.dataset.weight : "";
+    }
+  }
+  setWeighted(params.get("weight") === "popularity");
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const on = toggle.getAttribute("aria-pressed") !== "true";
+    setWeighted(on);
+    const url = new URL(location.href);
+    if (on) url.searchParams.set("weight", "popularity");
+    else url.searchParams.delete("weight");
+    history.replaceState(null, "", url);
+  });
   let selected = filters.find(b => b.dataset.filter === params.get("status"))?.dataset.filter || "all";
   let kind = kinds.find(b => b.dataset.kind === params.get("ui"))?.dataset.kind || "all";
   const related = directory.querySelector(".related");
@@ -131,6 +156,7 @@ function setupDirectory() {
     caption.hidden = !!block;
     inspection.hidden = !block;
     inspection.textContent = block?.dataset.caption ?? "";
+    if (block && !weightedProgress.hidden) inspection.textContent += ` · ${block.dataset.weight}×`;
     for (const row of list.querySelectorAll(".highlight")) row.classList.remove("highlight");
     if (block) document.getElementById(block.hash.slice(1)).classList.add("highlight");
   }

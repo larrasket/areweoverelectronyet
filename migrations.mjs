@@ -1,5 +1,147 @@
 export default [
   {
+    id: "yesplaymusic", name: "YesPlayMusic", platforms: "macOS, Windows, Linux",
+    status: "left", replacement: "native", stack: "Go + MyGo",
+    history: [
+      ["2026-12-19", "Less than a month after the Flutter release, YesPlayMusic 3.2 shipped a new desktop interface written in Go with MyGo’s native UI toolkit.",
+        ["Version 3.2", "https://github.com/qier222/YesPlayMusic/releases/tag/v3.2.0"],
+        ["Desktop implementation", "https://github.com/qier222/YesPlayMusic/blob/v3.2.0/mygo/README.md"]],
+      ["2026-11-23", "The music player replaced its Electron interface with Flutter in version 3.",
+        ["Version 3", "https://github.com/qier222/YesPlayMusic/releases/tag/v3.0.0"],
+        ["Project history", "https://github.com/qier222/YesPlayMusic"]]
+    ]
+  },
+  {
+    id: "opstudio", name: "OP Studio", aliases: ["OpenPencil"], platforms: "macOS, Windows, Linux",
+    status: "left", replacement: "native", stack: "Rust + wgpu",
+    history: [
+      ["2026-12-20", "OpenPencil changed its name to OP Studio. The design editor uses Jian, a Rust UI toolkit that draws with wgpu.",
+        ["Version 0.10", "https://github.com/ZSeven-W/op-studio/releases/tag/v0.10.0"],
+        ["Renderer", "https://github.com/ZSeven-W/op-studio/blob/main/README.md"]],
+      ["2026-08-10", "The team retired the Electron editor after 0.7.5. By 0.8.3 the Apple silicon download had dropped from 121 MB to 52 MB.",
+        ["Electron build", "https://github.com/ZSeven-W/op-studio/releases/tag/v0.7.5"],
+        ["Native build", "https://github.com/ZSeven-W/op-studio/releases/tag/v0.8.3"]]
+    ]
+  },
+  {
+    id: "extraterm", name: "Extraterm", platforms: "Windows, Linux",
+    status: "left", replacement: "native", stack: "Qt + NodeGui",
+    history: [
+      ["2026-05-10", "Extraterm 0.82 ships the Qt version of the terminal on Windows and Linux.",
+        ["Release downloads", "https://github.com/sedwards2009/extraterm/releases/tag/v0.82.0"]],
+      ["2022-04-26", "The first preview of the rewrite kept Node.js and replaced Electron with Qt through NodeGui.",
+        ["Developer announcement", "https://extraterm.org/news/2022/04/26/extraterm-v0.60.0-released.html"]]
+    ]
+  },
+  {
+    id: "ytdlpd", name: "ytdlpd", platforms: "macOS, Windows, Linux",
+    status: "left", replacement: "native", stack: "Rust + GPUI",
+    history: [
+      ["2026-11-23", "Version 1.0 replaced the Electron downloader with Rust and GPUI. The new app bundles yt-dlp and starts with an empty download history.",
+        ["Version 1.0", "https://github.com/Venipa/ytdlpd/releases/tag/v1.0.0"],
+        ["Versions compared", "https://github.com/Venipa/ytdlpd/blob/master/README.md"]]
+    ]
+  },
+  {
+    id: "apiflow", name: "ApiFlow", platforms: "macOS, Windows, Linux",
+    status: "left", replacement: "webview", stack: "Tauri",
+    history: [
+      ["2026-10-15", "ApiFlow 0.9.82 moved the API client to Tauri 2. Users had to export their local data from the Electron app and restore it in the new one.",
+        ["Upgrade notes", "https://github.com/trueleaf/apiflow/releases/tag/v0.9.82"],
+        ["Desktop stack", "https://github.com/trueleaf/apiflow/blob/main/README.md"]]
+    ]
+  },
+  {
+    id: "meetingly", name: "Meetingly", platforms: "macOS, Windows, Linux",
+    status: "moving", stack: "Tauri / Electron", scope: "Linux still uses Electron",
+    history: [
+      ["2026-12-08", "Meetingly 1.3.5 moved Mac and Windows to Tauri 2. The system webview draws the same React interface. Linux users still get version 1.3.4 with Electron.",
+        ["Release notes", "https://github.com/iskandaryv/meetingly-ai/releases/tag/v1.3.5"],
+        ["Desktop source", "https://github.com/iskandaryv/meetingly-ai/blob/main/README.md"]]
+    ]
+  },
+  {
+    id: "ratssearch", name: "Rats Search", aliases: ["Rats on The Boat"], platforms: "macOS, Windows, Linux",
+    status: "left", replacement: "native", stack: "C++ + Qt",
+    history: [
+      ["2026-11-29", "Rats Search 2.3.7 shipped the Qt client for Mac, Windows and Linux.",
+        ["Downloads", "https://github.com/librats/rats-search/releases/tag/v2.3.7"],
+        ["Project", "https://github.com/librats/rats-search/blob/master/README.md"]],
+      ["2026-01-21", "The first alpha of version 2 replaced the BitTorrent search tool’s Electron interface with C++ and Qt.",
+        ["Version 2 alpha", "https://github.com/librats/rats-search/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "ntfstool", name: "NTFSTool", platforms: "macOS",
+    status: "left", replacement: "native", stack: "SwiftUI + AppKit",
+    history: [
+      ["2026-10-21", "The open source edition of NTFSTool 5 arrived on the Mac App Store. SwiftUI and AppKit replaced the Electron interface. The filesystem driver now uses Apple’s FSKit.",
+        ["App Store history", "https://apps.apple.com/us/app/ntfstool-ntfs-read-write/id1510209857?mt=12"],
+        ["Project and archived builds", "https://github.com/ntfstool/ntfstool/blob/master/README.md"]]
+    ]
+  },
+  {
+    id: "wallpapershuffler", name: "Wallpaper Shuffler", platforms: "Linux",
+    status: "left", replacement: "native", stack: "Rust + GPUI",
+    history: [
+      ["2026-12-21", "Version 3 replaced Electron with a GPUI window and a background service. The Linux AppImage shrank from 113 MB to 14.5 MB.",
+        ["Version 2.2", "https://github.com/darkharasho/wallpaper-shuffler/releases/tag/v2.2.0"],
+        ["Version 3", "https://github.com/darkharasho/wallpaper-shuffler/releases/tag/v3.0.0"],
+        ["Electron build", "https://github.com/darkharasho/wallpaper-shuffler/blob/v2.2.0/package.json"],
+        ["GPUI build", "https://github.com/darkharasho/wallpaper-shuffler/blob/v3.0.0/Cargo.toml"]]
+    ]
+  },
+  {
+    id: "catalyst", name: "Catalyst", platforms: "Windows", aliases: ["Minecraft"],
+    status: "left", replacement: "native", stack: "Rust + GPUI",
+    history: [
+      ["2026-12-20", "The Minecraft server manager moved from Electron to Rust and GPUI. The Windows installer shrank from 112 MB to 21 MB.",
+        ["Version 1.2.2", "https://github.com/leifiyoo/catalyst/releases/tag/v1.2.2"],
+        ["Version 2", "https://github.com/leifiyoo/catalyst/releases/tag/v2.0.0"],
+        ["GPUI build", "https://github.com/leifiyoo/catalyst/blob/v2.0.0/Cargo.toml"]]
+    ]
+  },
+  {
+    id: "minimaldoro", name: "Minimaldoro", platforms: "macOS, Windows, Linux",
+    status: "left", replacement: "native", stack: "Rust + Rune",
+    history: [
+      ["2026-12-20", "Minimaldoro 2 rewrote the Windows timer in Rust and Rune and added Mac and Linux builds. It imports countdowns from the Electron app.",
+        ["Electron build", "https://github.com/psb-001/minimaldoro/blob/v1.0.0/package.json"],
+        ["Version 2", "https://github.com/psb-001/minimaldoro/releases/tag/v2.0.0"]]
+    ]
+  },
+  {
+    id: "ohmygame", name: "OhMyGame", platforms: "macOS, Windows",
+    status: "left", replacement: "webview", stack: "Tauri",
+    history: [
+      ["2026-12-17", "OhMyGame moved the desktop editor from Electron to Tauri 2. The last update to the old client installs the replacement and brings existing projects across.",
+        ["Developer on X", "https://x.com/dihuang111/status/2134856256544514432"],
+        ["Tauri build", "https://github.com/WhiteTowerAI/ohmygame/blob/v0.0.0-beta.6/apps/desktop/tauri.conf.json"],
+        ["Upgrade notes", "https://github.com/WhiteTowerAI/ohmygame/releases/tag/v0.0.0-beta.6"],
+        ["Desktop downloads", "https://github.com/WhiteTowerAI/ohmygame/releases/tag/v0.0.0-beta.6.2"]]
+    ]
+  },
+  {
+    id: "imgo", name: "IMGo", aliases: ["Imagine"], platforms: "macOS, Windows, Linux",
+    status: "left", replacement: "webview", stack: "Tauri",
+    history: [
+      ["2026-09-29", "Imagine became IMGo in version 1.0. The image compressor switched from Electron to Tauri. Its Apple silicon disk image shrank from 88.4 MB to 11.4 MB.",
+        ["Project history", "https://github.com/meowtec/imgo/blob/main/README.md"],
+        ["Imagine", "https://github.com/meowtec/imgo/releases/tag/v0.7.5"],
+        ["IMGo", "https://github.com/meowtec/imgo/releases/tag/v1.0.0"]]
+    ]
+  },
+  {
+    id: "aiclinotify", name: "AI CLI Complete Notify", platforms: "macOS, Windows",
+    status: "left", replacement: "webview", stack: "Tauri",
+    history: [
+      ["2026-03-19", "The desktop notifier switched from Electron to Tauri 2. The portable Windows archive dropped from 114 MB to 20 MB.",
+        ["Version 1.5.3", "https://github.com/ZekerTop/ai-cli-complete-notify/releases/tag/v1.5.3"],
+        ["Version 2", "https://github.com/ZekerTop/ai-cli-complete-notify/releases/tag/v2.0.0"],
+        ["Mac and Windows builds", "https://github.com/ZekerTop/ai-cli-complete-notify/releases/tag/v2.20.0"]]
+    ]
+  },
+  {
     id: "phiewer",
     replacement: "native",
     name: "Phiewer",
@@ -535,6 +677,8 @@ export default [
     scope: "Webview alpha",
     note: "The Tauri builds are still in alpha.",
     history: [
+      ["2026-12-08", "The ninth alpha includes Tauri builds for Mac, Windows and Linux.",
+        ["Version 0.3.1-alpha.9","https://github.com/LeslieLeung/glean/releases/tag/v0.3.1-alpha.9"]],
       ["2026-12-07", "This self-hosted RSS reader switched to Tauri 2 in the 0.3.1 alpha series. The project offers test builds for Mac, Windows and Linux.",
         ["Version 0.3.1-alpha.8","https://github.com/LeslieLeung/glean/releases/tag/v0.3.1-alpha.8"],
         ["Migration","https://github.com/LeslieLeung/glean/pull/362"]],

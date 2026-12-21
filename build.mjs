@@ -15,6 +15,11 @@ const groups = ["native", "left", "moving", "still"].map(status => ({
 const native = groups[0].entries.length;
 const completed = native + groups[1].entries.length;
 const percentage = (100 * completed / apps.length).toFixed(1);
+const points = entries => entries.reduce((sum, app) => sum + app.weight, 0);
+const totalPoints = points(apps);
+const nativePoints = points(groups[0].entries);
+const exitPoints = nativePoints + points(groups[1].entries);
+const share = value => (100 * value / totalPoints).toFixed(1) + "%";
 
 const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -35,13 +40,19 @@ function progress() {
     <div class="reading">
       <div id="caption"><strong>${completed} of ${apps.length}</strong> apps left Electron. <strong class="green">${native} went native.</strong></div>
       <span id="inspection" hidden></span>
-      <span class="percentage">${percentage}%</span>
+      <button type="button" id="weight" aria-pressed="false" hidden>Weight by popularity</button>
+      <span class="percentage" aria-live="polite" aria-atomic="true">${percentage}%</span>
     </div>
     <progress class="sr-only" aria-label="Apps that left Electron" value="${completed}" max="${apps.length}">${percentage}%</progress>
+    <progress class="sr-only" aria-label="Share that left Electron, weighted by popularity" value="${exitPoints}" max="${totalPoints}" hidden>${share(exitPoints)}</progress>
     <div class="bar" role="group" aria-label="App histories. Use the arrow keys to explore.">
       ${ordered.map((app, i) => `<a class="block ${category(app)}" href="#${app.id}" tabindex="${i === 0 ? 0 : -1}"
-        aria-label="${escape(app.name)}, ${statuses[category(app)]}" data-caption="${escape(app.name)} · ${escape(app.stack)}"></a>`).join("\n")}
+        data-weight="${app.weight}" aria-label="${escape(app.name)}, ${statuses[category(app)]}" data-caption="${escape(app.name)} · ${escape(app.stack)}"></a>`).join("\n")}
     </div>
+    <details id="weights" hidden>
+      <summary>${exitPoints}/${totalPoints} points · ${share(nativePoints)} native <span>How it works</span></summary>
+      <p>${weightExplanation}</p>
+    </details>
   </section>`;
 }
 
@@ -73,7 +84,7 @@ function row(app) {
   const search = [name, app.company, platforms, stack, note, label, update, app.plan && "native plans " + app.plan.stage, ...(app.aliases ?? [])].join(" ");
   return `<details class="app" id="${id}" data-status="${group}" data-replacement="${app.replacement ?? ""}" data-name="${escape(name)}" data-search="${escape(search)}"${app.plan ? " data-plan" : ""}>
     <summary class="grid">
-      <span class="name">${escape(name)}${byline(app)}</span>
+      <span class="name">${escape(name)}${byline(app)} <small class="weight">${app.weight}×</small></span>
       <span class="stack">${escape(stack)}${update ? ` <span class="update">${escape(update)}</span>` : ""}</span>
       <span class="key ${group}">${label}</span>
       <span class="toggle" aria-hidden="true"></span>
@@ -185,6 +196,8 @@ function mentions() {
   </div>`;
 }
 
+const weightExplanation = "Each app counts once by default. With weighting on, the top 10 get 10 points each, ranks 11 to 30 get 5, ranks 31 to 70 get 2, and the rest get 1. We add up the points for apps that left Electron and divide by the total for all apps. The native share uses the same total. We estimate popularity from name recognition and public project stats. We don’t have install counts.";
+
 function page(view) {
   const heading = {apps: "Are we over Electron <i>yet?</i>", timeline: "Timeline", plans: "Native plans", mentions: "Honorable mentions"}[view];
   return `<!doctype html>
@@ -238,6 +251,7 @@ function page(view) {
     <p>React Native lets JavaScript drive native controls, as in Xbox for Windows. If an app uses React Native to wrap a website, we count it as a webview. A Rust backend doesn’t make Tauri’s web UI native either.</p>
     <h3>How to read the bar</h3>
     <p>Each block is one app. We leave browsers off the list. The percentage includes both kinds of exits. We count a switch when the replacement ships by default on all supported desktops.</p>
+    <p>${weightExplanation}</p>
     <dl>
       <dt class="key native">Went native</dt><dd>The main interface meets the test above. An optional browser for opening websites is fine.</dd>
       <dt class="key left">Other exits</dt><dd>Electron is gone, but the UI still uses web technology. We label an app Mixed if a built-in feature or one desktop version still uses a webview.</dd>

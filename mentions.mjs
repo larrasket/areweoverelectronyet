@@ -55,7 +55,7 @@ export const debuts = [
 export const retired = [
   {
     id: "messenger", name: "Facebook Messenger", company: "Meta", platforms: "macOS, Windows", stack: "Electron → React Native",
-    text: "Meta worked with Microsoft to move Messenger Desktop from Electron to React Native. Meta shut down both desktop apps on December 15, 2025.",
+    text: "Meta moved Messenger from Electron to React Native. Later, the Mac app switched to Catalyst and Windows got a web app. Meta shut down both desktop clients on December 15, 2025.",
     links: [["React Native team", "https://reactnative.dev/blog/2021/08/19/h2-2021"],
       ["Developer talk", "https://chainreactconf.com/talks/from-electron-to-react-native"],
       ["Shutdown", "https://techcrunch.com/2025/12/15/facebook-messengers-desktop-app-is-no-more/"]]

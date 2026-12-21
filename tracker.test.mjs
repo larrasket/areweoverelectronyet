@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { apps, checked, statuses } from "./apps.mjs";
-import popularity from "./popularity.mjs";
+import popularity, { weightForRank } from "./popularity.mjs";
 import { debuts, retired, prelaunch } from "./mentions.mjs";
 import "./build.mjs";
 
@@ -182,6 +182,33 @@ test("The count excludes previews and counts each app once", () => {
     assert.equal(segments.filter(m => m[1] === key).length, total);
     assert(home.includes(`${statuses[key]} <span>${total}</span>`));
   }
+});
+
+test("Popularity weights follow the overall ranking, including each tier boundary", () => {
+  assert.deepEqual([1, 10, 11, 30, 31, 70, 71, 1000].map(weightForRank), [10, 10, 5, 5, 2, 2, 1, 1]);
+  const blocks = new Map([...home.matchAll(/class="block \w+" href="#([^"]+)"[^>]*data-weight="(\d+)"/g)]
+    .map(([, id, weight]) => [id, Number(weight)]));
+  assert.equal(blocks.size, apps.length);
+  const rows = new Map([...home.matchAll(/<details class="app" id="([^"]+)"[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>/g)]
+    .map(([, id, summary]) => [id, summary]));
+  for (const [index, id] of popularity.entries()) {
+    const expected = weightForRank(index + 1);
+    assert.equal(blocks.get(id), expected, id);
+    assert(rows.get(id).includes(`<small class="weight">${expected}×</small>`), id);
+  }
+});
+
+test("The weighted score counts every exit once, with a separate native share", () => {
+  const total = entries => entries.reduce((sum, app) => sum + app.weight, 0);
+  const all = total(apps);
+  const native = total(apps.filter(app => app.replacement === "native"));
+  const other = total(apps.filter(app => app.replacement && app.replacement !== "native"));
+  const exits = native + other;
+  assert.equal(all, 10 * 10 + 20 * 5 + 40 * 2 + apps.length - 70);
+  assert(home.includes(`value="${exits}" max="${all}" hidden>${(100 * exits / all).toFixed(1)}%</progress>`));
+  assert(home.includes(`${exits}/${all} points · ${(100 * native / all).toFixed(1)}% native`));
+  assert(home.includes('id="weight" aria-pressed="false" hidden>Weight by popularity'));
+  for (const page of pages) assert(page.includes("the top 10 get 10 points each"));
 });
 
 test("The static pages only load local assets and every reference resolves", () => {
