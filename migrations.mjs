@@ -200,6 +200,9 @@ export default [
     stack: "Rust + Rune",
     note: "The desktop client moved from Electron and Tauri to Rust and Rune.",
     history: [
+      ["2026-12-26", "CodeNomad 2.1 (current release 2.1.2) removed the JavaScript plugin layer inside OpenCode, moving agent tools, Missions, and direct SQLite history reads into its standalone Rust server (codenomad-rs). In published-binary Windows 11 benchmarks (i9-14900KF, 64 GiB RAM, two runs), 2.1.0 cut 25,600-message summary reads after first read from 469/471 ms to 50/50 ms, cut latest-200-message reads from 18.3/14.9 ms to 9.0/9.3 ms vs 2.0.7, and held 0.4 ms median relay latency across 8 parallel replies.",
+        ["CodeNomad 2.1.2", "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.1.2"],
+        ["2.1 Benchmarks", "https://neuralnomadsai.org/blog/codenomad-2-1-zero-plugin-architecture-and-benchmarks/"]],
       ["2026-12-17", "CodeNomad 2.0 replaced its Electron and Tauri desktop shells with a native Rust and Rune interface for OpenCode V2 on Windows, macOS, and Linux.",
         ["CodeNomad 2.0", "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v2.0.0"],
         ["CodeNomad 1.0", "https://github.com/NeuralNomadsAI/CodeNomad/releases/tag/v1.0.0"]]
