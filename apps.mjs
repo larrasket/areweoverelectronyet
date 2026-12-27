@@ -4,7 +4,7 @@ import desktopApps from "./desktop.mjs";
 import manifests from "./manifests.mjs";
 
 // A date here marks a release or a public report. Leave it blank for a current source check.
-export const checked = "2026-12-21";
+export const checked = "2026-12-27";
 const desktop = "macOS, Windows, Linux";
 const both = "macOS, Windows";
 const electron = ["Electron docs", "https://www.electronjs.org/docs/latest/why-electron"];
